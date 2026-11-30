@@ -1,0 +1,69 @@
+{
+ "nombre": "pie-en-el-aire",
+ "descripcion": "Pie en el aire sobre el tatami (plano 1 y saltitos de 3, tatami-helado): peso en el pie izquierdo, rodilla derecha subida 40° con el pie colgando y los dedos hacia abajo, tronco encogido 6°, codos pegados y manos al pecho (los hombros no suben). Para el pie de apoyo opuesto: espejo(P['pie-en-el-aire']). Bajar el pie: mezclar(esta, P.neutra, f). Saltitos: alternar con su espejo cada 0,25 s y subir la cadera con aplicarPose(p, { altura: 0..0.03 }). Cara: k.cara({ cejas: -0.6, sonrisa: 0.2, ojos: 0.6 }).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 2,
+  "abre": 3,
+  "gira": 10
+ },
+ "rodillaI": 6,
+ "tobilloI": {
+  "flex": -0.1,
+  "ladeo": -4.8
+ },
+ "piernaD": {
+  "adelante": 40,
+  "abre": 5,
+  "gira": 8
+ },
+ "rodillaD": 70,
+ "tobilloD": {
+  "flex": -22,
+  "ladeo": 0
+ },
+ "tronco": {
+  "inclina": 6
+ },
+ "cabeza": {
+  "inclina": -4,
+  "ladeo": 6
+ },
+ "manoI": 0.4,
+ "manoD": 0.4,
+ "brazoI": {
+  "adelante": 14,
+  "abre": 6,
+  "gira": 20
+ },
+ "codoI": 125,
+ "brazoD": {
+  "adelante": 14,
+  "abre": 6,
+  "gira": 20
+ },
+ "codoD": 125,
+ "medidas": {
+  "mano_D": [
+   -0.251,
+   1.272,
+   0.271
+  ],
+  "mano_I": [
+   0.251,
+   1.272,
+   0.271
+  ],
+  "tobillo_I": [
+   0.127,
+   0.086,
+   -0.014
+  ],
+  "tobillo_D": [
+   -0.087,
+   0.236,
+   0.063
+  ],
+  "altura_cadera_m": 0.964
+ }
+}

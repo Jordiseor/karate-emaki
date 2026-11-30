@@ -1,0 +1,6 @@
+Locución notas-movil v2 (17,5 s, 29 palabras, voz Kokoro em_santa). Formato: inicio en s | texto en pantalla | texto para la voz (grafía adaptada).
+0.0 | 1. Tatami helado. Pies congelados. | Primera clase. Uno: tatami helado.
+3.5 | 2. Atarme el cinturón. Ni idea. | Dos: el cinturón. Ni idea.
+7.0 | 3. Kiai (grito) con gallo. | Tres: el kiái. Me sale un gallo.
+10.5 | 4. Tortazo. Cero heridos. | Cuatro: el tortazo. Estoy bien.
+13.7 | ¿Tu primer desastre en el dōjō? | ¿Cuál fue tu primer desastre en el dóyo?

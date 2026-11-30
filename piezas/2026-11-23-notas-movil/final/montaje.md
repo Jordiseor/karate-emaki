@@ -8,3 +8,11 @@
 - Sin subtítulos añadidos: cada plano ya lleva tarjeta (>=72 px) y etiqueta (>=48 px). Revisados 3 fotogramas (0,1 s, 9 s, 17,9 s) y la hoja de 9 fotogramas.
 - Portada: fotograma del plano 1 (1,2 s) con placa papel «NOTAS DE UN CINTURÓN BLANCO» (5 palabras, 96 px, tinta #1A1A1A sobre #F4EFE6) y «KARATE EMAKI» (52 px). hoja.png: 9 fotogramas.
 - Observaciones: la locución del plano 5 dice «el veterano», la tarjeta «veterano. Imitarle.» (storyboard). Tarjeta final corregida: el plano 9 se recorta a 2,4 s (la tarjeta entera, antes del fundido con el título) y se congela ese fotograma 0,6 s; sin fundido, así la tarjeta se ve entera y sola de 15,0 a 18,0 s (1,2 s+ antes del corte) y el bucle al plano 1 es un corte seco entre dos fotogramas con el mismo encuadre. Duración sin cambios (18,0 s, 540 fotogramas); música sin tocar. Revisados fotogramas 0,1, 9, 16,9, 17,5 y 17,95 s. Sin SFX (tecleo, bip, ding) por no haber audios de efectos en el encargo.
+
+## v2 (30 nov)
+
+- Vídeo: escenas3d-v2/plano-01..05.mp4 con corte seco (3,5/3,5/3,5/3,0/4,0 = 17,5 s, 1080x1920, 30 fps, H.264 veryfast CRF 18, yuv420p, faststart). Textos ya quemados; sin subtítulos añadidos. Sin congelados: la voz cabe en cada plano.
+- Voz Kokoro em_santa (sid 53), grafías «kiái» y «dóyo»; velocidades 1,1/1,1/1,4/1,25/1,1 (máx. 1,4). Entradas 0,0/3,5/7,0/10,5/13,7 s; acaba a 15,96 s. wav en voz-v2/frase-01..05.wav. La frase 3 (1,81 s) solapa el kiai y el gallo del SFX (7,7 y 8,45 s): el ducking deja la voz por encima. Kokoro reinstalado en /tmp/kokoro.
+- SFX sintetizados con numpy (sin derechos; script en el scratchpad, no guardado): tecleo en cada nota, «brrr» 0,3 s, kiai firme 7,7 s + gallo agudo 8,45 s, «plaf» blando 11,55 s + dos «pop» 11,7/11,82 s, tic suave del visto 14,35 s. Sin música. Fundido 0,15 s en los extremos.
+- reel-v2.mp4: H.264 + AAC 192 kbps 48 kHz, 17,5 s, -16,0 LUFS, pico real -1,4 dBFS; ducking: fondo -7,8 dB bajo la voz. Revisar de oído las grafías «kiái» y «dóyo».
+- Portada: portada-v2.png, fotograma de 3,3 s (marco de notas + karateka) con placa papel «CINTURÓN BLANCO: PRIMERA CLASE» (4 palabras). hoja-v2.png: 6 fotogramas (0,0 / 5,0 / 8,5 / 11,5 / 14,3 / 17,3 s).

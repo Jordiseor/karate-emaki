@@ -17,7 +17,8 @@ const S = { ...C, centro: [0, 0.6, 0] }, F = { centro: [0, 1.5, 0], distancia: 2
 const VISTAS = [
   ['pie-tatami-frio', 0, C, {}], ['pie-tatami-frio', 90, C, {}], ['agarrar-pie', 0, C, {}], ['agarrar-pie', 90, C, {}],
   ['lio-cinturon', 0, C, { cejas: -0.4, ojos: 0.6 }], ['tapar-boca', 0, F, { ojos: 1, cejas: 0.8, mirada: [0.5, 0.1] }], ['tapar-boca', 0, C, { ojos: 1, cejas: 0.8 }],
-  ['tropiezo-atras', 0, C, { ojos: 1, cejas: 0.9, sonrisa: 0.7 }], ['tropiezo-atras', 90, C, {}], ['sentado-pulgar', 0, S, { sonrisa: 0.8 }], ['sentado-pulgar', 60, S, { sonrisa: 0.8 }]
+  ['tropiezo-atras', 0, C, { ojos: 1, cejas: 0.9, sonrisa: 0.7 }], ['tropiezo-atras', 90, C, {}], ['sentado-pulgar', 0, S, { sonrisa: 0.8 }], ['sentado-pulgar', 60, S, { sonrisa: 0.8 }],
+  ['pie-en-el-aire', 0, C, { cejas: -0.6, ojos: 0.6 }], ['pie-en-el-aire', 90, C, {}], ['puntillas', 0, C, { cejas: 0.3, ojos: 0.6 }], ['puntillas', 90, C, {}]
 ];
 window.DURACION = VISTAS.length;
 window.render = (t) => {

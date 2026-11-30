@@ -145,6 +145,28 @@ G['sentado-pulgar'] = () => {
   return { p, desc: 'Sentado en el tatami (plano 4 y 5): piernas estiradas delante, algo abiertas, tronco erguido, mano izquierda apoyada atrás en el suelo y puño derecho con el pulgar hacia arriba a la altura del pecho. Aplicar SIEMPRE con ponerPose(k, P[\'sentado-pulgar\']) (o k.aplicarPose(p, { suelo: false, altura })): lleva `aplicar` en el JSON. Cara: k.cara({ sonrisa: 0.8, parpadeo: 0 }).' };
 };
 
+// 7 · pie-en-el-aire: de pie sobre el izquierdo, rodilla derecha subida ~40°, pie colgando; hombros encogidos, brazos al pecho (el espejo cubre el otro pie)
+G['pie-en-el-aire'] = () => {
+  const p = base();
+  p.piernaI = { adelante: 2, abre: 3, gira: 10 }; p.rodillaI = 6;
+  p.piernaD = { adelante: 40, abre: 5, gira: 8 }; p.rodillaD = 70; p.tobilloD = { flex: -22, ladeo: 0 };
+  p.tronco = { inclina: 6 }; p.cabeza = { inclina: -4, ladeo: 6 };
+  p.brazoI = { adelante: 14, abre: 6, gira: 20 }; p.codoI = 125; p.brazoD = { adelante: 14, abre: 6, gira: 20 }; p.codoD = 125;
+  p.manoI = 0.4; p.manoD = 0.4;
+  return { p, desc: 'Pie en el aire sobre el tatami (plano 1 y saltitos de 3, tatami-helado): peso en el pie izquierdo, rodilla derecha subida 40° con el pie colgando y los dedos hacia abajo, tronco encogido 6°, codos pegados y manos al pecho (los hombros no suben). Para el pie de apoyo opuesto: espejo(P[\'pie-en-el-aire\']). Bajar el pie: mezclar(esta, P.neutra, f). Saltitos: alternar con su espejo cada 0,25 s y subir la cadera con aplicarPose(p, { altura: 0..0.03 }). Cara: k.cara({ cejas: -0.6, sonrisa: 0.2, ojos: 0.6 }).' };
+};
+
+// 8 · puntillas: ambos talones levantados, piernas casi rectas, brazos algo abiertos para el equilibrio
+G['puntillas'] = () => {
+  const p = base();
+  p.piernaI = { adelante: 2, abre: 4, gira: 6 }; p.rodillaI = 4; p.tobilloI = { flex: -40, ladeo: 0 };
+  p.piernaD = { adelante: 2, abre: 4, gira: 6 }; p.rodillaD = 4; p.tobilloD = { flex: -40, ladeo: 0 };
+  p.tronco = { inclina: 3 }; p.cabeza = { inclina: 2 };
+  p.brazoI = { adelante: 15, abre: 32, gira: 0 }; p.codoI = 45; p.brazoD = { adelante: 15, abre: 32, gira: 0 }; p.codoD = 45;
+  p.manoI = 0.6; p.manoD = 0.6;
+  return { p, desc: 'De puntillas (plano 4, tatami-helado): ambos talones levantados (tobillos extendidos 40°), piernas casi rectas, brazos abiertos 32° y codos a 45° para el equilibrio, tronco 3° adelante. La altura de cadera sube con el talón: usa aplicarPose(p, { suelo: true }) o ponerPose. Para caminar: alternar piernaI/piernaD adelante ±12° con rodilla 12° en la que avanza. Cara: k.cara({ cejas: 0.3, ojos: 0.6, sonrisa: 0.2 }).' };
+};
+
 const pedidos = process.argv.slice(2);
 for (const n of Object.keys(G)) {
   if (pedidos.length && !pedidos.includes(n)) continue;

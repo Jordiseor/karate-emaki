@@ -1,0 +1,68 @@
+{
+ "nombre": "puntillas",
+ "descripcion": "De puntillas (plano 4, tatami-helado): ambos talones levantados (tobillos extendidos 40°), piernas casi rectas, brazos abiertos 32° y codos a 45° para el equilibrio, tronco 3° adelante. La altura de cadera sube con el talón: usa aplicarPose(p, { suelo: true }) o ponerPose. Para caminar: alternar piernaI/piernaD adelante ±12° con rodilla 12° en la que avanza. Cara: k.cara({ cejas: 0.3, ojos: 0.6, sonrisa: 0.2 }).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 2,
+  "abre": 4,
+  "gira": 6
+ },
+ "rodillaI": 4,
+ "tobilloI": {
+  "flex": -40,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": 2,
+  "abre": 4,
+  "gira": 6
+ },
+ "rodillaD": 4,
+ "tobilloD": {
+  "flex": -40,
+  "ladeo": 0
+ },
+ "tronco": {
+  "inclina": 3
+ },
+ "cabeza": {
+  "inclina": 2
+ },
+ "manoI": 0.6,
+ "manoD": 0.6,
+ "brazoI": {
+  "adelante": 15,
+  "abre": 32,
+  "gira": 0
+ },
+ "codoI": 45,
+ "brazoD": {
+  "adelante": 15,
+  "abre": 32,
+  "gira": 0
+ },
+ "codoD": 45,
+ "medidas": {
+  "mano_D": [
+   -0.412,
+   1.07,
+   0.305
+  ],
+  "mano_I": [
+   0.412,
+   1.07,
+   0.305
+  ],
+  "tobillo_I": [
+   0.146,
+   0.179,
+   0
+  ],
+  "tobillo_D": [
+   -0.146,
+   0.179,
+   0
+  ],
+  "altura_cadera_m": 1.056
+ }
+}

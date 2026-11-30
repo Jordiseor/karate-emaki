@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>tatami-helado · plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun13.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 1.5;
+window.render = (t) => {
+  const e = U.easeOut(U.prog(t, 0, 0.35));
+  C.ponerPose(k, C.temblar(C.mezclar(P.neutra, P['encoge-hombros'], e), t, 0.9 + 0.6 * U.prog(t, 0.3, 1.2)));
+  k.cara({ ojos: 1, cejas: 1, sonrisa: 0, parpadeo: U.parpadeo(t, [1.1], 0.4) });
+  esc.orbita({ centro: [0, 1, 0], distancia: 7, azimut: 0, elevacion: 2, fov: 26 });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  const b = esc.proyectar(k.punto('cabeza'));
+  C.vaho(ctx, b.x + 70, b.y + 60, t);
+  C.brrr(ctx, b.x, b.y + 330, t, U.prog(t, 0.1, 0.3));
+  C.termometro(ctx, 1 - 0.3 * U.easeInOut(U.prog(t, 0.3, 1.5)), t, { alfa: U.prog(t, 0.15, 0.4) });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Tú, sin', 'calcetines.'], t0: 0, t1: 1.5, size: 96, y: 260 });
+};
+</script></body></html>

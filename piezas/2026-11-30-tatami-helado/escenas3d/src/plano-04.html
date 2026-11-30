@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>tatami-helado · plano NN</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun-4-6.js";
+import * as T13 from "./comun13.js";
+const { U } = C, { ctx, esc, P, k, escarcha } = C.iniciar();
+window.DURACION = 1.4;   // 5,0-6,4 s
+const T = 0.35, X0 = -0.46, X1 = 0.46;
+window.render = (t) => {
+  const th = C.fase(t, 0, T);
+  const base = C.ponerPose ? P.puntillas : P.puntillas;
+  const p = C.marcha(base, th, { A: 8, rod: 12, br: 0 });
+  const x = U.lerp(X0, X1, C.avance(th, 4));
+  k.colocar(x, 0, 90);
+  C.ponerPose(k, p);
+  k.cara({ cejas: 0.3, ojos: 0.6, sonrisa: 0.2, parpadeo: U.parpadeo(t, [0.7], 0.5) });
+  esc.orbita(C.CAM_PERFIL);
+  esc.sombraEn(x, 0);
+  esc.dibujar(ctx, { vineta: true });
+  T13.escarcha(ctx, esc, k, [['talonI','puntaI'],['talonD','puntaD']], 1, t, { r: 46 });
+  C.brrr(ctx, t, 540 + x * 578, 1180, 0.8 * U.prog(t, 0.0, 0.2), 250);
+  T13.termometro(ctx, U.lerp(0.3, 0.1, U.easeInOut(U.prog(t, 0, 1.4))), t);
+  C.overlay.tarjeta(ctx, t, { lineas: ['De puntillas.'], t0: 0.0, size: 96, y: 290 });
+};
+</script></body></html>

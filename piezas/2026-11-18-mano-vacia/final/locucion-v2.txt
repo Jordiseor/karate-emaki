@@ -1,0 +1,11 @@
+Locución v2 mano-vacia (voz Kokoro em_santa, sid 53). n | inicio de la voz (s) | duración wav (s) | velocidad | texto del storyboard | grafía usada
+01 | 0.10 | 2.54 | x1.0 | Karate no siempre significó "mano vacía". | Karate no siempre significó, mano vacía.
+02 | 3.10 | 3.74 | x1.0 | Karate son dos palabras: kara y te. Te significa "mano". | Karate son dos palabras: kara y té. Té significa, mano.
+03 | 7.60 | 2.50 | x1.0 | Pero "kara" se puede escribir de dos maneras. | Pero kara, se puede escribir de dos maneras.
+04 | 10.60 | 2.77 | x1.0 | Este carácter significa "China" y se lee kara. | Este carácter significa, China, y se lee kara.
+05 | 14.10 | 3.39 | x1.29 | Este significa "vacío" y también se lee kara. Mismo sonido. | Este significa, vacío, y también se lee kara. Mismo sonido.
+06 | 17.84 | 2.54 | x1.36 | En 1922, Funakoshi escribía "mano china". | En 1922, Funakoshi escribía, mano china.
+07 | 20.84 | 2.44 | x1.36 | En 1935, su manual dice "mano vacía". | En 1935, su manual dice, mano vacía.
+08 | 23.84 | 3.74 | x1.2 | En 1936, en Naha, lo debatieron sin decidir nada. | En 1936, en Naja, lo debatieron sin decidir nada.
+09 | 27.93 | 2.97 | x1.0 | Para Funakoshi, "vacío" es sin armas y sin vanidad. | Para Funakoshi, vacío es, sin armas y sin vanidad.
+10 | 32.43 | 1.73 | x1.0 | ¿Sabías que era "mano china"? | ¿Sabías que era, mano china?

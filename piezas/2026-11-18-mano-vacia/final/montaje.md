@@ -8,3 +8,11 @@
 - Portada: fotograma del plano 1 (2,4 s, 唐手 rojo) con placa papel «MANO CHINA, / MANO VACÍA» (4 palabras). hoja.png: un fotograma por plano (al 70 %).
 - Avisos: en el plano 5 «Según él y un historiador» (aviso del animador) se ve pequeño; en el plano 2 la tarjeta «mano china» queda pegada a la cabeza de la silueta. Ambos vienen del render, no se han tocado. El último fotograma enlaza con el plano 1 (bucle del kanji).
 - Retoques 23 nov: planos 2, 5, 10 y 11 re-renderizados desde src (plano 2: libro más pequeño y bajado, cámara inicial más baja, tarjeta separada de la cabeza; plano 5: «Según él y un historiador» en placa de papel a 56 px; plano 10: figura bajada y 空 subido, sin contacto; plano 11: texto a 64 px en dos líneas y kanji subido 130 px en origen), siluetas de 2, 5 y 10 llevadas a ≈#0E0E0E como antes. CORRECCIÓN DE AUDIO: el reel entregado antes solo tenía audio hasta 26,0 s (planos 9-11 sin voz ni música); se ha rehecho la música (mismas capas, 34 s, golpes en los mismos tiempos, -15,9 LUFS) y la mezcla con la misma voz (voz/ff01-ff11, mismos desfases, voz 14,5 dB sobre el fondo). reel.mp4 34,0 s, -16,1 LUFS, pico real -1,3 dBFS; reel-sin-voz.mp4 y hoja.png regenerados.
+
+## v2 (30 nov)
+
+- Vídeo: escenas3d-v2/plano-01..10.mp4, corte seco, 1080x1920, 30 fps, H.264 veryfast CRF 18, yuv420p, faststart. 35,33 s (storyboard 35 s). Planos 5 y 8 alargados 0,24 s y 0,09 s congelando el último fotograma para no recortar la voz; el resto de inicios de plano se desplazan 0,33 s hasta el plano 10.
+- Voz Kokoro em_santa (sid 53), voz-v2/frase-01..10.wav, una por plano (inicio de plano + 0,1 s), velocidades 1,0 a 1,36 (planos 5-8: x1,29, x1,36, x1,36, x1,2). Grafías: «té» (te), «Naja» (Naha); Funakoshi, karate y kara sin cambios. Textos en locucion-v2.txt.
+- Sonido (numpy, sin derechos, sin script guardado): colchón de cuerdas graves, notas pentatónicas sueltas tipo koto y golpes graves en los planos 6-8 y 10, a -15 LUFS antes del ducking (-7 dB, ducking ~9,5 dB bajo la voz). reel-v2.mp4: H.264 + AAC 48 kHz, -16,1 LUFS, pico real -1,3 dBFS.
+- portada-v2.png: fotograma del plano 5 con 唐手 («mano china») y 空手 («mano vacía») recortados de los planos 4 y 5, y placa «¿MANO CHINA O VACÍA?» (4 palabras). hoja-v2.png: 6 fotogramas (planos 1, 2, 4, 5, 7 y 9).
+- Revisar de oído: «té», «Naja», «kara».

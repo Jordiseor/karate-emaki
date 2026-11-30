@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>tatami-helado · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun13.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 25 });
+window.DURACION = 2.0;
+const A = (P_) => { const q = structuredClone(P_['pie-en-el-aire']); q.piernaD.adelante = 55; q.rodillaD = 90; return q; };
+const PA = A(P), PE = C.espejo(PA);
+window.render = (t) => {
+  // saltitos: cambio de pie cada 0,25 s; mezcla en los primeros 0,1 s del ciclo, rebote de cadera
+  const u = t / 0.25, ci = Math.floor(u), fa = u - ci;
+  const cur = ci % 2 === 0 ? PA : PE, prev = ci % 2 === 0 ? PE : PA;
+  const ent = ci === 0 ? U.prog(t, 0, 0.12) : 1;
+  const base = ci === 0 ? C.mezclar(P['pie-en-el-aire'] && PE, cur, ent) : C.mezclar(prev, cur, U.easeInOut(U.prog(fa, 0, 0.5)));
+  const alt = 0.05 * Math.sin(Math.PI * Math.min(1, fa * 1.1));
+  const x = 0.2 * (t / 2.0), z = -0.9 * (t / 2.0);        // avanza un poco, hacia el fondo
+  k.colocar(x, z, 25);
+  C.ponerPose(k, C.temblar(base, t, 0.8), { altura: alt });
+  k.cara({ ojos: 1, cejas: 0.4, sonrisa: 0.1, torcida: 0.6, parpadeo: U.parpadeo(t, [1.2], 0.4) });
+  esc.orbita({ centro: [x, 1, z], distancia: 7, azimut: 25, elevacion: 3, fov: 26 });
+  esc.sombraEn(x, z);
+  esc.dibujar(ctx, { vineta: true });
+  const g = U.prog(t, 0, 2.0);
+  C.escarcha(ctx, esc, k, [['talonI', 'puntaI'], ['talonD', 'puntaD']], 0.45 + 0.55 * g, t, { r: 46 });
+  const b = esc.proyectar(k.punto('cabeza'));
+  C.brrr(ctx, b.x, b.y + 330, t, 1);
+  C.termometro(ctx, 0.7 - 0.4 * g, t);
+  C.overlay.tarjeta(ctx, t, { lineas: ['Brrr.'], t0: 0, t1: 2.0, size: 120, y: 300 });
+};
+</script></body></html>
