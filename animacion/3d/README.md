@@ -22,6 +22,7 @@ Para hacer una escena **no hace falta leer el código**: copia `plantilla-escena
 | `historia2d.js` | Capa 2D de historia: kanji a trazos, pergamino «Cuentan que…», resplandor de fuego, pavesas |
 | `herramientas/disenar-poses-historia.mjs` | Genera las poses de alumnos y del maestro |
 | `prueba/historia/` | Una escena + PNG por asset (`pruebas.sh` las renderiza); `base.js` = importaciones de las pruebas |
+| `manovacia.js` (v2) | 2D de «mano vacía» v2: `palabraPartida`, `marcosVacios`, `lineaTiempo`, `libro2D`, `mesaSiluetas` (firmas en su cabecera; prueba en `piezas/2026-11-18-mano-vacia/escenas3d-v2/src/prueba-assets.html`) |
 | `rollo2d.js` | Rollo de papel (emaki) 2D: ventana de viñetas, desplazamiento, enrollar/desenrollar, atado, apertura «sol» (ver «Presentación») |
 | `logo3d.js` | Cara del logo en 3D con el encuadre de `foto-perfil.png`, disco rojo, caras de kiai y gallo (ver «Presentación») |
 | `herramientas/disenar-poses-presentacion.mjs` | Genera `choku-zuki-kiai` y `gyaku-zuki-kiai` |
@@ -730,3 +731,9 @@ Hojas: `prueba/poses-2026-11-24.png` (poses), `prueba/kumite-2026-11-24.png` (pa
 - **par.alinear v3:** `par.alinear(zona, { hueco: 0.03, atacante: 'aka'|'ao', aplicar })`. Zonas nuevas: `'gyaku-zuki-jodan'`, `'garganta'`, `'union-brazo-hombro'`, `'puno-remate-bajo'`; `par.contacto.hueco` = hueco final (m). `crearTecnica(par, P, nombre, { atacante: 'ao' })` (cámara espejada). `TECNICAS['gyaku-zuki-chudan']` corregida (azimut −90, aka a la izquierda). Nuevas: `'gyaku-zuki-jodan'`, `'gyaku-zuki-garganta'`, `'gyaku-zuki-union'`. Remate: `aka` en `puno-remate-bajo`, `tumbar(ao, P)` y `par.alinear('puno-remate-bajo', { aplicar: (r) => tumbar(r, P) })`.
 - **4:5 web:** `formato45(esc)` tras `crearEscenario` + `<canvas width="780" height="900">` + `esc.orbita({ ...CAM.pareja45, centro: [cx, 1, cz] })`; `esc.dibujar(ctx)` sin viñeta ni grano. Captura: `render.mjs --t … --png`. Vídeo 4:5: `render.mjs` aún fuerza 1080×1920 (pendiente).
 - **Límites:** `gyaku-zuki-jodan` y `garganta` usan la misma pose (el puño no sube más; solo cambia dónde se coloca ao); `puno-remate-bajo` es una inclinación muy profunda.
+
+## Tanda 2026-11-30 (notas del móvil) — `herramientas/disenar-poses-2026-11-30.mjs`
+
+| Pose | Uso |
+| --- | --- |
+| `P['pie-tatami-frio']` · `P['agarrar-pie']` · `P['lio-cinturon']` · `P['tapar-boca']` · `P['tropiezo-atras']` · `P['sentado-pulgar']` | Planos 1–5 de `2026-11-23-notas-movil`: apoyo de punta con pie frío, a la pata coja agarrando el pie, brazos cruzados enredados (el cinturón se añade con `crearCinturonSuelto`), manos sobre la boca (primer plano), paso atrás con desequilibrio, sentado con pulgar. `sentado-pulgar` se aplica con `ponerPose(k, P[...])` (lleva `aplicar.altura`). Hoja: `prueba/poses-2026-11-30.png`. Límite: los hombros no suben y el pulgar del puño es pequeño. |

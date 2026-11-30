@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Poses 2026-11-30</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../marca.js"></script>
+<script type="module">
+// Hoja de revisión de las poses de 2026-11-30 (notas del móvil). t = índice de vista.
+import { crearEscenario } from '../escenario.js';
+import { Karateka3D, cargarPoses } from '../karateka3d.js';
+import { ponerPose } from '../seiza3d.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, suelo: 'tatami' });
+const k = new Karateka3D({ cinturon: 'blanco' }); esc.escena.add(k.raiz);
+const P = cargarPoses();
+const C = { centro: [0, 0.95, 0], distancia: 6, azimut: 0, elevacion: 3, fov: 26 };
+const S = { ...C, centro: [0, 0.6, 0] }, F = { centro: [0, 1.5, 0], distancia: 2.6, azimut: 0, elevacion: 2, fov: 26 };
+const VISTAS = [
+  ['pie-tatami-frio', 0, C, {}], ['pie-tatami-frio', 90, C, {}], ['agarrar-pie', 0, C, {}], ['agarrar-pie', 90, C, {}],
+  ['lio-cinturon', 0, C, { cejas: -0.4, ojos: 0.6 }], ['tapar-boca', 0, F, { ojos: 1, cejas: 0.8, mirada: [0.5, 0.1] }], ['tapar-boca', 0, C, { ojos: 1, cejas: 0.8 }],
+  ['tropiezo-atras', 0, C, { ojos: 1, cejas: 0.9, sonrisa: 0.7 }], ['tropiezo-atras', 90, C, {}], ['sentado-pulgar', 0, S, { sonrisa: 0.8 }], ['sentado-pulgar', 60, S, { sonrisa: 0.8 }]
+];
+window.DURACION = VISTAS.length;
+window.render = (t) => {
+  const [pose, rumbo, cam, cara] = VISTAS[Math.min(VISTAS.length - 1, Math.floor(t))];
+  k.colocar(0, 0, rumbo); ponerPose(k, P[pose]); k.cara(cara);
+  esc.orbita(cam); esc.dibujar(ctx, { grano: false });
+  EMAKI.texto(ctx, { lineas: pose + ' · rumbo ' + rumbo, size: 60, y: 120 });
+};
+</script></body></html>

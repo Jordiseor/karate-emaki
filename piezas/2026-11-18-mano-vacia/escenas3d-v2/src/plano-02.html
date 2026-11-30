@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mano vacía · plano 02 v2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx, U } = C.iniciar2D(); const { H2, MV } = C;
+window.DURACION = 4.5;
+// PLANO 2 v2 (3,0–7,5): 空手 se parte en kara + te; 手 en rojo; se juntan en «karate». Arranca como acaba el plano 1.
+window.render = (t) => {
+  C.papel(ctx);
+  MV.palabraPartida(ctx, U.prog(t, 0.3, 3.2), 540, 880, 380);
+  C.tarjeta(ctx, t, ['kara + te', '[r]Te = mano[/r]'], { t0: 2.2, y: 330 });
+};
+</script></body></html>

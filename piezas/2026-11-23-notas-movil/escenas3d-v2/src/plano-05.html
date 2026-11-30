@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>notas-movil v2 · plano 05</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun4-5.js";
+const { U, N } = C;
+const S = C.iniciar({ rumbo: 0 }), { ctx, esc, P, k } = S;
+window.DURACION = 4.0;   // 13,5–17,5 s
+const NOTAS = ['1. Tatami helado', '2. Cinturón: ni idea', '3. Kiai con gallo', '4. Tortazo: cero heridos'];
+const CAJA = { x: 90, y: 260, w: 900, h: 800 };
+window.render = (t) => {
+  k.colocar(0, 0, 0);
+  const resp = Math.sin(t * 2.2) * 0.02;
+  const pose = C.mezclar(C.sentado(P, 1), C.sentado(P, 1), 0);
+  // el pulgar sube y baja un pelín (vida)
+  pose.brazoD = { ...pose.brazoD, adelante: pose.brazoD.adelante + 3 * Math.sin(t * 3) }; pose.tronco = { ...pose.tronco, inclina: (pose.tronco.inclina || 0) + resp * 20 };
+  k.aplicarPose(pose, { suelo: false, altura: C.ALT_SENTADO });
+  k.cara({ sonrisa: 0.8, parpadeo: U.parpadeo(t, [1.6, 3.4], 0.4) });
+  C.cam(esc, 'frontal', { distancia: 9.5 });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  const hoja = N.marco(ctx, { caja: CAJA, escala: 1 + 0.004 * Math.sin(t * 1.5) });
+  NOTAS.forEach((n, i) => N.escribir(ctx, hoja, n, { y: 150 + i * 110, size: 58, p: 1, x: 120, alfa: 1 - 0.55 * U.prog(t, 1.0, 1.4) }));
+  N.visto(ctx, hoja, U.prog(t, 0.5, 1.3), { size: 250, dy: -140, dx: 190 });
+  // la nota nueva: pregunta que se escribe con la voz (13,7 s → t 0,2)
+  N.escribirLineas(ctx, hoja, ['¿Tu primer desastre', 'en el dōjō?'], { p: U.prog(t, 1.2, 3.0), y: 150 + 4 * 110 + 20, paso: 100, size: 72, x: 50, cursor: 1, cursorFinal: true, t });
+  C.etiqueta(ctx, t, { pre: 'dōjō: ', jp: '', post: 'lugar del camino', t0: 2.2, y: 1160, size: 52 });
+};
+</script></body></html>

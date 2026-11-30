@@ -1,0 +1,69 @@
+{
+ "nombre": "pie-tatami-frio",
+ "descripcion": "Pie en el tatami frío (plano 1): peso en el pie izquierdo, el derecho apoya solo la punta delante (talón en el aire, tobillo extendido) y se retira; tronco encogido 7°, cabeza ladeada, codos doblados y manos al pecho (los hombros del rig no suben: se lee por los brazos). Animar el apoyo-retirada: mezclar(P.yoi, esta, f) y de vuelta; o mezclar(esta, { ...esta, piernaD: P.yoi.piernaD, rodillaD: P.yoi.rodillaD, tobilloD: P.yoi.tobilloD }, f). Cara: k.cara({ cejas: -0.6, sonrisa: 0.2, ojos: 0.6 }).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 2,
+  "abre": 3,
+  "gira": 12
+ },
+ "rodillaI": 6,
+ "tobilloI": {
+  "flex": -0.1,
+  "ladeo": -4.8
+ },
+ "piernaD": {
+  "adelante": 22,
+  "abre": 4,
+  "gira": 8
+ },
+ "rodillaD": 14,
+ "tobilloD": {
+  "flex": -32,
+  "ladeo": 0
+ },
+ "tronco": {
+  "inclina": 7
+ },
+ "cabeza": {
+  "inclina": -4,
+  "ladeo": 6
+ },
+ "manoI": 0.4,
+ "manoD": 0.4,
+ "brazoI": {
+  "adelante": 15,
+  "abre": 6,
+  "gira": 20
+ },
+ "codoI": 120,
+ "brazoD": {
+  "adelante": 15,
+  "abre": 6,
+  "gira": 20
+ },
+ "codoD": 120,
+ "medidas": {
+  "mano_D": [
+   -0.258,
+   1.275,
+   0.292
+  ],
+  "mano_I": [
+   0.258,
+   1.275,
+   0.292
+  ],
+  "tobillo_I": [
+   0.126,
+   0.11,
+   -0.013
+  ],
+  "tobillo_D": [
+   -0.135,
+   0.143,
+   0.211
+  ],
+  "altura_cadera_m": 0.988
+ }
+}

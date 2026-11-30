@@ -28,7 +28,7 @@
 import * as THREE from './lib/three.module.min.js';
 import { Karateka3D, mezclar } from './karateka3d.js';
 import { crearJudoka } from './judo3d.js';
-import { kanji, ROJO, TINTA, PAPEL, hash, fbm } from './historia2d.js';
+import { kanji, ROJO, TINTA, PAPEL, CENIZA, hash, fbm } from './historia2d.js';
 
 export { THREE };
 const D2R = Math.PI / 180;
@@ -251,4 +251,157 @@ export function crearEdificioNaha(o = {}) {
   E.ventana = (f) => { f = sstep(0, 1, f); pl.position.x = -0.5 - 0.95 * f; pr.position.x = 0.5 + 0.95 * f; return E; };
   E.ventana(0);
   return base(E, raiz);
+}
+
+// ============================ v2 (2026-11-30): 2D instructivo ============================
+// Todo 2D sobre ctx 1080×1920, determinista. Pruebas: piezas/2026-11-18-mano-vacia/escenas3d-v2/src/prueba-assets.html
+//  palabraPartida(ctx, p, x, y, size, { kanji:'空手', rom:['kara','te'], final:'karate' })   PLANO 2
+//     p 0–0,3 los dos bloques se separan · 0,3–0,55 «kara» bajo el izquierdo · 0,5–0,75 «te» bajo el derecho y 手 pasa a rojo ·
+//     0,75–1 dos flechas juntan ambos en «karate». Devuelve { A:[x,y], B:[x,y] } (centros de los bloques).
+//  marcosVacios(ctx, t, { p, ondas, y, relleno:[f,f] })     PLANOS 3–5
+//     «kara» grande en el centro y dos marcos discontinuos a los lados (p los hace aparecer). `ondas` 0..1 = intensidad de la onda
+//     «kara» (arcos que salen hacia los dos marcos, animados con t). Devuelve { izq:[x,y,w,h], der:[x,y,w,h], centro:[x,y] }
+//     para pintar dentro con H2.kanji (唐 en rojo en `izq`, 空 en `der`).
+//  lineaTiempo(ctx, p, { y, etiquetas:['1922','1935','1936'], subs:[…] })     PLANOS 6–8
+//     Línea horizontal con 3 hitos. p = hitos alcanzados (0..3): 0→1 llega a 1922, 1→2 a 1935, 2→3 a 1936. Años rojos con halo.
+//     Devuelve { x:[x0,x1,x2], y } (para colgar libros, cartel, etc.).
+//  libro2D(ctx, x, y, w, { texto:'唐手', prog:1, lomo:false, texto2, lomo2, flip:0..1, alpha })     PLANOS 6–7
+//     Libro de frente (x,y = centro, w = ancho). Con `lomo:true` se ve el lomo con el kanji vertical en el borde. `flip` lo gira
+//     (scaleX) y a mitad cambia de texto/lomo a texto2/lomo2: 唐手 → manual con 空手 en el lomo.
+//  mesaSiluetas(ctx, t, x, y, w, { n:5, periodico:1, sello:p, reloj:1 })     PLANO 8
+//     Mesa larga con n siluetas sentadas detrás (sin rasgos, respiran con t), periódico plegado en el centro y sello «?» rojo encima.
+const SANS_ = () => SANS();
+const halo = (ctx, txt, x, y, size, color, w = 14) => {
+  ctx.font = `900 ${size}px ${SANS_()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = w; ctx.strokeStyle = PAPEL; ctx.strokeText(txt, x, y); ctx.fillStyle = color; ctx.fillText(txt, x, y);
+};
+const eo = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+export function palabraPartida(ctx, p, x, y, size, o = {}) {
+  o = Object.assign({ kanji: '空手', rom: ['kara', 'te'], final: 'karate' }, o);
+  const [a, b] = [...o.kanji], sep = sstep(0, 0.3, p), d = size * (0.51 + 0.26 * sep);
+  const A = [x - d, y], B = [x + d, y];
+  const rojo = sstep(0.5, 0.65, p);
+  ctx.save();
+  kanji(ctx, a, A[0], A[1], size, { color: TINTA, prog: 1 });
+  kanji(ctx, b, B[0], B[1], size, { color: TINTA, prog: 1 });
+  if (rojo > 0) { ctx.globalAlpha = rojo; kanji(ctx, b, B[0], B[1], size, { color: ROJO, prog: 1 }); ctx.globalAlpha = 1; }
+  const ry = y + size * 0.72, rs = size * 0.3;
+  const m1 = eo((p - 0.3) / 0.2), m2 = eo((p - 0.5) / 0.2);
+  if (m1 > 0) { ctx.globalAlpha = m1; halo(ctx, o.rom[0], A[0], ry + (1 - m1) * 30, rs, TINTA, 10); }
+  if (m2 > 0) { ctx.globalAlpha = m2; halo(ctx, o.rom[1], B[0], ry + (1 - m2) * 30, rs, ROJO, 10); }
+  ctx.globalAlpha = 1;
+  const f = eo((p - 0.75) / 0.25);
+  if (f > 0) {
+    const fy = ry + size * 0.62;
+    ctx.strokeStyle = TINTA; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = f;
+    for (const s of [-1, 1]) {
+      const x0 = x + s * d * 0.7, x1 = x + s * d * 0.28, y0 = ry + rs * 0.75, y1 = fy - rs * 0.55;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f); ctx.stroke();
+      if (f > 0.9) { ctx.beginPath(); ctx.moveTo(x1 - s * 6, y1 - 34); ctx.lineTo(x1, y1); ctx.lineTo(x1 + s * 34, y1 - 14); ctx.stroke(); }
+    }
+    halo(ctx, o.final, x, fy + (1 - f) * 20, rs * 1.25, TINTA, 12);
+  }
+  ctx.restore();
+  return { A, B };
+}
+
+export function marcosVacios(ctx, t, o = {}) {
+  o = Object.assign({ p: 1, ondas: 0, y: 900, w: 300, h: 420, texto: 'kara', size: 190, relleno: [0, 0] }, o);
+  const { y, w, h } = o, cy = y, L = [50, cy - h / 2, w, h], R = [1080 - 50 - w, cy - h / 2, w, h];
+  const ap = eo(o.p);
+  ctx.save();
+  // ondas «kara»: arcos concéntricos que salen del centro hacia los dos marcos
+  if (o.ondas > 0) {
+    ctx.strokeStyle = TINTA; ctx.lineCap = 'round'; ctx.lineWidth = 9;
+    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) {
+      const ph = ((t * 0.9 + k / 3) % 1), r = 170 + ph * 150, a = o.ondas * (1 - ph) * Math.min(1, ph * 6);
+      ctx.globalAlpha = a * 0.85; ctx.beginPath(); ctx.arc(540, cy, r, s < 0 ? Math.PI - 0.7 : -0.7, s < 0 ? Math.PI + 0.7 : 0.7); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // marcos discontinuos
+  for (const [i, r] of [L, R].entries()) {
+    const f = o.relleno[i] || 0;
+    ctx.globalAlpha = ap; ctx.strokeStyle = TINTA; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.setLineDash(f > 0.5 ? [] : [34, 22]);
+    ctx.beginPath(); ctx.roundRect(r[0], r[1] + (1 - ap) * 40, r[2], r[3], 18); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(26,26,26,0.05)'; ctx.fill();
+  }
+  ctx.globalAlpha = ap;
+  halo(ctx, o.texto, 540, cy, o.size, TINTA, 16);
+  ctx.restore();
+  return { izq: L, der: R, centro: [540, cy] };
+}
+
+export function lineaTiempo(ctx, p, o = {}) {
+  o = Object.assign({ y: 1000, etiquetas: ['1922', '1935', '1936'], subs: [], size: 110 }, o);
+  const X = [190, 540, 890], y = o.y;
+  const xc = p <= 0 ? 80 : p >= 3 ? 1000 : p < 1 ? 80 + (X[0] - 80) * sstep(0, 1, p) : p < 2 ? X[0] + (X[1] - X[0]) * sstep(1, 2, p) : X[1] + (X[2] - X[1]) * sstep(2, 3, p);
+  ctx.save();
+  ctx.strokeStyle = CENIZA; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.setLineDash([2, 22]);
+  ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(1020, y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = TINTA; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(xc, y); ctx.stroke();
+  ctx.fillStyle = TINTA; ctx.beginPath(); ctx.moveTo(xc + 6, y - 22); ctx.lineTo(xc + 38, y); ctx.lineTo(xc + 6, y + 22); ctx.fill();
+  X.forEach((hx, i) => {
+    const q = eo(p - i - 0.55); if (q <= 0) return;
+    ctx.save(); ctx.translate(hx, y); ctx.scale(0.4 + 0.6 * q, 0.4 + 0.6 * q); ctx.globalAlpha = Math.min(1, q * 3);
+    ctx.fillStyle = ROJO; ctx.beginPath(); ctx.arc(0, 0, 26, 0, 6.283); ctx.fill(); ctx.strokeStyle = PAPEL; ctx.lineWidth = 6; ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = Math.min(1, q * 2); halo(ctx, o.etiquetas[i], hx, y + 110 - (1 - q) * 24, o.size, ROJO, 16);
+    if (o.subs[i]) halo(ctx, o.subs[i], hx, y + 110 + o.size * 0.85, 52, TINTA, 12);
+    ctx.restore();
+  });
+  ctx.restore();
+  return { x: X, y };
+}
+
+export function libro2D(ctx, x, y, w, o = {}) {
+  o = Object.assign({ texto: '唐手', prog: 1, lomo: false, flip: 0, alpha: 1, color: ROJO }, o);
+  const h = w * 1.4, f = clamp(o.flip), sx = f > 0 && f < 1 ? Math.abs(Math.cos(f * Math.PI)) : 1;
+  const nuevo = f > 0.5, texto = nuevo && o.texto2 ? o.texto2 : o.texto, lomo = nuevo && o.lomo2 != null ? o.lomo2 : o.lomo;
+  ctx.save(); ctx.globalAlpha *= o.alpha; ctx.translate(x, y); ctx.scale(Math.max(0.02, sx), 1);
+  ctx.fillStyle = 'rgba(26,26,26,0.18)'; ctx.fillRect(-w / 2 + 14, -h / 2 + 14, w, h);
+  const cub = lomo ? '#CFC6B2' : '#E9DFC9';
+  ctx.fillStyle = cub; ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.strokeStyle = TINTA; ctx.lineWidth = 7; ctx.strokeRect(-w / 2, -h / 2, w, h);
+  if (lomo) {     // manual: tapa lisa + lomo oscuro a la izquierda con el kanji vertical
+    const lw = w * 0.34; ctx.fillStyle = '#3A3340'; ctx.fillRect(-w / 2, -h / 2, lw, h); ctx.strokeRect(-w / 2, -h / 2, lw, h);
+    ctx.fillStyle = PAPEL; ctx.fillRect(-w / 2 + lw * 0.12, -h * 0.34, lw * 0.76, h * 0.68);
+    kanji(ctx, texto, -w / 2 + lw / 2, 0, lw * 0.62, { color: o.color, vertical: true, prog: o.prog, separacion: lw * 0.66 });
+    ctx.fillStyle = '#B9B2A6'; for (let i = 0; i < 6; i++) ctx.fillRect(-w / 2 + lw + w * 0.12, -h * 0.3 + i * h * 0.1, w * (0.3 + 0.18 * hash(i, 5)), 8);
+  } else {        // cubierta con cartela blanca y kanji vertical
+    ctx.fillStyle = PAPEL; ctx.fillRect(-w * 0.27, -h * 0.36, w * 0.54, h * 0.72);
+    kanji(ctx, texto, 0, 0, w * 0.42, { color: o.color, vertical: true, prog: o.prog, separacion: w * 0.45 });
+  }
+  ctx.restore();
+}
+
+export function mesaSiluetas(ctx, t, x, y, w, o = {}) {
+  o = Object.assign({ n: 5, periodico: 1, sello: 0, reloj: 0 }, o);
+  const n = o.n, paso = w / (n + 0.4), cols = ['#1A1A1A', '#26242B', '#1F2229', '#2B2622', '#1E1E1E'];
+  ctx.save();
+  for (let i = 0; i < n; i++) {      // siluetas: cabeza + hombros, sin rasgos
+    const sx = x - w / 2 + paso * (i + 0.7), sw = paso * 0.34, br = Math.sin(t * 1.6 + i * 0.9) * 4, by = y - 40 + br;
+    ctx.fillStyle = cols[i % 5];
+    ctx.beginPath(); ctx.arc(sx, by - sw * 1.55, sw * 0.52, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(sx - sw * 1.1, y + 20); ctx.quadraticCurveTo(sx - sw * 1.1, by - sw * 0.9, sx, by - sw * 0.95);
+    ctx.quadraticCurveTo(sx + sw * 1.1, by - sw * 0.9, sx + sw * 1.1, y + 20); ctx.closePath(); ctx.fill();
+  }
+  // mesa larga (frente)
+  const th = 44, mw = w * 1.05;
+  ctx.fillStyle = '#8A6142'; ctx.fillRect(x - mw / 2, y, mw, th); ctx.strokeStyle = TINTA; ctx.lineWidth = 6; ctx.strokeRect(x - mw / 2, y, mw, th);
+  ctx.fillStyle = '#5C4030'; for (const s of [-1, 1]) ctx.fillRect(x + s * (mw / 2 - 60) - 16, y + th, 32, 150);
+  // periódico plegado
+  const pp = eo(o.periodico);
+  if (pp > 0) {
+    ctx.save(); ctx.translate(x, y - 8 - (1 - pp) * 60); ctx.rotate(-0.04); ctx.globalAlpha = pp;
+    const pw = 250, ph = 110; ctx.fillStyle = '#EDE6D6'; ctx.fillRect(-pw / 2, -ph, pw, ph); ctx.strokeStyle = TINTA; ctx.lineWidth = 5; ctx.strokeRect(-pw / 2, -ph, pw, ph);
+    ctx.fillStyle = TINTA; ctx.fillRect(-pw / 2 + 14, -ph + 12, pw - 28, 18);
+    ctx.fillStyle = '#6E685E'; for (let r = 0; r < 3; r++) ctx.fillRect(-pw / 2 + 14, -ph + 42 + r * 18, (pw - 28) * (0.6 + 0.4 * hash(r, 3)), 7);
+    ctx.restore();
+  }
+  ctx.restore();
+  if (o.sello > 0) selloInterrogante(ctx, x + w * 0.31, y - 150, 170, o.sello);
+  if (o.reloj > 0) reloj(ctx, t, x - w * 0.34, y - 190, 190, { p: o.reloj });
+  return { mesaY: y };
 }

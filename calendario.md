@@ -31,6 +31,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Quincena 28 dic–10 ene | — | Carrusel: Dōjō kun y niju kun: no son lo mismo (`2026-11-30-dojo-kun`) | Historia | Investigación hecha (dosier) |
 
 Notas:
+- 30 nov (producción, Sensei): storyboards de las 6 piezas del 5–19 dic y del carrusel dōjō kun. Mano vacía y notas del móvil v2 animadas (a montaje); el borrador de mano vacía del mié 2 dic en Metricool es la v1 y no sale. Carruseles línea temporal y ¿puntúa o no? hechos; embusen espera los pasos 18–21. PAUSA vigente.
 - 30 nov (reunión de ideas, Sensei): huecos del sáb 5 y lun 7 cubiertos (tatami helado y mae-geri); semana del 14 dic: Funakoshi maestro, kiba-dachi y el minuto antes del examen; carrusel dōjō kun en la quincena 28 dic–10 ene. PAUSA vigente: nada se programa sin que Jorge lo diga.
 - 28 nov (Sensei, con Jorge): v2 de seiza, tigre (foto de la insignia que mandó Jorge), cadera y ascensor publicadas del tirón a petición de Jorge (14:30–14:45). Quedan libres lun 30 nov, sáb 5 y lun 7 dic. Mano vacía y notas del móvil siguen en pausa (borrador) hasta su v2.
 - 27 nov (cierre, Sensei): **PAUSA — Jorge pide no publicar ningún reel hasta que los revise y mande correcciones.** Los 5 programados pasan a borrador en Metricool. Ninguna tarea programa, reactiva ni publica nada hasta que Jorge lo diga en la oficina o el buzón.

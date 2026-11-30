@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>notas-movil v2 · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun2.js';
+const { U, N } = C;
+const S = C.iniciar({ rumbo: 0 }), { ctx, esc, P, k } = S;
+window.DURACION = C.DUR2[2];   // 3,5 s
+const NOTA = ['3. Kiai (grito)', 'con gallo.'];
+const T_AIRE = [0.0, 0.6], T_KIAI = 0.7, T_GALLO = 1.45, T_TAPA = [1.75, 2.1];
+// Bocadillo de kiai con gallo: «¡KI-AI-» firme y la última sílaba «iiik!» sube de golpe, más pequeña, con quiebre
+function bocadilloGallo(ctx, t) {
+  const p = U.prog(t, T_KIAI, T_KIAI + 0.2); if (p <= 0) return;
+  const g = U.prog(t, T_GALLO, T_GALLO + 0.12), sal = U.easeOut(g);
+  const e = N.bocadillo ? 1 : 1;
+  const x = 540, y = 1515;
+  ctx.save(); ctx.translate(x, y);
+  const pop = 1 + 0.3 * Math.max(0, 1 - (t - T_KIAI) * 5) * (1 - g);
+  ctx.scale(0.82 * pop * U.easeOut(p), 0.82 * pop * U.easeOut(p));
+  ctx.font = '900 132px Inter, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const a = '¡KI-AI-', b = 'iiik!';
+  const wa = ctx.measureText(a).width; ctx.font = '900 100px Inter, sans-serif'; const wb = ctx.measureText(b).width; ctx.font = '900 132px Inter, sans-serif';
+  const W = wa + wb + 90, H = 250;
+  ctx.fillStyle = C.PAPEL; ctx.strokeStyle = C.TINTA; ctx.lineWidth = 10; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(-W / 2, -H / 2 - 30 * sal, W, H + 30 * sal, 80); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.TINTA;
+  const x0 = -W / 2 + 45, tem = Math.sin(t * 60) * 3 * (1 - g);
+  ctx.fillText(a, x0, 14 + tem);
+  // gallo: sube, se inclina y tiembla
+  ctx.save(); ctx.translate(x0 + wa, 14 - 95 * sal); ctx.rotate(-0.2 * sal + Math.sin(t * 45) * 0.04 * sal); ctx.font = '900 100px Inter, sans-serif';
+  if (g > 0) ctx.fillText(b, 0, 0); ctx.restore();
+  ctx.restore();
+}
+window.render = (t) => {
+  k.colocar(0, 0, 0);
+  const tapa = U.easeOut(U.prog(t, T_TAPA[0], T_TAPA[1]));
+  const base = C.mezclar(P.yoi, P['tapar-boca'], tapa);
+  k.aplicarPose(base);
+  const aire = U.prog(t, T_AIRE[0], T_AIRE[1]);
+  const grito = U.easeOut(U.prog(t, T_KIAI, T_KIAI + 0.08)) * (1 - U.prog(t, T_GALLO, T_GALLO + 0.15));
+  const cara0 = { ojos: 0.8 * aire, cejas: 0.4 * aire, sonrisa: 0.1 };
+  let cara = C.mezclarCara(cara0, { ...C.CARAS.kiai, grito: 0.8 }, grito);
+  const gal = U.prog(t, T_GALLO, T_GALLO + 0.15) * (1 - tapa);
+  cara = C.mezclarCara(cara, C.CARAS.gallo, gal);
+  const sorp = tapa; cara = C.mezclarCara(cara, { ojos: 1, cejas: 0.8, sonrisa: 0 }, sorp);
+  k.cara({ ...cara, parpadeo: U.parpadeo(t, [3.25], 0.4) });
+  // reojo (giro de cabeza) tras taparse
+  const reojo = U.prog(t, 2.3, 2.7);
+  k.aplicarPose({ ...base, cabeza: { ...(base.cabeza || {}), giro: 20 * reojo } });
+  C.cam(esc, 'cara', { distancia: 3.2 - 0.4 * U.prog(t, 0, 3.5), centro: [0, 1.78, 0] });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  bocadilloGallo(ctx, t);
+  const hoja = C.hojaConCabecera(ctx, {});
+  C.nota(ctx, hoja, NOTA, U.prog(t, 0.1, 1.2), t);
+};
+</script></body></html>

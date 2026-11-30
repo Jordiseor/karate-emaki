@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mano vacía · plano 04 v2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx, U } = C.iniciar2D(); const { H2, MV } = C;
+window.DURACION = 3.5;
+const txt = (s, x, y, size, color, a = 1) => { ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${size}px "Montserrat","Arial Black",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = C.PAPEL; ctx.strokeText(s, x, y); ctx.fillStyle = color; ctx.fillText(s, x, y); ctx.restore(); };
+const aparece = (t, a, b) => U.clamp(U.prog(t, a, b));
+// PLANO 4 (10,5–14,0): 唐 se escribe en el marco izquierdo, '= China'; al final 唐手 'mano china'.
+const OPT = { w: 360, h: 520, size: 110, y: 880 };
+window.render = (t) => {
+  C.papel(ctx);
+  const m = MV.marcosVacios(ctx, t, Object.assign({ p: 1, ondas: 0, relleno: [aparece(t, 0.2, 0.5), 0] }, OPT));
+  const [x, y, w, h] = m.izq;
+  H2.kanji(ctx, '唐', x + w / 2, y + h / 2, 330, { prog: U.prog(t, 0.2, 1.8), color: C.ROJO });
+  txt('= China', x + w / 2, y + h + 70, 84, C.TINTA, aparece(t, 1.6, 2.0));
+  const f = aparece(t, 2.7, 3.1);
+  if (f > 0) { ctx.save(); ctx.globalAlpha = f; H2.kanji(ctx, '唐手', 540, 1440, 160, { prog: 1, color: C.TINTA }); ctx.restore(); txt('«mano china»', 540, 1565, 64, C.TINTA, f); }
+  C.tarjeta(ctx, t, ['唐 = China'], { t0: 0.1, y: 330 });
+};
+</script></body></html>

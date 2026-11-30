@@ -1,0 +1,68 @@
+{
+ "nombre": "tropiezo-atras",
+ "descripcion": "Tropiezo hacia atrás (plano 4): pie derecho levantado y enredado delante (cadera 38°, rodilla 58°), el izquierdo da el paso atrás sobre la punta, tronco echado 14° hacia atrás y brazos en aspa en el aire. Va antes de la caída: mezclar(P.yoi, esta, f) y luego tumbar/sentar con sentado-pulgar (k.inclinar(-f·30) para el desequilibrio). Cara: k.cara({ ojos: 1, cejas: 0.9, sonrisa: 0.7 }).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": -24,
+  "abre": 6,
+  "gira": 5
+ },
+ "rodillaI": 14,
+ "tobilloI": {
+  "flex": -28,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": 38,
+  "abre": 6,
+  "gira": 5
+ },
+ "rodillaD": 58,
+ "tobilloD": {
+  "flex": 6,
+  "ladeo": 0
+ },
+ "tronco": {
+  "inclina": -14
+ },
+ "cabeza": {
+  "inclina": -8
+ },
+ "manoI": 1,
+ "manoD": 1,
+ "brazoI": {
+  "adelante": 70,
+  "abre": 70,
+  "gira": 0
+ },
+ "codoI": 20,
+ "brazoD": {
+  "adelante": 95,
+  "abre": 55,
+  "gira": 0
+ },
+ "codoD": 30,
+ "medidas": {
+  "mano_D": [
+   -0.588,
+   1.548,
+   0.16
+  ],
+  "mano_I": [
+   0.672,
+   1.392,
+   0.12
+  ],
+  "tobillo_I": [
+   0.168,
+   0.198,
+   -0.417
+  ],
+  "tobillo_D": [
+   -0.127,
+   0.185,
+   0.113
+  ],
+  "altura_cadera_m": 0.952
+ }
+}

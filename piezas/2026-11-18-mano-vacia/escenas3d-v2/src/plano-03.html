@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mano vacía · plano 03 v2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx, U } = C.iniciar2D(); const { H2, MV } = C;
+window.DURACION = 3.0;
+// PLANO 3 v2 (7,5–10,5): «kara» con dos marcos vacíos y onda; al final los marcos quedan vacíos para el plano 4.
+window.render = (t) => {
+  C.papel(ctx);
+  const on = U.clamp(U.prog(t, 0.8, 2.0)) * (1 - U.clamp(U.prog(t, 2.5, 2.9)));
+  MV.marcosVacios(ctx, t, { p: U.prog(t, 0, 0.6), ondas: on, y: 900, size: 140 });
+  C.tarjeta(ctx, t, ['«kara» se escribe', 'de dos maneras'], { t0: 0.1, y: 330 });
+};
+</script></body></html>

@@ -1,0 +1,69 @@
+{
+ "nombre": "lio-cinturon",
+ "descripcion": "Cinturón enredado (plano 2): de pie, brazos cruzados delante del pecho (mano izquierda a la derecha de la línea media y viceversa, la derecha por debajo), puños cerrados que sujetan el cinturón, cabeza ladeada 12° mirando a cámara. El cinturón NO va en la pose: ponlo con crearCinturonSuelto() y mueve sus puntas hacia k.punto('manoI') / k.punto('manoD'). Con k.cinturon('blanco') quita el cinturón puesto si quieres que no haya doble.",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 2.2,
+  "abre": 6.6,
+  "gira": 27.7
+ },
+ "rodillaI": 5,
+ "tobilloI": {
+  "flex": -0.1,
+  "ladeo": -4.8
+ },
+ "piernaD": {
+  "adelante": 2.2,
+  "abre": 6.6,
+  "gira": 27.7
+ },
+ "rodillaD": 5,
+ "tobilloD": {
+  "flex": -0.1,
+  "ladeo": -4.8
+ },
+ "tronco": {
+  "inclina": 4
+ },
+ "cabeza": {
+  "inclina": 6,
+  "ladeo": 12
+ },
+ "manoI": 0,
+ "manoD": 0,
+ "brazoI": {
+  "adelante": 40.5,
+  "abre": -6.9,
+  "gira": -69
+ },
+ "codoI": 73,
+ "brazoD": {
+  "adelante": 39,
+  "abre": -3.5,
+  "gira": -79.2
+ },
+ "codoD": 66.2,
+ "medidas": {
+  "mano_D": [
+   0.13,
+   1.042,
+   0.277
+  ],
+  "mano_I": [
+   -0.146,
+   1.119,
+   0.295
+  ],
+  "tobillo_I": [
+   0.17,
+   0.075,
+   0
+  ],
+  "tobillo_D": [
+   -0.17,
+   0.075,
+   0
+  ],
+  "altura_cadera_m": 0.951
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "nombre": "sentado-pulgar",
+ "descripcion": "Sentado en el tatami (plano 4 y 5): piernas estiradas delante, algo abiertas, tronco erguido, mano izquierda apoyada atrás en el suelo y puño derecho con el pulgar hacia arriba a la altura del pecho. Aplicar SIEMPRE con ponerPose(k, P['sentado-pulgar']) (o k.aplicarPose(p, { suelo: false, altura })): lleva `aplicar` en el JSON. Cara: k.cara({ sonrisa: 0.8, parpadeo: 0 }).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 86,
+  "abre": 8,
+  "gira": 8
+ },
+ "rodillaI": 8,
+ "tobilloI": {
+  "flex": 0,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": 84,
+  "abre": 8,
+  "gira": 8
+ },
+ "rodillaD": 14,
+ "tobilloD": {
+  "flex": 0,
+  "ladeo": 0
+ },
+ "tronco": {
+  "inclina": -3
+ },
+ "cabeza": {
+  "inclina": -2,
+  "ladeo": 6
+ },
+ "manoI": 1,
+ "manoD": 0,
+ "brazoI": {
+  "adelante": -35,
+  "abre": 25,
+  "gira": 0
+ },
+ "codoI": 10,
+ "brazoD": {
+  "adelante": 78,
+  "abre": 22,
+  "gira": 0
+ },
+ "codoD": 85,
+ "munecaD": {
+  "gira": 0
+ },
+ "medidas": {
+  "mano_D": [
+   -0.269,
+   0.936,
+   0.3
+  ],
+  "mano_I": [
+   0.395,
+   0.231,
+   -0.242
+  ],
+  "tobillo_I": [
+   0.198,
+   0.148,
+   0.803
+  ],
+  "tobillo_D": [
+   -0.191,
+   0.08,
+   0.787
+  ],
+  "altura_cadera_m": 0.321
+ }
+}

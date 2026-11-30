@@ -1,0 +1,68 @@
+{
+ "nombre": "agarrar-pie",
+ "descripcion": "A la pata coja agarrándose un pie (plano 1): apoyado en el pie izquierdo (rodilla algo doblada), pierna derecha atrás con la rodilla a 118° y el pie cogido con la mano derecha; tronco inclinado 8° hacia delante y brazo izquierdo abierto para el equilibrio. Para saltitos: sube/baja la cadera con k.aplicarPose(p, { altura: 0..0.03 }) o mezcla con mano-hara. Cara: k.cara({ cejas: -0.5, ojos: 0.5 }).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 2,
+  "abre": 4,
+  "gira": 8
+ },
+ "rodillaI": 8,
+ "tobilloI": {
+  "flex": -0.1,
+  "ladeo": -4.8
+ },
+ "piernaD": {
+  "adelante": -12,
+  "abre": 6,
+  "gira": 0
+ },
+ "rodillaD": 118,
+ "tobilloD": {
+  "flex": -15,
+  "ladeo": 0
+ },
+ "tronco": {
+  "inclina": 8
+ },
+ "cabeza": {
+  "inclina": 6
+ },
+ "manoI": 1,
+ "manoD": 0,
+ "brazoI": {
+  "adelante": 40,
+  "abre": 62,
+  "gira": 0
+ },
+ "codoI": 25,
+ "brazoD": {
+  "adelante": -33,
+  "abre": -4,
+  "gira": 0
+ },
+ "codoD": 0,
+ "medidas": {
+  "mano_D": [
+   -0.119,
+   0.908,
+   -0.326
+  ],
+  "mano_I": [
+   0.632,
+   1.186,
+   0.284
+  ],
+  "tobillo_I": [
+   0.141,
+   0.093,
+   -0.028
+  ],
+  "tobillo_D": [
+   -0.115,
+   0.772,
+   -0.399
+  ],
+  "altura_cadera_m": 0.969
+ }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>notas-movil v2 · plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun2.js';
+import { espejo } from '../../../../animacion/3d/karateka3d.js';
+const { U, N } = C;
+const S = C.iniciar({ rumbo: 0 }), { ctx, esc, P, k } = S;
+window.DURACION = C.DUR2[1];   // 3,5 s
+const NOTA = ['2. Atarme el', 'cinturón. Ni idea.'];
+C.ponerSinCinturon(k, false);                       // el cinturón puesto desaparece: lo lleva en las manos
+const cinta = C.crearCinturonSuelto({ color: 'blanco', largo: 2.4, ancho: 0.085, grosor: 0.02 });
+esc.escena.add(cinta.raiz);
+const aA = P['lio-cinturon'];
+window.render = (t) => {
+  k.colocar(0, 0, 0);
+  // 0-0.8 sujeta el cinturón con las dos manos; 0.8-2.4 se enreda (balanceo de brazos); 2.4-3.5 mira a cámara «¿?»
+  const lio = U.easeInOut(U.prog(t, 0.5, 1.5));
+  const pas = Math.sin(t * 7) * 6 * U.prog(t, 0.8, 1.4) * (1 - U.prog(t, 2.4, 2.8));
+  let pose = C.mezclar(P.neutra, aA, lio);
+  pose = { ...pose, brazoI: { ...pose.brazoI, adelante: (pose.brazoI.adelante || 0) + pas }, brazoD: { ...pose.brazoD, adelante: (pose.brazoD.adelante || 0) - pas },
+           cabeza: { ...(pose.cabeza || {}), ladeo: 12 * U.prog(t, 1.8, 2.5) } };
+  if (t < 0.5) { const n = C.poseMovil(P, 0); pose = { ...C.mezclar(P.neutra, C.poseMovil(P, 0.8), U.prog(t, 0, 0.5)) }; }
+  k.aplicarPose(pose);
+  const sor = U.prog(t, 2.2, 2.6);
+  k.cara({ ojos: 0.9 * sor + 0.2, cejas: 0.9 * sor, sonrisa: 0.05, torcida: 0.6 * sor, parpadeo: U.parpadeo(t, [1.0, 3.2], 0.5) });
+  // cinturón: entre las manos; una punta larga arrastrando, otra cortita
+  const A = k.punto('manoI'), B = k.punto('manoD');
+  cinta.entre(A, B, { holgura: 1 });
+  C.cam(esc, 'media', { centro: [0, 1.72, 0], distancia: 8.4 });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  // «?» de tinta sobre la cabeza
+  const h = esc.proyectar(k.punto('cabeza')), q = U.prog(t, 2.3, 2.6);
+  if (q > 0) { ctx.save(); ctx.translate(h.x + 130, h.y - 190); ctx.rotate(0.15 + 0.1 * Math.sin(t * 6)); const e = U.easeOut(q) * 1.0;
+    ctx.scale(e, e); ctx.font = '900 190px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1A1A1A'; ctx.fillText('?', 0, 0); ctx.restore(); }
+  const hoja = C.hojaConCabecera(ctx, { escala: 1 + 0.004 * Math.sin(t * 1.5) });
+  C.nota(ctx, hoja, NOTA, U.prog(t, 0.2, 1.7), t);
+};
+</script></body></html>

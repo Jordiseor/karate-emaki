@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mano vacía · plano 10 v2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx, esc, P, U } = C.iniciar3D(); const { Karateka3D, H2 } = C;
+window.DURACION = 3.0;
+// PLANO 10 v2 (32,0–35,0): karateka a cámara, brazos cruzados, sonríe; 唐手 → 空手 rojo (bucle con plano 1: y 900, size 470).
+const k = new Karateka3D({ cinturon: 'negro' }); esc.escena.add(k.raiz);
+const CRUZ = Object.assign({}, P.yoi, { brazoI: { adelante: 35, abre: -30 }, brazoD: { adelante: 35, abre: -30 }, codoI: 100, codoD: 100, manoI: 0, manoD: 0 });
+k.colocar(0, 0, 0).aplicarPose(CRUZ);
+window.render = (t) => {
+  C.papel(ctx);
+  k.cara({ sonrisa: 0.6, cejas: 0.3, parpadeo: (t > 1.2 && t < 1.3) ? 1 : 0 });
+  esc.orbita({ centro: [0, 1.85, 0], distancia: 10.5, elevacion: 3, fov: 28, alto: 0, azimut: 0 });
+  esc.dibujar(ctx);
+  const fl = Math.sin(t * 3) * 14;
+  const a1 = 1 - U.clamp(U.prog(t, 1.4, 1.8));
+  const p2 = U.easeInOut(U.clamp(U.prog(t, 1.5, 2.3)));
+  if (a1 > 0) { ctx.save(); ctx.globalAlpha = a1; H2.kanji(ctx, '唐手', 540, 900 + fl, 470, { prog: 1, color: C.TINTA }); ctx.restore(); }
+  if (p2 > 0) { ctx.save(); ctx.globalAlpha = U.clamp(p2 * 1.5); H2.kanji(ctx, '空手', 540, 900 + (1 - p2) * fl, 470, { prog: 1, color: C.ROJO }); ctx.restore(); }
+  C.tarjeta(ctx, t, ['¿Sabías que era', '«mano china»?'], { t0: 0.1, y: 330 });
+};
+</script></body></html>

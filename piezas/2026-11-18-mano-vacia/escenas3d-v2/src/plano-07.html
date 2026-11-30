@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mano vacía · plano 07 v2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx, U } = C.iniciar2D(); const { H2, MV } = C;
+window.DURACION = 3.0;
+const txt = (s, x, y, size, color, a = 1) => { ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${size}px "Montserrat","Arial Black",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = C.PAPEL; ctx.strokeText(s, x, y); ctx.fillStyle = color; ctx.fillText(s, x, y); ctx.restore(); };
+const aparece = (t, a, b) => U.clamp(U.prog(t, a, b));
+// PLANO 7 (20,5–23,5): la línea avanza a 1935; el libro gira y pasa a manual con 空手 en el lomo.
+window.render = (t) => {
+  C.papel(ctx);
+  const bx = 540, by = 880;
+  ctx.fillStyle = C.TINTA; ctx.beginPath(); ctx.arc(bx - 190, by - 150, 78, 0, 6.283); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx - 400, by + 310); ctx.quadraticCurveTo(bx - 400, by - 40, bx - 190, by - 60); ctx.quadraticCurveTo(bx - 20, by - 40, bx - 20, by + 310); ctx.closePath(); ctx.fill();
+  MV.libro2D(ctx, bx + 150, by + 40, 330, { texto: '唐手', texto2: '空手', lomo: false, lomo2: true, flip: U.prog(t, 0.6, 1.6) });
+  MV.lineaTiempo(ctx, 1 + Math.min(1, U.prog(t, 0.1, 1.5)), { y: 1330, etiquetas: ['1922', '1935', '1936'] });
+  C.tarjeta(ctx, t, ['1935:', '«mano vacía»'], { t0: 0.1, y: 330 });
+};
+</script></body></html>

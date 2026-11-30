@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>notas-movil v2 · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun2.js';
+const { U, N } = C;
+const S = C.iniciar({ rumbo: 0 }), { ctx, esc, P, k } = S;
+window.DURACION = C.DUR2[0];   // 3,5 s
+import { espejo as esp } from '../../../../animacion/3d/karateka3d.js';
+const NOTA = ['1. Tatami helado.', 'Pies congelados.'];
+// Secuencia de pose: 0-0.5 punta al tatami, 0.5-0.8 lo retira, 0.8-2.7 saltitos alternando, 2.7-3.5 agarra el pie
+function pose(t) {
+  const base = P['pie-tatami-frio'], ag = P['agarrar-pie'], agE = esp(ag);
+  const tr = (p) => C.temblar(p, t, 0.8);
+  if (t < 0.55) return { p: tr(base), alt: 0 };
+  if (t < 0.95) return { p: tr(C.mezclar(base, P.neutra, U.easeOut(U.prog(t, 0.55, 0.95)))), alt: 0 };
+  if (t < 2.7) {
+    const u = (t - 0.95) / 0.45, ciclo = Math.floor(u), fase = u - ciclo;      // saltito cada 0,45 s
+    const aTarget = (ciclo % 2 === 0) ? ag : agE, aPrev = (ciclo % 2 === 0) ? agE : ag;
+    const ent = ciclo === 0 ? U.prog(t, 0.95, 1.15) : 1;
+    const q = ciclo === 0 ? C.mezclar(P.neutra, aTarget, ent) : C.mezclar(aPrev, aTarget, U.easeInOut(U.prog(fase, 0, 0.35)));
+    return { p: q, alt: 0.07 * Math.sin(Math.PI * fase), rumbo: (ciclo % 2 === 0 ? 50 : -50) * ent };
+  }
+  const ult = Math.floor((2.7 - 0.95) / 0.45) % 2 === 0 ? ag : agE;
+  return { p: C.temblar(ult, t, 0.6), alt: 0, rumbo: ult === ag ? 50 : -50 };
+}
+window.render = (t) => {
+  const { p, alt, rumbo = 0 } = pose(t);
+  k.colocar(0, 0, rumbo);
+  k.aplicarPose(p, { altura: alt });
+  const cong = U.prog(t, 0.0, 0.2);
+  k.cara({ ojos: 1, cejas: 0.8, sonrisa: 0, torcida: 0.5, parpadeo: U.parpadeo(t, [1.9, 3.1], 0.5) });
+  C.cam(esc, 'frontal');
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  // vaho 2D desde la boca
+  const b = esc.proyectar(k.punto('cabeza'));
+  for (let i = 0; i < 3; i++) {
+    const u = ((t * 0.9) + i / 3) % 1, a = Math.sin(Math.PI * u) * 0.75;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 5;
+    const x = b.x + 90 + 70 * u + i * 12, y = b.y + 40 - 90 * u, r = 22 + 30 * u;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+  // «brrr» de tinta: rayitas junto al cuerpo
+  const hojaT = U.prog(t, 0.2, 0.4);
+  ctx.save(); ctx.globalAlpha = hojaT; ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  const bx = b.x, by = b.y + 330;
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const vib = Math.sin(t * 38 + i * 2) * 5, x = bx + s * (190 + i * 26) + vib;
+    ctx.beginPath(); ctx.moveTo(x, by - 120 + i * 80); ctx.lineTo(x + s * 4, by - 60 + i * 80); ctx.stroke();
+  }
+  ctx.restore();
+  // 2D marco + cabecera + nota con tecleo desde 1,0 s
+  const hoja = C.hojaConCabecera(ctx, { escala: 1 + 0.004 * Math.sin(t * 1.5) });
+  C.nota(ctx, hoja, NOTA, U.prog(t, 1.0, 2.3), t);
+};
+</script></body></html>

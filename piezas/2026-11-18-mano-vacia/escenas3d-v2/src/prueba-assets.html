@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx } = C.iniciar2D(); const { MV, H2 } = C;
+window.DURACION = 1;
+window.render = (t) => {
+  C.papel(ctx);
+  MV.palabraPartida(ctx, 1, 540, 330, 260);
+  const m = MV.marcosVacios(ctx, 0.3, { y: 760, ondas: 1, w: 300, h: 330, size: 150, relleno:[0,0] });
+  H2.kanji(ctx, '唐', m.izq[0] + m.izq[2] / 2, m.izq[1] + m.izq[3] / 2, 230, { color: C.ROJO, prog: 0.5 });
+  MV.lineaTiempo(ctx, 3, { y: 1050, subs: ['', '', ''] });
+  MV.libro2D(ctx, 270, 1380, 240, { texto: '唐手' });
+  MV.libro2D(ctx, 270 + 330, 1380, 240, { texto: '空手', lomo: true });
+  MV.mesaSiluetas(ctx, 0.5, 540, 1560, 900, { sello: 1 });
+};
+</script></body></html>

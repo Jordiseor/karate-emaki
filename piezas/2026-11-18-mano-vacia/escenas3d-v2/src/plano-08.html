@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mano vacía · plano 08 v2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from '../../escenas3d/src/comun.js';
+const { ctx, U } = C.iniciar2D(); const { MV } = C;
+window.DURACION = 4.0;
+// PLANO 8 v2 (23,5–27,5): hito 1936, cartel Naha, mesa con siluetas, reloj, sello «?». Sin Funakoshi.
+window.render = (t) => {
+  C.papel(ctx);
+  MV.lineaTiempo(ctx, 2 + U.clamp(U.prog(t, 0, 0.9)), { y: 570, size: 90 });
+  const a = U.clamp(U.prog(t, 0.2, 0.7));
+  ctx.save(); ctx.globalAlpha = a; ctx.font = '900 110px "Montserrat","Arial Black",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.TINTA; ctx.fillText('Naha', 540, 860);
+  ctx.strokeStyle = C.TINTA; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(300, 940); ctx.lineTo(780, 940); ctx.stroke(); ctx.restore();
+  MV.mesaSiluetas(ctx, t, 540, 1250, 920, { n: 5, reloj: U.prog(t, 0.4, 0.8), sello: U.prog(t, 2.0, 2.4) });
+  C.aviso(ctx, t, 'según la transcripción', { t0: 2.6, y: 1500 });
+  C.tarjeta(ctx, t, ['[r]1936[/r]: Naha,', 'sin decidir'], { t0: 0.1, y: 330 });
+};
+</script></body></html>
