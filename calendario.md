@@ -16,13 +16,13 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Sáb 28 nov | 19:30 | Seiza: minuto 1 contra minuto 10 (`2026-11-17-seiza`) | Anécdotas y humor del dōjō | v2 publicada sáb 28 nov 14:30 (Metricool 445434360), pedido por Jorge |
 | Quincena 16–29 nov | — | Interactivo: De Okinawa a Tokio en 36 años (`2026-11-12-linea-temporal`) | Historia | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público del interactivo (propuesto jue 26 nov 19:30) |
 | Lun 30 nov | 19:30 | El tigre del Shotokan es un juego de palabras (`2026-11-18-tigre`) | Curiosidades | v2 publicada sáb 28 nov 14:35 (Metricool 445434397), pedido por Jorge |
-| Mié 2 dic | 19:30 | De «mano china» a «mano vacía» (`2026-11-18-mano-vacia`) | Historia | EN PAUSA por Jorge: borrador en Metricool 444627702 (no se publica) |
+| Lun 30 nov | 12:10 | De «mano china» a «mano vacía» v2 (`2026-11-18-mano-vacia`) | Historia | Programada 30 nov 12:10 (Metricool 447504921), pedido por Jorge |
 | Sáb 5 dic | 19:30 | La cadera no es un adorno (`2026-11-19-cadera`) | Ciencia | v2 publicada sáb 28 nov 14:40 (Metricool 445434431), pedido por Jorge |
 | Quincena 30 nov–13 dic | — | Interactivo: Embusen de Heian Shodan (`2026-11-16-embusen`) | Técnica | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público (propuesto jue 10 dic 19:30); pasos 18–21 «a confirmar» |
-| Sáb 5 dic | 19:30 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Investigación hecha (dosier); ocupa el hueco de la cadera, publicada el 28 nov |
+| Lun 30 nov | 12:20 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Programada 30 nov 12:20 (Metricool 447505147), pedido por Jorge |
 | Lun 7 dic | 19:30 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Investigación hecha (dosier); ocupa el hueco del ascensor, publicado el 28 nov |
 | Mié 9 dic | 19:30 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Investigación hecha (dosier); sustituye al dōjō 1939–1945, que Jorge devolvió («No me gusta») |
-| Sáb 12 dic | 19:30 | Notas del móvil de un cinturón blanco (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | EN PAUSA por Jorge: borrador en Metricool 444627724 (no se publica) |
+| Lun 30 nov | 12:15 | Notas del móvil v2 (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | Programada 30 nov 12:15 (Metricool 447505091), pedido por Jorge |
 | Lun 14 dic | 19:30 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Investigación hecha (dosier) |
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Investigación hecha (dosier) |
 | Sáb 19 dic | 19:30 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor del dōjō | Investigación hecha (dosier) |
@@ -31,6 +31,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Quincena 28 dic–10 ene | — | Carrusel: Dōjō kun y niju kun: no son lo mismo (`2026-11-30-dojo-kun`) | Historia | Investigación hecha (dosier) |
 
 Notas:
+- 30 nov (Sensei, con Jorge): «sube 3 vídeos hoy». Mano vacía v2, notas del móvil v2 y tatami helado montados y programados a las 12:10, 12:15 y 12:20. Quedan libres mié 2, sáb 5 y sáb 12 dic.
 - 30 nov (producción, Sensei): storyboards de las 6 piezas del 5–19 dic y del carrusel dōjō kun. Mano vacía y notas del móvil v2 animadas (a montaje); el borrador de mano vacía del mié 2 dic en Metricool es la v1 y no sale. Carruseles línea temporal y ¿puntúa o no? hechos; embusen espera los pasos 18–21. PAUSA vigente.
 - 30 nov (reunión de ideas, Sensei): huecos del sáb 5 y lun 7 cubiertos (tatami helado y mae-geri); semana del 14 dic: Funakoshi maestro, kiba-dachi y el minuto antes del examen; carrusel dōjō kun en la quincena 28 dic–10 ene. PAUSA vigente: nada se programa sin que Jorge lo diga.
 - 28 nov (Sensei, con Jorge): v2 de seiza, tigre (foto de la insignia que mandó Jorge), cadera y ascensor publicadas del tirón a petición de Jorge (14:30–14:45). Quedan libres lun 30 nov, sáb 5 y lun 7 dic. Mano vacía y notas del móvil siguen en pausa (borrador) hasta su v2.

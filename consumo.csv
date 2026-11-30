@@ -227,3 +227,10 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-11-30,animador,2026-11-23-puntua-o-no (carrusel),sonnet,81696,22,5.7
 2026-11-30,animador,2026-11-12-linea-temporal (carrusel),sonnet,38407,8,1.5
 2026-11-30,animador,2026-11-16-embusen (carrusel A–E),sonnet,95153,17,6.8
+2026-11-30,editor,2026-11-18-mano-vacia v2 (montaje + voz),sonnet,50227,20,4.3
+2026-11-30,editor,2026-11-23-notas-movil v2 (montaje + voz),sonnet,60996,23,4.6
+2026-11-30,modelador-3d,poses tatami helado,sonnet,36249,12,1.7
+2026-11-30,marketing,2026-11-30-tatami-helado (copy),haiku,23621,5,0.3
+2026-11-30,animador,2026-11-30-tatami-helado (planos 1–3 + reencuadre 1 y 6),sonnet,66664,21,3.2
+2026-11-30,animador,2026-11-30-tatami-helado (planos 4–6),sonnet,95771,35,5.5
+2026-11-30,editor,2026-11-30-tatami-helado (montaje + voz),sonnet,32976,11,1.2
