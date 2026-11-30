@@ -16,13 +16,13 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Sáb 28 nov | 19:30 | Seiza: minuto 1 contra minuto 10 (`2026-11-17-seiza`) | Anécdotas y humor del dōjō | v2 publicada sáb 28 nov 14:30 (Metricool 445434360), pedido por Jorge |
 | Quincena 16–29 nov | — | Interactivo: De Okinawa a Tokio en 36 años (`2026-11-12-linea-temporal`) | Historia | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público del interactivo (propuesto jue 26 nov 19:30) |
 | Lun 30 nov | 19:30 | El tigre del Shotokan es un juego de palabras (`2026-11-18-tigre`) | Curiosidades | v2 publicada sáb 28 nov 14:35 (Metricool 445434397), pedido por Jorge |
-| Lun 30 nov | 12:10 | De «mano china» a «mano vacía» v2 (`2026-11-18-mano-vacia`) | Historia | Programada 30 nov 12:10 (Metricool 447504921), pedido por Jorge |
+| Lun 30 nov | 12:10 | De «mano china» a «mano vacía» v2 (`2026-11-18-mano-vacia`) | Historia | Publicada 30 nov 12:10 (https://www.instagram.com/reel/DgXRAPXSUNT/) |
 | Sáb 5 dic | 19:30 | La cadera no es un adorno (`2026-11-19-cadera`) | Ciencia | v2 publicada sáb 28 nov 14:40 (Metricool 445434431), pedido por Jorge |
 | Quincena 30 nov–13 dic | — | Interactivo: Embusen de Heian Shodan (`2026-11-16-embusen`) | Técnica | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público (propuesto jue 10 dic 19:30); pasos 18–21 «a confirmar» |
-| Lun 30 nov | 12:20 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Programada 30 nov 12:20 (Metricool 447505147), pedido por Jorge |
+| Lun 30 nov | 12:20 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Publicada 30 nov 12:20 (https://www.instagram.com/reel/DgXSM9whXIG/) |
 | Lun 7 dic | 19:30 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Investigación hecha (dosier); ocupa el hueco del ascensor, publicado el 28 nov |
 | Mié 9 dic | 19:30 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Investigación hecha (dosier); sustituye al dōjō 1939–1945, que Jorge devolvió («No me gusta») |
-| Lun 30 nov | 12:15 | Notas del móvil v2 (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | Programada 30 nov 12:15 (Metricool 447505091), pedido por Jorge |
+| Lun 30 nov | 12:15 | Notas del móvil v2 (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | Publicada 30 nov 12:15 (https://www.instagram.com/reel/DgXRmKHy6tx/) |
 | Lun 14 dic | 19:30 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Investigación hecha (dosier) |
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Investigación hecha (dosier) |
 | Sáb 19 dic | 19:30 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor del dōjō | Investigación hecha (dosier) |
