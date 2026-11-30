@@ -14,7 +14,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mar 24 nov | 10:15 | Kumite v2: ¿cuánto vale cada golpe? (`2026-11-16-kumite-puntos`) | Competición | Publicada (Instagram), pedido por Jorge |
 | Mié 25 nov | 19:30 | Mismo puño, distinto golpe: el tiempo de contacto (`2026-11-17-tiempo-contacto`) | Ciencia | Publicada y borrada por Jorge el 26 nov; descartada (animación y guion/ritmo) |
 | Sáb 28 nov | 19:30 | Seiza: minuto 1 contra minuto 10 (`2026-11-17-seiza`) | Anécdotas y humor del dōjō | v2 publicada sáb 28 nov 14:30 (Metricool 445434360), pedido por Jorge |
-| Quincena 16–29 nov | — | Interactivo: De Okinawa a Tokio en 36 años (`2026-11-12-linea-temporal`) | Historia | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público del interactivo (propuesto jue 26 nov 19:30) |
+| Lun 30 nov | 18:10 | Carrusel: De Okinawa a Tokio en 36 años (`2026-11-12-linea-temporal`) | Historia | Programado 30 nov 18:10 (Metricool 448079374), pedido por Jorge |
 | Lun 30 nov | 19:30 | El tigre del Shotokan es un juego de palabras (`2026-11-18-tigre`) | Curiosidades | v2 publicada sáb 28 nov 14:35 (Metricool 445434397), pedido por Jorge |
 | Lun 30 nov | 12:10 | De «mano china» a «mano vacía» v2 (`2026-11-18-mano-vacia`) | Historia | Publicada 30 nov 12:10 (https://www.instagram.com/reel/DgXRAPXSUNT/) |
 | Sáb 5 dic | 19:30 | La cadera no es un adorno (`2026-11-19-cadera`) | Ciencia | v2 publicada sáb 28 nov 14:40 (Metricool 445434431), pedido por Jorge |
@@ -26,11 +26,12 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Lun 14 dic | 19:30 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Investigación hecha (dosier) |
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Investigación hecha (dosier) |
 | Sáb 19 dic | 19:30 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor del dōjō | Investigación hecha (dosier) |
-| Quincena 14–27 dic | — | Interactivo: ¿Eres juez de kumite? ¿Puntúa o no? (`2026-11-23-puntua-o-no`) | Competición | En aprobación de Jorge (falta enlace público, como los otros interactivos) |
+| Lun 30 nov | 18:05 | Carrusel: ¿Eres juez de kumite? ¿Puntúa o no? (`2026-11-23-puntua-o-no`) | Competición | Programado 30 nov 18:05 (Metricool 448079328), pedido por Jorge |
 
 | Quincena 28 dic–10 ene | — | Carrusel: Dōjō kun y niju kun: no son lo mismo (`2026-11-30-dojo-kun`) | Historia | Investigación hecha (dosier) |
 
 Notas:
+- 30 nov (Sensei, con Jorge): «publica los carruseles». ¿Puntúa o no? 18:05 y línea temporal 18:10, con los copys de carrusel del Guionista. Quedan libres las quincenas 14–27 dic (carrusel) y 28 dic–10 ene la cubre el dōjō kun.
 - 30 nov (Sensei, con Jorge): «sube 3 vídeos hoy». Mano vacía v2, notas del móvil v2 y tatami helado montados y programados a las 12:10, 12:15 y 12:20. Quedan libres mié 2, sáb 5 y sáb 12 dic.
 - 30 nov (producción, Sensei): storyboards de las 6 piezas del 5–19 dic y del carrusel dōjō kun. Mano vacía y notas del móvil v2 animadas (a montaje); el borrador de mano vacía del mié 2 dic en Metricool es la v1 y no sale. Carruseles línea temporal y ¿puntúa o no? hechos; embusen espera los pasos 18–21. PAUSA vigente.
 - 30 nov (reunión de ideas, Sensei): huecos del sáb 5 y lun 7 cubiertos (tatami helado y mae-geri); semana del 14 dic: Funakoshi maestro, kiba-dachi y el minuto antes del examen; carrusel dōjō kun en la quincena 28 dic–10 ene. PAUSA vigente: nada se programa sin que Jorge lo diga.
