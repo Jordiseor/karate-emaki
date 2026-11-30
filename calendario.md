@@ -19,12 +19,19 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mié 2 dic | 19:30 | De «mano china» a «mano vacía» (`2026-11-18-mano-vacia`) | Historia | EN PAUSA por Jorge: borrador en Metricool 444627702 (no se publica) |
 | Sáb 5 dic | 19:30 | La cadera no es un adorno (`2026-11-19-cadera`) | Ciencia | v2 publicada sáb 28 nov 14:40 (Metricool 445434431), pedido por Jorge |
 | Quincena 30 nov–13 dic | — | Interactivo: Embusen de Heian Shodan (`2026-11-16-embusen`) | Técnica | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público (propuesto jue 10 dic 19:30); pasos 18–21 «a confirmar» |
-| Lun 7 dic | 19:30 | (libre) Antes: el error del ascensor, v2 publicada sáb 28 nov 14:45 (Metricool 445434472) —: tu cabeza no debería subir (`2026-11-23-ascensor`) | Técnica | En aprobación de Jorge |
+| Sáb 5 dic | 19:30 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Investigación hecha (dosier); ocupa el hueco de la cadera, publicada el 28 nov |
+| Lun 7 dic | 19:30 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Investigación hecha (dosier); ocupa el hueco del ascensor, publicado el 28 nov |
 | Mié 9 dic | 19:30 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Investigación hecha (dosier); sustituye al dōjō 1939–1945, que Jorge devolvió («No me gusta») |
 | Sáb 12 dic | 19:30 | Notas del móvil de un cinturón blanco (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | EN PAUSA por Jorge: borrador en Metricool 444627724 (no se publica) |
+| Lun 14 dic | 19:30 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Investigación hecha (dosier) |
+| Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Investigación hecha (dosier) |
+| Sáb 19 dic | 19:30 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor del dōjō | Investigación hecha (dosier) |
 | Quincena 14–27 dic | — | Interactivo: ¿Eres juez de kumite? ¿Puntúa o no? (`2026-11-23-puntua-o-no`) | Competición | En aprobación de Jorge (falta enlace público, como los otros interactivos) |
 
+| Quincena 28 dic–10 ene | — | Carrusel: Dōjō kun y niju kun: no son lo mismo (`2026-11-30-dojo-kun`) | Historia | Investigación hecha (dosier) |
+
 Notas:
+- 30 nov (reunión de ideas, Sensei): huecos del sáb 5 y lun 7 cubiertos (tatami helado y mae-geri); semana del 14 dic: Funakoshi maestro, kiba-dachi y el minuto antes del examen; carrusel dōjō kun en la quincena 28 dic–10 ene. PAUSA vigente: nada se programa sin que Jorge lo diga.
 - 28 nov (Sensei, con Jorge): v2 de seiza, tigre (foto de la insignia que mandó Jorge), cadera y ascensor publicadas del tirón a petición de Jorge (14:30–14:45). Quedan libres lun 30 nov, sáb 5 y lun 7 dic. Mano vacía y notas del móvil siguen en pausa (borrador) hasta su v2.
 - 27 nov (cierre, Sensei): **PAUSA — Jorge pide no publicar ningún reel hasta que los revise y mande correcciones.** Los 5 programados pasan a borrador en Metricool. Ninguna tarea programa, reactiva ni publica nada hasta que Jorge lo diga en la oficina o el buzón.
 - 27 nov (producción, Sensei): notas del móvil aprobada y programada (sáb 12 dic). Jorge devuelve el dōjō 1939–1945 sin decir qué cambiar: queda parado hasta que lo diga. El mié 9 dic lo cubre el podio olímpico (plan B previsto, candidata «gusta»). Ascensor y ¿puntúa o no? a aprobación.

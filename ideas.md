@@ -115,3 +115,75 @@ No repetir (descartadas; fichas en `archivo/ideas-2026-11.md`): tiempo de contac
 - Por qué funciona: Mucho público se examina en diciembre y ve su propio nervio con humor y consuelo.
 - Animación: Burbujas de pensamiento rojas sobre la figura 3D que explotan una a una al empezar el movimiento, con silencio total salvo el kiai.
 - Dato a verificar: que «rei» (礼) es el saludo (inclinación) y se hace antes y después de la kata; no incluir ninguna cifra de aprobados ni reglas de examen concretas (varían por federación).
+
+## Elegidas — reunión del 30 nov 2026
+
+Huecos: sáb 5 y lun 7 dic (se publicaron antes de tiempo seiza, tigre, cadera y ascensor el 28 nov), semana del 14 dic y carrusel de la quincena 28 dic–10 ene. Informe de Tendencias: `informes/tendencias-2026-11-30.md`. Publicado hasta hoy: Ciencia 2, Técnica 2, Humor 2, Curiosidades 2, Historia 1, Competición 1 → se prima Historia y Técnica.
+
+| Pieza | Pilar | Formato | Puntos | Hueco |
+| --- | --- | --- | --- | --- |
+| 2026-11-30-tatami-helado · Tatami helado: el baile del descalzo | Anécdotas y humor | Reel 10 s en bucle (3D) | Candidata «gusta» de Jorge (17) | sáb 5 dic |
+| 2026-11-30-mae-geri · Mae-geri: tu rodilla sube, pero ¿hacia dónde? | Técnica | Reel 30 s (3D) | 5+5+4+5 = 19 | lun 7 dic |
+| 2026-11-30-funakoshi-maestro · Funakoshi no era luchador: era maestro de escuela | Historia | Reel 25 s (3D, siluetas) | 5+5+4+4 = 18 | lun 14 dic |
+| 2026-11-30-kiba-dachi · Kiba-dachi: las rodillas se cierran | Técnica | Reel 25 s (3D) | 4+5+5+4 = 18 | mié 16 dic |
+| 2026-11-30-examen-minuto · El minuto antes de que te llamen al examen | Anécdotas y humor | Reel 15–18 s (3D) | Candidata «gusta» de Jorge (17) | sáb 19 dic |
+| 2026-11-30-dojo-kun · Dōjō kun y niju kun: no son lo mismo | Historia | Carrusel Instagram 4:5 (6 diapositivas) | 4+5+5+5 = 19 | quincena 28 dic–10 ene |
+
+No elegidas: kata sin puntos WKF (dato de «sin puntos visibles» solo de karate.news, dudoso), kangeiko (sin fuente), ¿cómo llegó el karate a España? (sin fuente), romper ladrillos, makiwara (riesgo de seguridad).
+Candidatas nuevas en la oficina: osu (19), se te suelta el obi (18), por qué te quitan el punto (18), bingo de fin de año (18, carrusel), Itosu y las aulas (17), soto/uchi/age-uke (17, carrusel). Siguen: age-uke desvío, katas con otro nombre, POV cinturón. Salen de candidatas: tatami helado y examen (elegidas).
+
+## Propuestas — 30 nov 2026 (fichas de las candidatas nuevas; el resto en `archivo/propuestas-2026-11-30.md`)
+
+### Osu: la palabra que lo dice todo
+- Pilar: Curiosidades
+- Formato: reel 25 s
+- Gancho (primeros 3 s): «¿Qué significa de verdad "¡osu!"?»
+- De qué va: saludo, afirmación y «entendido» en muchos dōjōs. Se cuentan las explicaciones de su origen como lo que son: hipótesis o leyenda, no hechos.
+- Por qué funciona: lo dice todo el público objetivo y genera comentarios («¿en tu dōjō se dice?»).
+- Animación: la palabra en grande cambia de sentido según la escena (saludo, orden, ánimo).
+- Dato a verificar: etimología (se cita «oshi shinobu»), si es palabra de uso militar o universitario, y si todos los estilos la usan.
+
+### Se te suelta el obi en pleno examen (mejora de la idea 3 del informe)
+- Pilar: Anécdotas y humor
+- Formato: reel bucle (12 s)
+- Gancho (primeros 3 s): "Examen de cinturón. Kata perfecto. Y el obi dice: adiós."
+- De qué va: el nudo se afloja en cada giro del kata, la figura lo vigila de reojo y en el último fotograma el obi cae justo al saludo final, que enlaza con el principio. Cierre: "Mándaselo a quien siempre se ata el cinturón en el último segundo".
+- Por qué funciona: bucle (kiai-gallo retuvo 1,32) más un destinatario claro, que es lo que le faltaba al kiai-gallo para compartirse.
+- Animación: cinturón 3D en primer plano con el nudo deshaciéndose en cámara lenta, plano general en el remate.
+- Dato a verificar: ninguno en el chiste. Si se nombra la costumbre de recolocarse el karategi de espaldas al tribunal o al grupo, verificar antes; si no, no sale.
+
+### Por qué te quitan el punto aunque llegue: contacto y zanshin
+- Pilar: Competición
+- Formato: reel (30 s)
+- Gancho (primeros 3 s): «Tu puñetazo llegó y aun así no hay punto. Mira por qué.»
+- De qué va: dos casos de kumite 2026: contacto ligero (máx. 5 cm mano, 10 cm patada según el informe) y zanshin tras puntuar. Distinta de «cómo se puntúa el kumite»: aquí se explica qué lo anula.
+- Por qué funciona: reglas claras rinden (kumite v2 con 10.322 vistas) y genera comentarios («¿te pasó a ti?»).
+- Animación: cámara lenta de un golpe que llega, con una regla de 5 cm en pantalla, y tras puntuar el karateka 3D mantiene la guardia (zanshin) o la baja.
+- Dato a verificar: reglamento WKF 2026 de kumite: límites de contacto, definición de zanshin, penalizaciones, casco obligatorio en menores de 14. Cruzarlo con el kumite ya verificado.
+
+### Bingo de fin de año del dōjō
+- Pilar: Anécdotas y humor
+- Formato: carrusel 4:5 (7 diapositivas: portada, cartón 3x3, 5 con una casilla ampliada y chiste)
+- Gancho (primeros 3 s): "Bingo del dōjō 2026: si tienes 5 casillas, ya eres de los nuestros."
+- De qué va: cartón con 9 situaciones reconocibles (se te olvida el siguiente movimiento, "otra vez" por décima vez, zapatillas fuera del tatami, rodilla que cruje en seiza, etc.). Última diapositiva: "Haz captura, tacha tus casillas y envíasela a tu compañero de fila". Mejora la idea 6 del informe (balance del año): pide comentarios y se manda en lugar de ser una lista personal.
+- Por qué funciona: el carrusel se guarda y el cartón invita a compararse con otro, y cierra el año.
+- Animación: cartón sobre papel #F4EFE6, sellos rojos en las casillas tachadas, figura 3D asomando en las esquinas.
+- Dato a verificar: ninguno. Incluir "osu" o "otagai ni rei" solo con su traducción tomada de una fuente ya verificada en `fuentes.md`.
+
+### Itosu y el karate que entró en las aulas
+- Pilar: Historia
+- Formato: reel 30 s
+- Gancho (primeros 3 s): «Un maestro cambió el karate para que lo practicaran niños.»
+- De qué va: Itosu (Ankō Itosu, maestro okinawense de finales del XIX) habría impulsado su enseñanza en escuelas de Okinawa hacia 1901 y redactó diez preceptos. Por eso hay katas más sencillas para empezar.
+- Por qué funciona: ángulo poco contado, enlaza con las katas que practica cualquier espectador (Heian/Pinan).
+- Animación: silueta de maestro ante un aula de niños en fila; pergamino con «10» que se despliega.
+- Dato a verificar: año (1901 o 1905), si fue pionero o uno de varios, autoría de los diez preceptos y relación Heian/Pinan con él.
+
+### Soto-uke, uchi-uke y age-uke: ¿cuál es cuál? (carrusel)
+- Pilar: Técnica
+- Formato: carrusel 4:5 (6 diapositivas)
+- Gancho (primeros 3 s): «Tres bloqueos, tres trayectorias. ¿Los distingues?» (diapositiva 1)
+- De qué va: una diapositiva por bloqueo (soto-uke, uchi-uke, gedan-barai) con el recorrido del brazo y la zona que protege; última: «Guárdalo para tu próximo examen». No repite age-uke como desvío.
+- Por qué funciona: Metricool apunta guardados altos en carrusel (+92 % al pedirlos) y encaja como chuleta de examen.
+- Animación: diapositivas con la trayectoria del brazo en rojo sobre figura 3D; un vídeo corto de 3 s en la última.
+- Dato a verificar: nombres y trayectorias oficiales (Shotokan JKA), traducción de cada término y zona de protección; elegir tres que no se confundan entre escuelas.

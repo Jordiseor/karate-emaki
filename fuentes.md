@@ -122,3 +122,43 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Reuters vía nippon.com — https://www.nippon.com/en/news/reu20210805KBN2F60AV/ | Primer oro de karate de Sánchez; jueves 5 ago | Media-alta |
 | Sports Destinations — https://www.sportsdestinations.com/sports/martial-arts/kicked-curb-after-2020-karate-seeks-return-games-36389 | Exclusión de París 2024 y LA 2028; WKF busca Brisbane 2032 | Media |
 | olympics.com, LA28 cinco deportes adicionales — https://www.olympics.com/ioc/news/la28-proposes-five-additional-sports-for-olympic-games-in-2028 | Lista de deportes adicionales de LA28 sin karate (9 oct 2023) | Alta (solo por ausencia) |
+
+## Añadidas el 30 nov 2026 (dosieres de la reunión de ideas)
+
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| Britannica, «tatami» — https://britannica.com/technology/tatami | Tatami: esterilla japonesa, núcleo de paja, superficie de junco, ~180 × 90 × 5 cm | Alta |
+| Kotobank, 畳 — https://kotobank.jp/word/畳 | Lectura タタミ; definición; uso desde Heian | Alta |
+| Shuriway, «Shoes» — https://shuriway.com/shoes.html | Suelo del dōjō «puro»; sin zapatos dentro; razón: respeto y limpieza | Media |
+| Wikipedia «Dojo» — https://en.wikipedia.org/wiki/Dojo | 道場 = «lugar del Camino»; no se llevan zapatos; limpieza y respeto | Media (pista) |
+| Corrigan, «FAQ: Why Do We Train Barefoot?» — https://david-corrigan-yczg.squarespace.com/blog/shoes | Higiene, tradición, contacto en patadas; sin estudios | Media-baja |
+| Budo Journeyman — https://budojourneyman.substack.com/p/barefoot-martial-arts | «La suciedad de fuera se queda fuera»; sensación del suelo (opinión) | Baja-media |
+| Yale Karate, Dojo Etiquette — https://karate.sites.yale.edu/dojo-etiquette | Limpieza del dōjō antes de clase | Media |
+| JKA, Manual Técnico de Instructor (español) — https://www.jka.or.jp/wp/wp-content/uploads/2017/04/MANUAL-TECNICO-DE-INSTRUCTOR.pdf | Mae-geri: rodilla al pecho, planta paralela, extensión con snap, recogida 3:7; «la elevación de la rodilla es lo más fundamental»; errores; keage/kekomi solo en yoko-geri | Alta |
+| Bertel, «keage kekomi» (2009) — https://andrebertel.blogspot.com/2009/03/keage-kekomi.html | Keage vs kekomi: uso de la articulación de la rodilla; cita de Asai (whipping/driving) | Media |
+| Bertel, «mae geri» (2011) — https://andrebertel.blogspot.com/2011/05/mae-geri.html | Ejercicio de mae-geri; retirada más rápida que extensión; josokutei | Media |
+| Kurz, Stadion Books — https://stadionbooks.com/?p=1455 | Errores: cámara baja, cuerpo hacia atrás, dos tiempos | Media |
+| Kaczmarski et al., J. Clin. Med. 15:1662 (2026) — https://mdpi-res.com/d_attachment/jcm/jcm-15-01662/article_deploy/jcm-15-01662.pdf | Estudio de mae-geri (kyokushin, n = 28), ángulos antes/después de calentar; sin tiempos | Alta (no usar en pantalla) |
+| Univ. Michigan Shotokan, kihon — https://websites.umich.edu/~shotokan/kihon.html | Mae-geri = «front [snap] kick»; no detalla la técnica | Media |
+| Keio, Mita Hyōron 2022 — https://www.keio.ac.jp/en/about/public-relations/mita-hyoron/other/202205-1 | Maestro de primaria; 1922 a petición de la sección escolar de Okinawa; sigue enseñando tras jubilarse | Media-alta |
+| JKA, Supreme Master (reconfirmado) — https://www.jka.or.jp/en/about-jka/supreme-master-funakoshi-gichin | Instructor en la Escuela Normal de Okinawa (sin fechas); 54 años en 1922; presionado para quedarse | Alta |
+| Shōtōkai, teacher — https://www.shotokai.jp/en_about/en_teacher/ | Mayo 1922 a petición de la sección escolar; no volvió a Okinawa | Alta |
+| SKA, 1900–1945 — https://ska.org/1900-1945 | Maestro de primaria a los 21; práctica nocturna; se quedó por Kanō y Nakayama | Media |
+| The Martial Way — https://www.themartialway.com.au/?p=3587 | 1888 ayudante de maestro; contiene errores (1921, 51 años) | Media-baja |
+| Wikipedia «Gichin Funakoshi» — https://en.wikipedia.org/wiki/Gichin_Funakoshi | Pista: cita autobiografía y Cook 2001; sin años de docencia | Media (pista) |
+| Univ. Michigan Shotokan — https://websites.umich.edu/~shotokan/funakoshi.html | 1922: elegido para exhibición nacional; sin datos de docencia | Media |
+| The Martial Way, kiba-dachi — https://www.themartialway.com.au/?p=7167 | «Dos anchos de hombros», pies paralelos, errores típicos | Media-baja |
+| Gaafar, J Applied Sports Science 5(2), 2015 — https://journals.ekb.eg/article_84476_148b0604e311ae46c918c6e3c39433db.pdf | «Doble del ancho del pecho», pies paralelos, rodillas hacia fuera, razón 1,52 | Media |
+| André Bertel, kiba/shiko, 2020 — https://andrebertel.blogspot.com/2020/12/kiba-dachi-and-shiko-dachi.html | Enseñanza de no colapsar rodillas; riesgo de excederse hacia fuera (opinión) | Media |
+| Karate of Stanford, posturas — https://karate.groups.stanford.edu/resources/kihon/stances | Posturas de tensión exterior: presión de rodillas hacia fuera | Media |
+| Forman et al., IJSPT 18(5), 2023 — https://pmc.ncbi.nlm.nih.gov/articles/PMC10547095 | Valgo de rodilla y riesgo de lesión: asociativo, sin umbral | Media-alta (sentadilla) |
+| Kotobank, 礼 (Daijisen) — https://kotobank.jp/word/礼-151209 | 礼 = inclinar la cabeza en señal de respeto, お辞儀 | Alta |
+| WKF Kata Competition Rules 2024 (PDF oficial) — https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt95fc27277dc6c3ca/65b2a71f5cdaec30633b7983/WKF_Kata_Competition_Rules_2024.pdf | Saludo al inicio y al final de la kata (5.3.1, 5.8, 5.9.1, 6.7-6.10); nombre de la kata tras el saludo | Alta (edición 2024; competición) |
+| JKA, https://www.jka.or.jp/?p=21433 | Dōjō kun: 5 artículos, atribuidos a Funakoshi; «Seek perfection of character» | Alta (atribución) |
+| Yale Karate, https://karate.sites.yale.edu/resources/dojo-kun | Texto del dōjō kun en rōmaji y su inglés | Media-alta |
+| Wikipedia «Dōjō kun», https://en.wikipedia.org/wiki/D%C5%8Dj%C5%8D_kun | Atribución, rumor Sakugawa (sin cita), dōjō kun de otros estilos | Media (pista) |
+| Wikipedia «Nijū kun», https://en.wikipedia.org/wiki/Nij%C5%AB_kun | Kanji, rōmaji y traducción de preceptos; Nakasone 1938 | Media |
+| The Martial Way, «Translating the Niju kun», https://themartialway.com.au/?p=3629 | Matices de rei, sente nashi, gi no tasuke; nombre original; vínculo con el dōjō kun | Media |
+| Publishers Weekly, https://www.publishersweekly.com/9784770027962 | Kodansha, trad. Teramoto; comentarios de Nakasone | Media-alta |
+| Kanzenki, https://garenewing.co.uk/kanzenki/precepts_Funakoshi.php | Niju kun publicado en 1938 | Media-baja |
+| beisho.org, https://beisho.org/historical_05.html | Dōjō kun en Shito-ryū y Wadō-ryū (segunda mano); traducciones varían | Baja-media |
