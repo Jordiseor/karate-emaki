@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mae-geri · plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+import * as A from "./tramo-a.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+const M = C.mz(P), fn = A.fnError(P), m = C.crearMuestreador();
+window.DURACION = 3.5;
+const RB = P['mae-geri-rodilla-baja'];
+window.render = (t) => {
+  const p = U.prog(t, 0.2, 2.4);
+  const ret = U.easeInOut(U.prog(t, 2.5, 3.5));
+  C.poner(k, M(fn(p), RB, ret));
+  k.cara({ cejas: -0.3, ojos: 0.2 });
+  C.camara(esc, C.CAM.lateral, { ...C.CAM.pierna, centro: [0.2, 1.0, 0], distancia: 6.0 }, U.easeInOut(U.prog(t, 0.3, 1.0)));
+  esc.dibujar(ctx, { vineta: true });
+  const pr = p;
+  const fin = C.rastro(ctx, esc, m, fn, pr, { punto: 'rodillaD' });
+  if (p > 0.9) {
+    // punto medio de la trayectoria
+    C.poner(m, fn(pr * 0.5)); const q = esc.proyectar(m.punto('rodillaD'));
+    C.aspa(ctx, q.x, q.y - 10, { prog: U.easeOut(U.prog(t, 1.9, 2.3)) });
+  }
+  C.tarjeta(ctx, t, ['Rodilla baja'], { t0: -1, t1: 3.5, size: 96, y: 290 });
+};
+</script></body></html>

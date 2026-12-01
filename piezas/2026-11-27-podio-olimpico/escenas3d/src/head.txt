@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano NN</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as B from './tramo-b.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+const P = C.cargarPoses();

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+const esc = C.crearEscenario({ escala: 0.5, suelo: 'madera', fondo: 'degradado' });
+const P = C.cargarPoses();
+if (esc.escena.fog) { esc.escena.fog.near = 16; esc.escena.fog.far = 60; }
+const podio = C.crearPodio(); esc.escena.add(podio.raiz);
+const k = C.silueta(); esc.escena.add(k.raiz);
+window.DURACION = 4;
+window.render = (t) => {
+  const f = U.easeOut(U.prog(t, 0, 0.6));                       // neutra -> brazos-arriba
+  C.sobre(k, C.mezclar(P.neutra, P['brazos-arriba'], f), 1);
+  esc.sombraEn(0, 0);
+  const d = 7.2 - 0.9 * 0 ; const zoom = 1.0 + 0.12 * U.easeInOut(U.prog(t, 0, 4));   // empuje 1,0 -> 1,12
+  esc.orbita({ centro: [0, 1.5, 0], distancia: 9.6 / zoom, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx, { vineta: true });
+  const cab = esc.proyectar(k.punto('cabeza'));
+  C.destello(ctx, cab.x, cab.y + 200, 1000, t, { alfa: 0.35 + 0.1 * Math.sin(t * 3) });
+  // la silueta va dentro del destello: redibuja 3D por encima no es posible; el destello es suave y translúcido
+  C.medalla(ctx, 'oro', 810, 800 + 12 * Math.sin(t * 2.5), 120, { giro: t * 0.9, alfa: U.prog(t, 0, 0.15) });
+  C.bandera(ctx, 'esp', 110, 760, 280, { t });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Primer oro olímpico', 'del karate'], t0: -1, t1: 4, size: 84, y: 290 });
+};
+</script></body></html>

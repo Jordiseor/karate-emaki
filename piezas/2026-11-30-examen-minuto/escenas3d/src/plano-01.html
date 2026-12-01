@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>examen-minuto · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 3.0;
+window.render = (t) => {
+  k.colocar(0, 0, 0);
+  // respiración leve (tronco) sobre seiza; mirada al frente
+  const r = Math.sin(2 * Math.PI * 0.45 * t);
+  const pose = structuredClone(P.seiza); pose.tronco = { ...(pose.tronco || {}), inclina: (pose.tronco?.inclina || 0) + 0.8 * r };
+  C.ponerPose(k, C.temblar(pose, t, 0.25));
+  k.cara({ ojos: 0.8, cejas: 0.7, sonrisa: 0, parpadeo: U.parpadeo(t, [1.7]) });
+  C.camSeiza(esc, 1); esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  const h = esc.proyectar(k.punto('cabeza'));
+  C.gotaSudor(ctx, h.x + 120, h.y - 40, t, { size: 70, doble: false, t0: -0.6 });
+  const B = C.BURBUJA1;
+  C.burbuja(ctx, t, { ...B, t0: 0, escala0: 0.9, tiembla: 0.15, semilla: 1 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Tu cabeza, un minuto', 'antes del examen'], t0: -1, t1: 3.0, size: 84, y: 262 });
+  window.__cabeza = h;
+};
+</script></body></html>

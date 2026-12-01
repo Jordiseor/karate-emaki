@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>examen-minuto · plano 5</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2.5;
+// Secuencia genérica (sin kata): yoi -> hanmi -> gyaku-zuki con kiai (1,1 s) -> vuelve a yoi. Sin burbujas ni texto.
+const RUMBO = 55;
+const seg = (t, a, b) => U.easeInOut(U.prog(t, a, b));
+function pose(t) {
+  const a = seg(t, 0.15, 0.65);                       // yoi -> hanmi
+  const b = U.easeOut(U.prog(t, 0.85, 1.12));         // hanmi -> zuki (rápido, golpe a 1,1 s)
+  const c = seg(t, 1.6, 2.3);                         // vuelve a yoi
+  let p = C.mezclar(P.yoi, P['gyaku-zuki-hanmi'], a);
+  p = C.mezclar(p, P['gyaku-zuki-kiai'], b);
+  return C.mezclar(p, P.yoi, c);
+}
+window.render = (t) => {
+  k.colocar(0, 0, RUMBO);
+  const p = pose(t);
+  C.ponerPose(k, p, { suelo: true });
+  const kiai = U.prog(t, 0.98, 1.06) * (1 - U.prog(t, 1.4, 1.55));
+  const serena = { ojos: 0.5, cejas: 0.1, sonrisa: 0.1, parpadeo: U.parpadeo(t, [0.5, 2.1]) };
+  k.cara(C.mezclarCara(serena, C.CARAS.kiai, kiai));
+  esc.orbita({ centro: [0, 1.0, 0], distancia: 7, azimut: 25 * U.easeInOut(U.prog(t, 0, 2.5)), elevacion: 3, fov: 26 });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  // halo cálido en el suelo bajo los pies (suave, respira; sube con el kiai)
+  const f = k.punto('cadera').clone(); f.y = 0; const g = esc.proyectar(f);
+  const amp = 0.45 + 0.07 * Math.sin(2 * Math.PI * 0.6 * t) + 0.25 * kiai;
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.translate(g.x, g.y + 40); ctx.scale(1, 0.32);
+  const gr = ctx.createRadialGradient(0, 0, 20, 0, 0, 430); gr.addColorStop(0, `rgba(255,205,120,${amp})`); gr.addColorStop(1, 'rgba(255,205,120,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, 430, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+};
+</script></body></html>

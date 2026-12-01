@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>funakoshi-maestro · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as M from './maestro.js';
+const { U } = M;
+const { ctx, esc, P } = M.iniciar();
+const X = -0.3;
+const A = M.crearSiluetaKarategi(esc).colocar(X, 0, 40);
+const B = M.crearSiluetaPizarra(esc, P).colocar(X, 0, 180);
+B.pizarra.linea({ texto: 'あいう', size: 230, x: 0.5, y: 0.5 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  const p = U.prog(t, 1.5, 2.2);                     // la silueta se desinfla y cambia (golpe suave del Sonido en 1,5 s)
+  A.pose(P.kamae);
+  B.pose('maestro-pie-escribiendo', t);
+  B.pizarra.pop(U.prog(p, 0.4, 0.9)).tinte(Math.sin(Math.PI * U.prog(p, 0.3, 1))).escribir(U.prog(t, 2.0, 3.0));
+  M.transformar(A, B, p);
+  esc.orbita({ centro: [-0.1, 0.95, 0], distancia: 7.2, azimut: 18, elevacion: 3, fov: 26 });
+  esc.sombraEn(X, 0);
+  esc.dibujar(ctx, { vineta: false });
+  M.destello(ctx, esc, [X, 0.9, 0], U.prog(t, 1.65, 2.3));
+  M.overlay.tarjeta(ctx, t, { lineas: ['¿Gran luchador? [r]No[/r].'], t0: -1, t1: 3, size: 96, y: 300 });
+};
+</script></body></html>

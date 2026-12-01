@@ -162,3 +162,17 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Publishers Weekly, https://www.publishersweekly.com/9784770027962 | Kodansha, trad. Teramoto; comentarios de Nakasone | Media-alta |
 | Kanzenki, https://garenewing.co.uk/kanzenki/precepts_Funakoshi.php | Niju kun publicado en 1938 | Media-baja |
 | beisho.org, https://beisho.org/historical_05.html | Dōjō kun en Shito-ryū y Wadō-ryū (segunda mano); traducciones varían | Baja-media |
+| Stanford Karate, «Commands and Phrases», https://karate.groups.stanford.edu/resources/other-karate-terms/commands-and-phrases | otagai ni rei, seiza, mokusō, osu, shōmen ni rei (glosario de club) | Media |
+| Stanford Karate, «Dojo protocol», https://karate.groups.stanford.edu/resources/dojo-protocol | Cinturón puesto antes de entrar; nada sobre recolocarse el gi | Media |
+| Jisho.org (JMdict), 帯, https://jisho.org/word/%E5%B8%AF | obi = faja/cinturón | Media-alta |
+| Kanzenki, «Tie belt», https://garenewing.co.uk/kanzenki/tiebelt.php | Cómo se ata el obi (no nombra el nudo) | Media-baja |
+| 3rd-in Pedia, 押忍とは?, https://pedia.3rd-in.co.jp/wiki/押忍 | Hipótesis del origen de osu | Media |
+| Weblio, おす (Daijisen), https://www.weblio.jp/content/おす | Uso de osu; sin etimología | Media-alta |
+| Black Belt, «Osu: the origin…», https://blackbeltmag.com/osu-the-origin-behind-the-karateka-s-exclamation | Hipótesis de origen | Media-baja |
+| Goju Karate, «Osu — To Endure», https://www.gojukarate.com/osu-to-endure/ | Cita del Hagakure sin referencia: no usar | Baja |
+| karatebyjesse.com, «Meaning of Oss/Osu», https://www.karatebyjesse.com/meaning-oss-osu-japanese/ | Hipótesis de origen (blog) | Baja-media |
+| Wikipedia, «Age-uke», https://en.wikipedia.org/wiki/Age-uke | Bloquear con rigidez o desviar (pista; cita Schmitt 2014) | Media |
+| The Martial Way, «Age-uke (Rising block)», https://www.themartialway.com.au/?p=7274 | Antebrazo ~45°, giro, errores; sin medición | Media-baja |
+| Way of Least Resistance, «Back to the rising block», https://www.wayofleastresistance.net/2009/05/reinventing-wheel-back-to-rising-block.html | Opinión; solo pista | Baja-media |
+| Camomilla et al., J Sports Sci Med 2009, https://www.jssm.org/jssm-08-CSSI3-29.xml-Fulltext | Biomecánica de kata Unsu (no mide bloqueos) | Alta |
+| Branco et al., J Healthc Eng 2019, https://pmc.ncbi.nlm.nih.gov/articles/PMC6589306 | Biomecánica de mae-geri (no mide bloqueos) | Alta |

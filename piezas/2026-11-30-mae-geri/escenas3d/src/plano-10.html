@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mae-geri · plano 10</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './tramo-b.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 3.0;
+// Aviso de seguridad: karateka quieto en neutra (respira), sin patada. Círculo 2D en cadera y muslos + trazo suave de estirar.
+window.render = (t) => {
+  C.poner(k, P.neutra);
+  k.cara({ sonrisa: 0.15 });
+  C.camara(esc, { ...C.CAM.medio, centro: [0.1, 1.4, 0], distancia: 6.5 });
+  esc.dibujar(ctx, { vineta: true });
+  const cad = esc.proyectar(k.punto('cadera')), rod = esc.proyectar(k.punto('rodillaD'));
+  const cx = (cad.x + rod.x) / 2, cy = (cad.y * 0.55 + rod.y * 0.45) + 10;
+  // círculo de tinta que se dibuja (0,3-1,0 s) y respira un poco
+  const g = U.easeOut(U.prog(t, 0.3, 1.0)), resp = 1 + 0.015 * Math.sin(t * 3);
+  ctx.save(); ctx.strokeStyle = C.TINTA; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.ellipse(cx, cy, 150 * resp, 190 * resp, -0.1, -Math.PI / 2, -Math.PI / 2 + g * Math.PI * 2); ctx.stroke(); ctx.restore();
+  // trazo suave de estirar: flecha larga y tenue a lo largo de la pierna, hacia abajo
+  const s = U.easeInOut(U.prog(t, 1.0, 1.8));
+  C.flecha2D(ctx, cad.x + 135, cad.y - 10, cad.x + 135, rod.y + 40, { grosor: 12, prog: s, alfa: 0.85 });
+  // cartel 2D: tinta sobre papel con borde rojo
+  ctx.save(); ctx.fillStyle = 'rgba(244,239,230,0.97)'; ctx.fillRect(60, 255, 960, 345);
+  ctx.strokeStyle = C.ROJO; ctx.lineWidth = 12; ctx.strokeRect(60, 255, 960, 345); ctx.restore();
+  C.tarjeta(ctx, t, ['Calienta cadera', 'e isquios antes'], { t0: -1, t1: 3, size: 76, y: 285 });
+  C.pequeno(ctx, 'No fuerces la altura', { abajo: false, y: 505, size: 56 });
+};
+</script></body></html>

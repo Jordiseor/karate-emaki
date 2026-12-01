@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>examen-minuto · plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 3.0;
+const B2 = { x: 235, y: 830, lineas: ['¿Y si me', 'olvido', 'del kiai?'], size: 54 };
+const B3 = { x: 880, y: 795, lineas: 'Tengo sed', size: 56 };
+const mirada = (t) => { // alterna entre burbuja 2 (arriba izq.), 3 (derecha) y cabeza al frente
+  const ciclo = [[0, [0, 0.1]], [0.9, [0.1, 0.2]], [1.25, [-0.7, 0.45]], [1.85, [-0.7, 0.45]], [2.0, [0.7, 0.3]], [2.55, [0.7, 0.3]], [2.7, [-0.6, 0.4]], [3.0, [-0.6, 0.4]]];
+  for (let i = 0; i < ciclo.length - 1; i++) { const [a, va] = ciclo[i], [b, vb] = ciclo[i + 1]; if (t <= b) { const u = U.easeInOut(U.clamp((t - a) / (b - a))); return [va[0] + (vb[0] - va[0]) * u, va[1] + (vb[1] - va[1]) * u]; } }
+  return ciclo[ciclo.length - 1][1];
+};
+window.render = (t) => {
+  const T = t + 3.0; // reloj global del reel para respiración continua
+  k.colocar(0, 0, 0);
+  const r = Math.sin(2 * Math.PI * 0.45 * T);
+  const pose = structuredClone(P.seiza);
+  // tragar a 1,7 s: cabeza baja ~1 cm y vuelve
+  const tr = Math.sin(Math.PI * U.clamp((t - 1.7) / 0.35));
+  pose.tronco = { ...(pose.tronco || {}), inclina: (pose.tronco?.inclina || 0) + 0.8 * r + 1.2 * tr };
+  pose.cabeza = { ...(pose.cabeza || {}), inclina: (pose.cabeza?.inclina || 0) + 3 * tr };
+  C.ponerPose(k, C.temblar(pose, T, 0.35));
+  k.cara({ ojos: 0.9, cejas: 0.8, sonrisa: 0, mirada: mirada(t), parpadeo: U.parpadeo(T, [4.4, 5.6]) });
+  const z = 1 + 0.15 * U.easeInOut(U.clamp(t / 3.0));
+  C.camSeiza(esc, z); esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  const h = esc.proyectar(k.punto('cabeza'));
+  C.gotaSudor(ctx, h.x + 120 * z, h.y - 40 * z, T, { size: 70, doble: false, t0: -0.6 });
+  const B = C.BURBUJA1;
+  C.burbuja(ctx, t, { ...B, t0: 0, escala0: 1, tiembla: 0.3, semilla: 1 });
+  C.burbuja(ctx, t, { ...B2, cola: [h.x - 60, h.y - 120], t0: 1.2, tiembla: 0.4, semilla: 2 });
+  C.burbuja(ctx, t, { ...B3, cola: [h.x + 70, h.y - 110], t0: 2.4, tiembla: 0.5, semilla: 3 });
+  window.__cabeza = h;
+};
+</script></body></html>

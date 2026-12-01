@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mae-geri · plano 11</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './tramo-b.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+const m = C.crearMuestreador();
+const M = C.mz(P);
+window.DURACION = 3.0;
+const fn = (u) => M('neutra', 'mae-geri-prep', U.easeOut(u));
+// prep congelada: sube en 0,4 s y se queda (con una respiración mínima); la trayectoria roja de la rodilla queda visible
+window.render = (t) => {
+  const u = U.prog(t, 0.0, 0.4);
+  C.poner(k, fn(u));
+  k.cara({ sonrisa: 0.15, cejas: 0.2 });
+  C.camara(esc, C.CAM.lateral);
+  esc.dibujar(ctx, { vineta: true });
+  C.rastro(ctx, esc, m, fn, Math.max(u, 0.001), { punto: 'rodillaD' });
+  C.tarjeta(ctx, t, ['¿Hasta dónde sube', 'tu rodilla?'], { t0: -1, t1: 3, size: 72, y: 1415 });
+};
+</script></body></html>

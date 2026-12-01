@@ -738,3 +738,11 @@ Hojas: `prueba/poses-2026-11-24.png` (poses), `prueba/kumite-2026-11-24.png` (pa
 | --- | --- |
 | `P['pie-tatami-frio']` · `P['agarrar-pie']` · `P['lio-cinturon']` · `P['tapar-boca']` · `P['tropiezo-atras']` · `P['sentado-pulgar']` | Planos 1–5 de `2026-11-23-notas-movil`: apoyo de punta con pie frío, a la pata coja agarrando el pie, brazos cruzados enredados (el cinturón se añade con `crearCinturonSuelto`), manos sobre la boca (primer plano), paso atrás con desequilibrio, sentado con pulgar. `sentado-pulgar` se aplica con `ponerPose(k, P[...])` (lleva `aplicar.altura`). Hoja: `prueba/poses-2026-11-30.png`. Límite: los hombros no suben y el pulgar del puño es pequeño. |
 | `P['pie-en-el-aire']` · `P['puntillas']` | `2026-11-30-tatami-helado`: de pie con la rodilla derecha subida 40° (el otro pie con `espejo(...)`; bajar con `mezclar(esta, P.neutra, f)`), y de puntillas con ambos talones levantados y brazos algo abiertos (caminar: alternar piernas ±12°). Aplicar con `ponerPose`. Fotogramas 12–15 de la hoja. Límite: sin hombros encogidos reales. |
+
+### Poses 2026-12-01 — `herramientas/disenar-poses-2026-12-01.mjs` (hoja: `prueba/poses-2026-12-01.png`, escena `prueba/poses-2026-12-01.html`)
+
+| Pose | Uso |
+| --- | --- |
+| `P['mae-geri-rodilla-baja']` | Error: muslo derecho a 38° bajo la horizontal, pie lanzado a ≈0,23 m del suelo, tronco −9°, apoyo izquierdo como `mae-geri-prep`/`-chudan`. Rumbo 90. Mezcla con ellas y con `neutra` (hoja, vistas 4-5) |
+| `P['kiba-dachi']` | Postura del jinete, **de frente (rumbo 0)**: pies paralelos (≈ 15° de punta hacia fuera, ver límites), tobillos a 0,42 m, cadera 0,62 m, puños en hikite. Límite: las rodillas salen más hacia delante que hacia fuera |
+| `P['kiba-dachi-cerrado']` | Mismas piernas/tronco con la rodilla ≈ 5 cm más hacia dentro (valgo suave). `mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], f)`: pies casi fijos (≤ 1 cm) |

@@ -235,3 +235,22 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-11-30,animador,2026-11-30-tatami-helado (planos 4–6),sonnet,95771,35,5.5
 2026-11-30,editor,2026-11-30-tatami-helado (montaje + voz),sonnet,32976,11,1.2
 2026-12-01,marketing,informe-metricas-2026-11,haiku,39918,9,1.4
+2026-12-01,investigador,2026-12-01-osu,sonnet,39662,23,6.7
+2026-12-01,investigador,2026-12-01-obi-suelto,sonnet,29179,11,0.7
+2026-12-01,investigador,2026-12-01-age-uke,sonnet,42129,19,6.9
+2026-12-01,investigador,2026-12-01-bingo,sonnet,28520,7,0.6
+2026-12-01,modelador-3d,poses 2026-12-01 (mae-geri-rodilla-baja + kiba ×2),sonnet,98336,37,11.1
+2026-12-01,modelador-3d,kiba-dachi 2.ª pasada (sin cambios: rig),sonnet,43114,16,4.3
+2026-12-01,animador,2026-11-27-podio-olimpico (jefe + plano 1),sonnet,81062,19,3.7
+2026-12-01,animador,2026-11-27-podio-olimpico (tramo A 2–5),sonnet,103385,40,19.1
+2026-12-01,animador,2026-11-27-podio-olimpico (tramo B 6–9),sonnet,67662,32,20.6
+2026-12-01,animador,2026-11-30-examen-minuto (jefe + plano 1),sonnet,88571,25,3.6
+2026-12-01,animador,2026-11-30-examen-minuto (tramo A 2–4),sonnet,80536,36,19.4
+2026-12-01,animador,2026-11-30-examen-minuto (tramo B 5–7),sonnet,81442,38,18.9
+2026-12-01,animador,2026-11-30-funakoshi-maestro (jefe + plano 1),sonnet,128946,27,6.1
+2026-12-01,animador,2026-11-30-funakoshi-maestro (tramo A 2–4),sonnet,58938,20,17.1
+2026-12-01,animador,2026-11-30-funakoshi-maestro (tramo B 5–8),sonnet,106777,62,46.2
+2026-12-01,animador,2026-11-30-mae-geri (jefe + plano 1),sonnet,79090,28,17.6
+2026-12-01,animador,2026-11-30-mae-geri (tramo A 2–6),sonnet,56340,20,5.6
+2026-12-01,animador,2026-11-30-mae-geri (tramo B 7–11),sonnet,95408,43,8.8
+2026-12-01,animador,2026-11-30-dojo-kun (carrusel 6 imágenes + retoque),sonnet,27078,7,1.1

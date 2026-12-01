@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>funakoshi-maestro · plano 8</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as M from './maestro.js';
+const { U } = M;
+const { ctx, esc, P } = M.iniciar();
+const X = -0.3;
+const K = M.crearSiluetaKarategi(esc).colocar(X, 0, 40);
+const pz = M.crearPizarra(); esc.escena.add(pz.raiz); pz.colocar(0.85, -0.3, -10);
+pz.linea({ texto: '¿?', color: M.ROJO, size: 420, x: 0.5, y: 0.5 });
+// brazos cruzados sobre el pecho (pose propia sobre neutra)
+const CRUZADOS = { ...P.neutra, nombre: 'brazos-cruzados',
+  brazoI: { adelante: 68, abre: -36, gira: -90 }, codoI: 82,
+  brazoD: { adelante: 78, abre: -44, gira: -90 }, codoD: 88, manoI: 0, manoD: 0 };
+window.DURACION = 2.0;
+window.render = (t) => {
+  const f = U.easeInOut(U.prog(t, 1.5, 1.9667));          // último medio segundo: vuelve a kamae (bucle con el plano 1)
+  const rumbo = 0 + 40 * f;
+  K.colocar(X, 0, rumbo);
+  K.pose(M.mezclar(CRUZADOS, P.kamae, f));
+  pz.pop(U.prog(t, 0.1, 0.5) * (1 - U.prog(t, 1.5, 1.9667))).tinte(0).escribir(U.prog(t, 0.5, 1.2));
+  const z = f, cam = (a, b) => a + (b - a) * z;
+  esc.orbita({ centro: [cam(0.35, -0.1), cam(1.1, 0.95), 0], distancia: cam(8.6, 7.2), azimut: cam(0, 18), elevacion: 3, fov: 26 });
+  esc.sombraEn(X, 0);
+  esc.dibujar(ctx, { vineta: false });
+  M.overlay.tarjeta(ctx, t, { lineas: ['¿Casualidad?'], t0: 0.1, t1: 1.5, size: 110, y: 300 });
+  M.overlay.tarjeta(ctx, t, { lineas: ['¿Gran luchador? [r]No[/r].'], t0: 1.5, t1: 3, size: 96, y: 300 });
+};
+</script></body></html>

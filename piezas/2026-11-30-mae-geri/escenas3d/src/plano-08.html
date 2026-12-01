@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mae-geri · plano 8</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './tramo-b.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+const M = C.mz(P);
+window.DURACION = 2.5;
+window.render = (t) => {
+  // karateka pequeño, abajo: cámara más lejos y centro desplazado para que quede en el tercio inferior
+  const ciclo = 0.5 - 0.5 * Math.cos(Math.PI * 2 * U.prog(t, 0.3, 2.4) * 1.0);   // neutra -> prep -> neutra
+  C.poner(k, M('neutra', 'mae-geri-prep', ciclo));
+  esc.escena.fog.near = 6.5; esc.escena.fog.far = 16;
+  C.camara(esc, { centro: [0.1, 1.52, 0], distancia: 9.5, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx, { vineta: false });
+  // fondo papel para las barras (sobre la escena, zona superior)
+  ctx.save(); ctx.fillStyle = C.PAPEL; ctx.globalAlpha = 0.96; ctx.fillRect(0, 250, 1080, 560); ctx.restore();
+  C.barra(ctx, { x: 90, y: 470, alto: 70, ancho: 900, frac: 0.3, prog: U.prog(t, 0.2, 0.8), etiqueta: 'Patada', valor: '3' });
+  C.barra(ctx, { x: 90, y: 640, alto: 70, ancho: 900, frac: 0.7, prog: U.prog(t, 0.7, 1.4), color: C.ROJO, etiqueta: 'Recogida', valor: '7' });
+  C.tarjeta(ctx, t, ['Patada 3 · Recogida 7'], { t0: -1, t1: 2.5, size: 72, y: 265 });
+  C.pequeno(ctx, 'Manual JKA', { abajo: false, y: 725, size: 56 });
+};
+</script></body></html>

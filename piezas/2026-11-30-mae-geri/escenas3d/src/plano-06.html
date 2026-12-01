@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mae-geri · plano 6</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+import * as A from "./tramo-a.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+const M = C.mz(P), m = C.crearMuestreador();
+window.DURACION = 2.5;
+const fn = (u) => M('mae-geri-prep', 'mae-geri-chudan', 1 - Math.pow(1 - u, 3));
+window.render = (t) => {
+  const p = U.prog(t, 0.4, 0.75);
+  C.poner(k, fn(p));
+  C.camara(esc, C.CAM.lateral);
+  esc.dibujar(ctx, { vineta: true });
+  if (p > 0) C.rastro(ctx, esc, m, fn, p, { punto: 'puntaD', desde: Math.max(0, p - 0.45), grosor: 16, alfa: 1 - U.prog(t, 1.1, 1.6) });
+  C.numero(ctx, t, 2, { t0: 0.2, x: 110, y: 640 });
+  C.tarjeta(ctx, t, ['2. Extiende', 'con snap'], { t0: -1, t1: 2.5, size: 84, y: 270 });
+};
+</script></body></html>

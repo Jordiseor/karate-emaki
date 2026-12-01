@@ -1,0 +1,70 @@
+{
+ "nombre": "kiba-dachi",
+ "descripcion": "Kiba-dachi (postura del jinete): pies paralelos mirando al frente y planos, tobillos a 0,80 m (≈ dos anchos de hombros), rodillas empujadas hacia fuera de modo que su vertical cae sobre el dedo gordo, cadera a ≈ 0,66 m con el muslo casi horizontal, tronco vertical y puños cerrados en hikite en las caderas. Se ve de frente (rumbo 0); de perfil las dos piernas se solapan. Rumbo 0 + k.colocar(0, 0, 0).",
+ "cadera": {},
+ "piernaI": {
+  "adelante": 79.5,
+  "abre": 16.6,
+  "gira": 2.7
+ },
+ "rodillaI": 79.9,
+ "tobilloI": {
+  "flex": -0.3,
+  "ladeo": -17.1
+ },
+ "piernaD": {
+  "adelante": 79.5,
+  "abre": 16.6,
+  "gira": 2.7
+ },
+ "rodillaD": 79.9,
+ "tobilloD": {
+  "flex": -0.3,
+  "ladeo": -17.1
+ },
+ "tronco": {},
+ "cabeza": {},
+ "manoI": 0,
+ "manoD": 0,
+ "brazoI": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "codoI": 115,
+ "munecaI": {
+  "gira": 94
+ },
+ "munecaD": {
+  "gira": 94
+ },
+ "codoD": 115,
+ "brazoD": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "medidas": {
+  "tobillo_I": [
+   0.211,
+   0.082,
+   0.386
+  ],
+  "tobillo_D": [
+   -0.211,
+   0.082,
+   0.386
+  ],
+  "rodilla_I": [
+   0.209,
+   0.492,
+   0.386
+  ],
+  "rodilla_D": [
+   -0.209,
+   0.492,
+   0.386
+  ],
+  "altura_cadera_m": 0.624
+ }
+}

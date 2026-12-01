@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>examen-minuto · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2.0;
+const B2 = { x: 235, y: 830, lineas: ['¿Y si me', 'olvido', 'del kiai?'], size: 54 };
+const B3 = { x: 880, y: 795, lineas: 'Tengo sed', size: 56 };
+window.render = (t) => {
+  const T = t + 6.0;
+  k.colocar(0, 0, 0);
+  const f = U.clamp((t - 0.5) / 1.4);               // levantarse de 0,5 a 1,9 s
+  const r = Math.sin(2 * Math.PI * 0.45 * T);
+  let pose;
+  if (t < 0.5) {
+    pose = structuredClone(P.seiza); pose.tronco = { ...(pose.tronco || {}), inclina: (pose.tronco?.inclina || 0) + 0.8 * r };
+    // «ding»: cabeza arriba de golpe a 0,3 s
+    pose.cabeza = { ...(pose.cabeza || {}), inclina: -4 * U.prog(t, 0.3, 0.45) };
+    C.ponerPose(k, C.temblar(pose, T, 0.2));
+  } else {
+    C.levantarse(k, P, f, { t });
+  }
+  const ojos = 0.9 + 0.1 * U.prog(t, 0.3, 0.4);
+  k.cara({ ojos, cejas: 0.9, sonrisa: 0, mirada: [0, 0.1], parpadeo: U.parpadeo(T, [9.5]) });
+  // cámara: zoom 1,15 fija; al levantarse el centro sigue la cabeza (0,92 → 1,0 como mucho)
+  const cy = 0.92 + 0.2 * U.easeInOut(U.prog(t, 0.6, 1.8));
+  C.camSeiza(esc, 1.15, { centro: [0, cy, 0] }); esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  const h = esc.proyectar(k.punto('cabeza'));
+  const enc = U.easeInOut(U.prog(t, 0.1, 0.4));
+  // las burbujas, quietas y encogidas, se apartan de la cabeza mientras se levanta (flanquean la cara y dejan libre la tarjeta)
+  const u = U.easeInOut(U.prog(t, 0.6, 1.8));
+  const FIN = { 1: [830, 300], 2: [200, 560], 3: [880, 540] };
+  const mk = (B, n, c, s) => { const q = [B.x + (FIN[n][0] - B.x) * u, B.y + (FIN[n][1] - B.y) * u];
+    return C.burbuja(ctx, t, { ...B, x: q[0], y: q[1], cola: [h.x + c[0], h.y + c[1]], t0: -5, escala0: 1, encoger: enc, tiembla: 0.4, semilla: s }); };
+  mk(C.BURBUJA1, 1, [0, -150], 1); mk(B2, 2, [-60, -120], 2); mk(B3, 3, [70, -110], 3);
+  C.overlay.tarjeta(ctx, t, { lineas: ['Suena tu nombre.'], t0: 0.1, t1: 1.5, size: 84, y: 262 });
+};
+</script></body></html>

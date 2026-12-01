@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>examen-minuto · plano 7</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2.5;
+// Primer plano de la figura sonriendo, cabeza ladeada y guiño. Burbuja VACIA con cursor (bucle 7 -> 1: misma x, y, dim, tamaño y cola que BURBUJA1).
+const DIM = C.medir(ctx, { lineas: C.BURBUJA1.lineas, size: C.BURBUJA1.size });
+window.render = (t) => {
+  k.colocar(0, 0, 0);
+  const lad = U.easeOut(U.prog(t, 0, 0.6));
+  const p = structuredClone(P.neutra);
+  p.cabeza = { ladeo: 14 * lad, inclina: 0 };
+  p.tronco = { inclina: 0.6 * Math.sin(2 * Math.PI * 0.45 * t) };
+  C.ponerPose(k, p, { suelo: true });
+  const g = U.prog(t, 0.9, 1.0) * (1 - U.prog(t, 1.25, 1.4));
+  k.cara({ ojos: 0.6, cejas: 0.4, sonrisa: 0.7, guino: g, parpadeo: U.parpadeo(t, [0.4]) });
+  esc.orbita({ centro: [0, 1.62, 0], distancia: 3.4, azimut: 8 * U.easeInOut(U.prog(t, 0.3, 2.5)), elevacion: 3, fov: 26 });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: true });
+  const h = esc.proyectar(k.punto('cabeza')); window.__cabeza = h;
+  C.burbuja(ctx, t, { ...C.BURBUJA1, vacia: true, dim: DIM, escala0: 0.9, t0: 0.2, tiembla: 0.15, semilla: 1 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['¿Qué piensas tú', 'antes del examen?'], t0: 0.2, t1: 3.0, size: 84, y: 262 });
+};
+</script></body></html>

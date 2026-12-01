@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script><script type="module">
+import * as M from './maestro.js';
+import { siluetaPlana } from './tramo-a.js';
+const { U } = M;
+const { ctx, esc, P } = M.iniciar({ fondo: 'noche' });
+const { casa, farol } = M.crearNoche(esc);
+const k = M.crearSiluetaKarategi(esc, { color: '#8F9BB8' }).colocar(0.3, 1.2, 90);
+siluetaPlana(M, k.k, '#8F9BB8');
+window.DURACION = 3.5;
+window.render = (t) => {
+  k.pose(M.mezclar(P.yoi, P['gyaku-zuki-kiai'], U.easeInOut(U.prog(t, 0.4, 2.4))), {});
+  farol.encender(1 - U.prog(t, 2.3, 2.8), t);
+  esc.orbita({ centro: [0, 1.6, -0.6], distancia: 15, azimut: 15, elevacion: 6, fov: 34 });
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: false });
+  M.overlay.tarjeta(ctx, t, { lineas: ['De noche, a escondidas'], t0: 0.1, t1: 3.5, size: 84, y: 300, color: '#F4EFE6', sombra: 'rgba(20,24,40,0.9)' });
+  M.overlay.letraPequena(ctx, 'según él contó', { color: '#F4EFE6', sombra: 'rgba(20,24,40,0.9)' });
+};
+</script></body></html>

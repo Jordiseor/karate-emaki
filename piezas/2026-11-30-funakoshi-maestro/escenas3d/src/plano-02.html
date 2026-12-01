@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script><script type="module">
+import * as M from './maestro.js';
+import { cierre } from './tramo-a.js';
+const { U } = M;
+const { ctx, esc, P } = M.iniciar();
+const m = M.crearSiluetaPizarra(esc, P).colocar(0, -1.2, 180);
+m.pizarra.linea({ texto: 'あいう', size: 230 });
+const al = M.crearAlumnosSentados(esc, { z: 1.4, rumbo: 180, x: [-1.5, 0, 1.5] });
+window.DURACION = 4.0;
+window.render = (t) => {
+  m.pose('maestro-pie-escribiendo', t);
+  m.pizarra.pop(1).escribir(U.prog(t, 0.2, 1.8));
+  al.pose(P, t, { manos: [0.9, 1.5, 2.3] });
+  if (t < 2.0) esc.orbita({ centro: [0, 0.9, 0], distancia: 8, azimut: 20, elevacion: 14, fov: 30 });
+  else cierre(esc, m.pizarra.puntaTiza(U.prog(t, 0.2, 1.8), 0).add(new M.THREE.Vector3(-0.35, -0.1, 0)), { distancia: 5 });   // reencuadre único: corte a 5 s del vídeo
+  esc.sombraEn(0, 0);
+  esc.dibujar(ctx, { vineta: false });
+  M.overlay.tarjeta(ctx, t, { lineas: ['Maestro de escuela'], t0: 0.1, t1: 4, size: 96, y: 300 });
+};
+</script></body></html>

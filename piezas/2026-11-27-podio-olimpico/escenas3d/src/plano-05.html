@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 5</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as A from './tramo-a.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+window.DURACION = 4;
+const OPC = { x0: 130, y0: 640, ancho: 820, alto: 520, tam: 130 };
+window.render = (t) => {
+  A.fondoPapel(ctx);
+  const p = U.easeOut(U.prog(t, 0.25, 1.45));            // contador 1,2 s
+  const ent = U.easeOut(U.prog(t, 0, 0.3));
+  A.marcadorA(ctx, [{ valor: 28.06, color: 'rojo', bandera: 'esp' }, { valor: 27.88, color: 'tinta', bandera: 'jpn' }], p, Object.assign({ alfa: ent }, OPC));
+  C.overlay.tarjeta(ctx, t, { lineas: ['28,06 contra 27,88'], t0: 0.05, t1: 2.3, size: 84, y: 290 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Oro para España'], t0: 2.3, t1: 4, size: 84, y: 290 });
+  // medalla cayendo entre las dos columnas desde 2,3 s (17,3 s)
+  const caida = U.prog(t, 2.3, 2.9), by = 640 + 520 - 66 - 10;
+  if (caida > 0) { const y = by - (1 - U.easeBack(caida)) * 420; C.medalla(ctx, 'oro', 540, y, 66, { giro: (1 - caida) * 1.5, alfa: U.clamp(caida * 6) }); }
+};
+</script></body></html>

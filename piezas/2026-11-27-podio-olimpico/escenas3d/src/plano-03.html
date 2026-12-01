@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as A from './tramo-a.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+window.DURACION = 3.5;
+window.render = (t) => {
+  A.fondoPapel(ctx);
+  const enc = 8 * U.easeInOut(U.prog(t, 1.3, 3.0));      // se encienden de una en una
+  C.fichas(ctx, t, { t0: 0.15, enc, y0: 560 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Su debut', 'olímpico'], t0: 0.0, t1: 1.3, size: 84, y: 290 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['2 de kata,', '6 de kumite'], t0: 1.3, t1: 3.5, size: 84, y: 290 });
+  const a = U.easeOut(U.prog(t, 1.45, 1.8));
+  if (a > 0) C.overlay.texto(ctx, { lineas: 'kata: formas · kumite: combate', size: 48, peso: 500, y: 1330, alpha: a, color: '#3A3631', sombra: false });
+};
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { burbuja, medir } from './burbujas.js';
+const ctx = document.getElementById('c').getContext('2d'); window.DURACION = 3;
+window.render = (t) => {
+  window.EMAKI.fondoPapel(ctx);
+  burbuja(ctx, t, { x: 540, y: 400, lineas: ['¿Y si me olvido', 'del kiai?'], tiembla: 1, t0: 0, cola: [540, 650], semilla: 2 });
+  burbuja(ctx, t, { x: 300, y: 800, lineas: 'Tengo sed', size: 52, encoger: 1, t0: 0, semilla: 3 });
+  burbuja(ctx, t, { x: 750, y: 1000, lineas: ['¿Cuál era el', 'primer paso?'], apagar: { t0: 1.2, dur: 1.2 }, semilla: 4 });
+  burbuja(ctx, t, { x: 540, y: 1300, vacia: true, dim: medir(ctx, { lineas: ['¿Cuál era el', 'primer paso?'], size: 60 }), size: 60, cola: [540, 1450], escala0: 0.9 });
+};
+</script></body></html>

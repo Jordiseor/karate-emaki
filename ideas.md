@@ -124,6 +124,19 @@ No repetir (descartadas; fichas en `archivo/ideas-2026-11.md`): tiempo de contac
 - Animación: Burbujas de pensamiento rojas sobre la figura 3D que explotan una a una al empezar el movimiento, con silencio total salvo el kiai.
 - Dato a verificar: que «rei» (礼) es el saludo (inclinación) y se hace antes y después de la kata; no incluir ninguna cifra de aprobados ni reglas de examen concretas (varían por federación).
 
+## Elegidas — producción del 1 dic 2026 (huecos libres)
+
+Huecos: mié 2, sáb 5 y sáb 12 dic (se adelantaron mano vacía, cadera y notas del móvil) y carrusel de la quincena 14–27 dic. Todas son candidatas «gusta» de Jorge. PAUSA vigente: se produce, no se programa.
+
+| Pieza | Pilar | Formato | Puntos | Hueco |
+| --- | --- | --- | --- | --- |
+| 2026-12-01-osu · Osu: la palabra que lo dice todo | Curiosidades | Reel 25 s (3D) | «gusta» (19) | mié 2 dic (no llega: cuando Jorge lo apruebe) |
+| 2026-12-01-obi-suelto · Se te suelta el obi en pleno examen | Anécdotas y humor | Reel bucle 12 s (3D) | «gusta» (18) | sáb 5 dic |
+| 2026-12-01-age-uke · Age-uke no es un muro: es un desvío | Ciencia | Reel 30 s (3D) | «gusta» (17) | sáb 12 dic |
+| 2026-12-01-bingo · Bingo de fin de año del dōjō | Anécdotas y humor | Carrusel 4:5 (7 diapositivas) | «gusta» (18) | quincena 14–27 dic |
+
+Por qué: sáb 12 no va Competición (podio el mié 9) ni Historia (Funakoshi el lun 14); punto y zanshin (18) espera al siguiente hueco de Competición. Quedan 5 candidatas: punto y zanshin, Itosu, katas con otro nombre, POV cinturón, soto/uchi/age-uke.
+
 ## Elegidas — reunión del 30 nov 2026
 
 Huecos: sáb 5 y lun 7 dic (se publicaron antes de tiempo seiza, tigre, cadera y ascensor el 28 nov), semana del 14 dic y carrusel de la quincena 28 dic–10 ene. Informe de Tendencias: `informes/tendencias-2026-11-30.md`. Publicado hasta hoy: Ciencia 2, Técnica 2, Humor 2, Curiosidades 2, Historia 1, Competición 1 → se prima Historia y Técnica.

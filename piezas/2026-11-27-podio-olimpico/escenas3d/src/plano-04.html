@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 4</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as A from './tramo-a.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+const esc = C.crearEscenario({ escala: 0.5, suelo: 'tatami', fondo: 'degradado' });
+const P = C.cargarPoses();
+if (esc.escena.fog) { esc.escena.fog.near = 16; esc.escena.fog.far = 60; }
+esc.escena.add(A.marcoCuadrado(6));
+const L = C.silueta(), R = C.silueta(); esc.escena.add(L.raiz); esc.escena.add(R.raiz);
+window.DURACION = 3.5;
+const TC = 1.7;
+// gesto: guardia -> gyaku-zuki-kiai -> guardia, empezando en t0
+const gesto = (t, t0) => { const e = U.easeOut(U.prog(t, t0, t0 + 0.35)) * (1 - U.easeInOut(U.prog(t, t0 + 1.0, t0 + 1.4))); return C.mezclar(P['zenkutsu-dachi'], P['gyaku-zuki-kiai'], e); };
+window.render = (t) => {
+  const aL = t < TC;
+  const pL = aL ? gesto(t, 0.3) : P.yoi, pR = aL ? P.yoi : gesto(t, TC + 0.3);
+  L.colocar(-1.4, 0, 90); C.ponerPose(L, pL); L.raiz.updateMatrixWorld(true);
+  R.colocar(1.4, 0, -90); C.ponerPose(R, pR); R.raiz.updateMatrixWorld(true);
+  esc.sombraEn(0, 0);
+  esc.orbita({ centro: [0, 0.8, 0], distancia: 12.5 / (1 + 0.05 * U.easeInOut(U.prog(t, 0, 3.5))), azimut: 45, elevacion: 10, fov: 34 });
+  esc.dibujar(ctx, { vineta: true });
+  const hL = esc.proyectar(L.punto('cabeza')), hR = esc.proyectar(R.punto('cabeza'));
+  const fa = U.easeOut(U.prog(t, 0.0, 0.4));
+  C.bandera(ctx, 'esp', hL.x - 85, hL.y - 215, 170, { t, asta: false, alfa: fa * (aL ? 1 : 0.55) });
+  C.bandera(ctx, 'jpn', hR.x - 85, hR.y - 215, 170, { t, asta: false, alfa: fa * (aL ? 0.55 : 1) });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Sandra Sánchez', 'España'], t0: 0.05, t1: TC, size: 84, y: 290 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Kiyou Shimizu', 'Japón'], t0: TC, t1: 3.5, size: 84, y: 290 });
+};
+</script></body></html>

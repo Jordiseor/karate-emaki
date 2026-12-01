@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 6</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as B from './tramo-b.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+const P = C.cargarPoses();
+const esc = B.nuevo({ suelo: 'tatami' });
+const a = C.silueta(), b = C.silueta(); esc.escena.add(a.raiz); esc.escena.add(b.raiz);
+window.DURACION = 4.5;
+window.render = (t) => {
+  const f = U.easeInOut(U.prog(t, 3.0, 3.9));            // Japón (der.) hace rei
+  a.colocar(-0.7, 0, 90); C.ponerPose(a, P.yoi);                                   // España, izq.
+  b.colocar(0.7, 0, -90); C.ponerPose(b, C.mezclar(P.yoi, P.rei, f));              // Japón, der.
+  esc.sombraEn(0, 0);
+  const r = U.easeInOut(U.prog(t, 2.0, 2.5));            // único reencuadre: baja las figuras para dejar sitio al marcador
+  esc.orbita({ centro: [0, 1.3 + 0.9 * r, 0], distancia: 10 + 5 * r, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx, { vineta: true });
+  if (t < 2.2) {
+    C.bandera(ctx, 'esp', 90, 540, 190, { t });
+    C.bandera(ctx, 'jpn', 790, 540, 190, { t });
+    C.medalla(ctx, 'plata', 540, 730 + 10 * Math.sin(t * 2.5), 95, { giro: t * 0.7, alfa: U.prog(t, 0, 0.2) * (1 - U.prog(t, 1.9, 2.2)) });
+  }
+  if (t >= 2.0) C.marcador(ctx, [{ valor: 28.72, color: 'tinta', bandera: 'jpn' }, { valor: 27.66, color: 'tinta', bandera: 'esp' }], U.easeOut(U.prog(t, 2.1, 3.3)), { y0: 540, alto: 260, tam: 100, alfa: U.prog(t, 2.0, 2.3) });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Kata masculino:', 'Quintero, plata'], t0: -1, t1: 2.0, size: 76, y: 290 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Kiyuna 28,72', 'Quintero 27,66'], t0: 2.0, t1: 4.5, size: 76, y: 290 });
+};
+</script></body></html>

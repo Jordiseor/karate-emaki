@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 9</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as B from './tramo-b.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+const P = C.cargarPoses();
+const esc = B.nuevo({ suelo: 'tatami' });
+const podio = C.crearPodio(); podio.raiz.position.set(0, 0, -4); esc.escena.add(podio.raiz);
+const k = C.silueta(); esc.escena.add(k.raiz);
+window.DURACION = 3.5;
+window.render = (t) => {
+  const f = U.easeInOut(U.prog(t, 2.6, 3.2));
+  k.colocar(0, 1.0, 0); C.ponerPose(k, C.mezclar(P.yoi, P.rei, f));
+  B.luz(esc, 0.35);
+  esc.sombraEn(0, 1.0);
+  esc.orbita({ centro: [0, 1.5, 0], distancia: 11, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx, { vineta: true });
+  ctx.save(); ctx.fillStyle = 'rgba(14,10,8,0.28)'; ctx.fillRect(0, 0, 1080, 1920); ctx.restore();
+  C.interrogacion(ctx, 540, 745, 380, U.prog(t, 0.1, 0.9));
+  C.overlay.tarjeta(ctx, t, { lineas: ['¿Volverá el karate', 'a los Juegos?'], t0: 0, size: 78, y: 290, color: '#F4EFE6' });
+};
+</script></body></html>

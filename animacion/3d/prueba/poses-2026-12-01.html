@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Poses 2026-12-01</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../marca.js"></script>
+<script type="module">
+// Hoja de revisión de las poses de 2026-12-01. t = índice de vista.
+import { crearEscenario } from '../escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../karateka3d.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, suelo: 'tatami' });
+const k = new Karateka3D({ cinturon: 'blanco' }); esc.escena.add(k.raiz);
+const P = cargarPoses();
+const C = { centro: [0, 0.95, 0], distancia: 6, azimut: 0, elevacion: 3, fov: 26 };
+const A = { centro: [0, 0.4, 0.3], distancia: 5, azimut: 0, elevacion: 80, fov: 26 };
+const M = (a, b, f) => mezclar(P[a], P[b], f);
+const VISTAS = [
+  ['mae-geri-rodilla-baja', P['mae-geri-rodilla-baja'], 90, C], ['mae-geri-prep (ref.)', P['mae-geri-prep'], 90, C], ['mae-geri-chudan (ref.)', P['mae-geri-chudan'], 90, C],
+  ['rodilla-baja → chudan 0,5', M('mae-geri-rodilla-baja', 'mae-geri-chudan', 0.5), 90, C], ['neutra → rodilla-baja 0,5', M('neutra', 'mae-geri-rodilla-baja', 0.5), 90, C],
+  ['kiba-dachi frontal', P['kiba-dachi'], 0, C], ['kiba-dachi perfil', P['kiba-dachi'], 90, C], ['kiba-dachi cenital', P['kiba-dachi'], 0, A],
+  ['kiba-dachi-cerrado frontal', P['kiba-dachi-cerrado'], 0, C], ['kiba-dachi-cerrado perfil', P['kiba-dachi-cerrado'], 90, C], ['kiba-dachi-cerrado cenital', P['kiba-dachi-cerrado'], 0, A],
+  ['kiba → cerrado 0,5 frontal', M('kiba-dachi', 'kiba-dachi-cerrado', 0.5), 0, C]
+];
+window.DURACION = VISTAS.length;
+window.render = (t) => {
+  const [nombre, pose, rumbo, cam] = VISTAS[Math.min(VISTAS.length - 1, Math.floor(t))];
+  k.colocar(0, 0, rumbo); k.aplicarPose(pose); k.cara({});
+  esc.orbita(cam); esc.dibujar(ctx, { grano: false });
+  EMAKI.texto(ctx, { lineas: nombre, size: 60, y: 120 });
+};
+</script></body></html>

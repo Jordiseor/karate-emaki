@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>podio-olimpico · plano 7</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './podio.js';
+import * as B from './tramo-b.js';
+const { U } = C;
+const ctx = document.getElementById('c').getContext('2d');
+const P = C.cargarPoses();
+const esc = B.nuevo({ suelo: 'madera' });
+const podio = C.crearPodio(); esc.escena.add(podio.raiz);
+const k1 = C.silueta(), k2 = C.silueta(); esc.escena.add(k1.raiz); esc.escena.add(k2.raiz);
+window.DURACION = 3.5;
+window.render = (t) => {
+  const f1 = U.easeOut(U.prog(t, 0, 0.6));
+  C.sobre(k1, C.mezclar(P.neutra, P['brazos-arriba'], f1), 1);
+  C.sobre(k2, C.mezclar(P.neutra, P['brazos-arriba'], 0.5 * U.easeOut(U.prog(t, 0.3, 0.9))), 2);
+  esc.sombraEn(0, 0);
+  const az = 20 * U.easeInOut(U.prog(t, 0, 3.5));
+  esc.orbita({ centro: [0, 1.6, 0], distancia: 15, azimut: az, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx, { vineta: true });
+  const cab = esc.proyectar(k1.punto('cabeza'));
+  C.destello(ctx, cab.x, cab.y + 150, 900, t, { alfa: 0.28 });
+  C.bandera(ctx, 'esp', 25, 500, 190, { t });
+  C.bandera(ctx, 'esp', 865, 500, 190, { t: t + 0.5 });
+  C.confeti(ctx, t, { t0: 0.0, alfa: 0.95 });
+  C.overlay.tarjeta(ctx, t, { lineas: ['Oro y plata', 'para España'], t0: 0.2, t1: 3.5, size: 84, y: 290 });
+};
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>funakoshi-maestro · plano 6</title><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script><script type="module">
+import * as M from './maestro.js'; const { U } = M;
+const { ctx, esc, P } = M.iniciar();
+
+const pub = M.crearPublico(esc, { n: 12, radio: 3.8, arco: 200, radioFin: 2.7 });
+const ma = M.crearSiluetaKarategi(esc).colocar(0, 0.2, 40);
+const mal = M.crearMaleta(); esc.escena.add(mal.raiz);
+window.DURACION = 3.5;
+window.render = (t) => {
+  const rod = U.prog(t, 0.2, 1.8), of = U.prog(t, 1.2, 2.0), so = U.prog(t, 2.3, 3.2);
+  const baja = U.easeInOut(U.prog(t, 2.0, 2.6));       // mira la maleta
+  ma.pose({ ...P.neutra, nombre: 'maleta', cabeza: { giro: 0, inclina: 22 * baja }, brazoD: { adelante: 6, abre: 8 }, codoD: 6 });
+  pub.rodear(rod).pose(P, { t, modo: 'quieto', ofrecer: of, lugar: [1.3, 0.7], rumboLider: -115 });
+  if (so <= 0) mal.enMano(ma.k, 'D'); else mal.soltar(ma.k, so, [0.35, 0.55], 20);
+  const z = U.easeInOut(U.prog(t, 1.2, 2.8));
+  esc.orbita({ centro: [0, 1.3 - 0.35 * z, -1.5 + 1.2 * z], distancia: 19 - 6 * z, azimut: 0, elevacion: 10, fov: 36 });
+  esc.sombraEn(0, 0); esc.dibujar(ctx, { vineta: false });
+  M.overlay.tarjeta(ctx, t, { lineas: ['Le pidieron', 'que se quedara'], t0: 0.1, t1: 3.5, size: 84, y: 300 });
+};
+</script></body></html>
