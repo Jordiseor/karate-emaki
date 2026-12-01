@@ -1,5 +1,13 @@
 # Banco de ideas
 
+## Lo que dicen las métricas — informe de noviembre 2026
+
+Fuente: `informes/2026-11.md` (11 reels de Instagram, 14–28 nov; muestra pequeña, orientativo).
+
+1. Proponer una pieza de Técnica con el formato de hikite: pregunta sobre un gesto que el espectador ya hace, con la respuesta dentro del mismo reel.
+2. Tratar los bucles como prueba aparte: proponer un bucle de humor, marcarlo en `metricas.csv` y no compararlo con el resto de reels.
+3. En la próxima pieza de Curiosidades, probar un primer plano con gesto en t=0 (como hikite) en lugar de imagen fija (como tigre), y comparar el salto 3 s con el 41,5 % del pilar.
+
 ## Elegidas — producción del 12 nov 2026 (linea-temporal, sin publicar)
 
 | Pieza | Pilar | Puntos | Hueco |
