@@ -5,6 +5,7 @@
 <script src="../../../../animacion/marca.js"></script>
 <script type="module">
 import * as C from './podio.js';
+import { destelloSeguro } from './retoque.js';
 const { U } = C;
 const ctx = document.getElementById('c').getContext('2d');
 const esc = C.crearEscenario({ escala: 0.5, suelo: 'madera', fondo: 'degradado' });
@@ -21,7 +22,7 @@ window.render = (t) => {
   esc.orbita({ centro: [0, 1.5, 0], distancia: 9.6 / zoom, azimut: 0, elevacion: 3, fov: 26 });
   esc.dibujar(ctx, { vineta: true });
   const cab = esc.proyectar(k.punto('cabeza'));
-  C.destello(ctx, cab.x, cab.y + 200, 1000, t, { alfa: 0.35 + 0.1 * Math.sin(t * 3) });
+  destelloSeguro(ctx, cab.x, cab.y + 200, 1000, t, { alfa: 0.35 + 0.1 * Math.sin(t * 3) });
   // la silueta va dentro del destello: redibuja 3D por encima no es posible; el destello es suave y translúcido
   C.medalla(ctx, 'oro', 810, 800 + 12 * Math.sin(t * 2.5), 120, { giro: t * 0.9, alfa: U.prog(t, 0, 0.15) });
   C.bandera(ctx, 'esp', 110, 760, 280, { t });

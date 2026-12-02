@@ -32,7 +32,7 @@ window.render = (t) => {
   const h = esc.proyectar(k.punto('cabeza'));
   C.gotaSudor(ctx, h.x + 120 * z, h.y - 40 * z, T, { size: 70, doble: false, t0: -0.6 });
   const B = C.BURBUJA1;
-  C.burbuja(ctx, t, { ...B, t0: 0, escala0: 1, tiembla: 0.3, semilla: 1 });
+  C.burbuja(ctx, t, { ...B, t0: 0, escala0: 1, tiembla: 0.15, semilla: 1 });
   C.burbuja(ctx, t, { ...B2, cola: [h.x - 60, h.y - 120], t0: 1.2, tiembla: 0.4, semilla: 2 });
   C.burbuja(ctx, t, { ...B3, cola: [h.x + 70, h.y - 110], t0: 2.4, tiembla: 0.5, semilla: 3 });
   window.__cabeza = h;

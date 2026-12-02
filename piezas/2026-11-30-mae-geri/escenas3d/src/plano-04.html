@@ -19,7 +19,8 @@ window.render = (t) => {
   C.poner(k, P['mae-geri-rodilla-baja'], -X);
   const p = U.prog(t, 0.5, 0.8);
   C.poner(k2, fn(p), X);
-  C.camara(esc, { ...C.CAM.partida, distancia: 12.5 });
+  esc.escena.fog.near = 40; esc.escena.fog.far = 80;
+  C.camara(esc, { ...C.CAM.partida, centro: [0.25, 1.15, 0], distancia: 12.5 });
   esc.dibujar(ctx, { vineta: true });
   C.velo(ctx, 'izq', 0.55);
   C.rastro(ctx, esc, m, fn, p, { punto: 'rodillaD', ax: X });

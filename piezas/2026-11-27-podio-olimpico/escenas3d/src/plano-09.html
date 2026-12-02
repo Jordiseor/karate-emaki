@@ -14,8 +14,8 @@ const podio = C.crearPodio(); podio.raiz.position.set(0, 0, -4); esc.escena.add(
 const k = C.silueta(); esc.escena.add(k.raiz);
 window.DURACION = 3.5;
 window.render = (t) => {
-  const f = U.easeInOut(U.prog(t, 2.6, 3.2));
-  k.colocar(0, 1.0, 0); C.ponerPose(k, C.mezclar(P.yoi, P.rei, f));
+  const f = U.easeInOut(U.prog(t, 2.3, 3.0));
+  k.colocar(0, 1.0, 70); C.ponerPose(k, C.mezclar(P.yoi, P.rei, f));
   B.luz(esc, 0.35);
   esc.sombraEn(0, 1.0);
   esc.orbita({ centro: [0, 1.5, 0], distancia: 11, azimut: 0, elevacion: 3, fov: 26 });

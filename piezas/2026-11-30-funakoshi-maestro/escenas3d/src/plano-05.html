@@ -2,8 +2,8 @@
 import * as M from './maestro.js'; const { U } = M;
 const { ctx, esc, P } = M.iniciar();
 const car = M.crearCartelExposicion().colocar(0, -4, 0);
-const pub = M.crearPublico(esc, { n: 16, radio: 3.8, arco: 170, lider: false });
-const ma = M.crearSiluetaKarategi(esc).colocar(0, 0.3, -50);
+const pub = M.crearPublico(esc, { n: 12, radio: 3.8, arco: 125, lider: false });
+const ma = M.crearSiluetaKarategi(esc).colocar(0, 0.9, -50);
 esc.escena.add(car.raiz);
 window.DURACION = 3;
 window.render = (t) => {

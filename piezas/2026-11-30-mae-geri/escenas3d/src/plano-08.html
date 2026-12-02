@@ -13,7 +13,7 @@ window.render = (t) => {
   // karateka pequeño, abajo: cámara más lejos y centro desplazado para que quede en el tercio inferior
   const ciclo = 0.5 - 0.5 * Math.cos(Math.PI * 2 * U.prog(t, 0.3, 2.4) * 1.0);   // neutra -> prep -> neutra
   C.poner(k, M('neutra', 'mae-geri-prep', ciclo));
-  esc.escena.fog.near = 6.5; esc.escena.fog.far = 16;
+  esc.escena.fog.near = 40; esc.escena.fog.far = 80;
   C.camara(esc, { centro: [0.1, 1.52, 0], distancia: 9.5, azimut: 0, elevacion: 3, fov: 26 });
   esc.dibujar(ctx, { vineta: false });
   // fondo papel para las barras (sobre la escena, zona superior)

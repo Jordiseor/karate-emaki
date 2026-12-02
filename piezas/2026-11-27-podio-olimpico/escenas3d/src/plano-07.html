@@ -5,6 +5,7 @@
 <script src="../../../../animacion/marca.js"></script>
 <script type="module">
 import * as C from './podio.js';
+import { destelloSeguro } from './retoque.js';
 import * as B from './tramo-b.js';
 const { U } = C;
 const ctx = document.getElementById('c').getContext('2d');
@@ -22,7 +23,7 @@ window.render = (t) => {
   esc.orbita({ centro: [0, 1.6, 0], distancia: 15, azimut: az, elevacion: 3, fov: 26 });
   esc.dibujar(ctx, { vineta: true });
   const cab = esc.proyectar(k1.punto('cabeza'));
-  C.destello(ctx, cab.x, cab.y + 150, 900, t, { alfa: 0.28 });
+  destelloSeguro(ctx, cab.x, cab.y + 150, 900, t, { alfa: 0.28 });
   C.bandera(ctx, 'esp', 25, 500, 190, { t });
   C.bandera(ctx, 'esp', 865, 500, 190, { t: t + 0.5 });
   C.confeti(ctx, t, { t0: 0.0, alfa: 0.95 });

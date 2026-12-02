@@ -18,12 +18,12 @@ window.render = (t) => {
   C.sobre(k2, C.mezclar(P.neutra, P['brazos-arriba'], 0.5), 2);
   B.luz(esc, 1 - 0.85 * U.easeInOut(U.prog(t, 0, 4.2)));
   esc.sombraEn(0, 0);
-  esc.orbita({ centro: [0, 1.6, 0], distancia: 15, azimut: 20, elevacion: 3, fov: 26 });
+  esc.orbita({ centro: [0, 2.6, 0], distancia: 15, azimut: 20, elevacion: 3, fov: 26 });
   esc.dibujar(ctx, { vineta: true });
   const sombra = 0.55 * U.easeInOut(U.prog(t, 0, 4.2));
   ctx.save(); ctx.fillStyle = `rgba(14,10,8,${sombra})`; ctx.fillRect(0, 0, 1080, 1920); ctx.restore();
-  C.calendario(ctx, { y: 660, lineas: ['París', '2024'], tacha: U.easeOut(U.prog(t, 1.0, 1.9)), alfa: U.prog(t, 0, 0.25) * (1 - U.prog(t, 2.0, 2.2)) });
-  C.calendario(ctx, { y: 660, lineas: ['Los Ángeles', '2028'], tacha: U.easeOut(U.prog(t, 3.2, 4.1)), alfa: U.prog(t, 2.2, 2.45) });
+  C.calendario(ctx, { y: 665, lineas: ['París', '2024'], tacha: U.easeOut(U.prog(t, 1.0, 1.9)), alfa: U.prog(t, 0, 0.25) * (1 - U.prog(t, 2.0, 2.2)) });
+  C.calendario(ctx, { y: 665, lineas: ['Los Ángeles', '2028'], tacha: U.easeOut(U.prog(t, 3.0, 3.9)), alfa: U.prog(t, 2.2, 2.45) });
   C.overlay.tarjeta(ctx, t, { lineas: ['París 2024:', 'sin karate'], t0: 0, t1: 2.2, size: 84, y: 290, color: '#F4EFE6' });
   C.overlay.tarjeta(ctx, t, { lineas: ['Los Ángeles 2028:', 'sin karate'], t0: 2.2, t1: 4.5, size: 84, y: 290, color: '#F4EFE6' });
 };
