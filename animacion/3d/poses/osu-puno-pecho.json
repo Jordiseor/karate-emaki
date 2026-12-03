@@ -1,0 +1,64 @@
+{
+ "nombre": "osu-puno-pecho",
+ "descripcion": "Osu (saludo de pie): de pie con los pies juntos y neutra de piernas; puño derecho cerrado contra el esternón (tocando el pecho, codo hacia abajo y algo abierto), brazo izquierdo relajado a lo largo del cuerpo con la mano abierta; cuello y cabeza inclinados ≈14° hacia delante (cabeceo). Mezclar con neutra para entrar y salir del gesto: mezclar(P.neutra, P[\"osu-puno-pecho\"], f).",
+ "cadera": {},
+ "tronco": {
+  "inclina": 2
+ },
+ "cabeza": {
+  "inclina": 14
+ },
+ "brazoI": {
+  "abre": 6
+ },
+ "brazoD": {
+  "adelante": 20.5,
+  "abre": 14.4,
+  "gira": -40.9
+ },
+ "codoI": 8,
+ "codoD": 132.8,
+ "manoI": 1,
+ "manoD": 0,
+ "munecaD": {
+  "gira": 0
+ },
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0
+  ],
+  "tobillo_D": [
+   -0.092,
+   0.075,
+   0
+  ],
+  "codo_I": [
+   0.186,
+   1.054,
+   0.002
+  ],
+  "codo_D": [
+   -0.225,
+   1.075,
+   0.094
+  ],
+  "mano_I": [
+   0.217,
+   0.763,
+   0.033
+  ],
+  "mano_D": [
+   -0.038,
+   1.277,
+   0.199
+  ],
+  "cabeza": [
+   0,
+   1.602,
+   0.067
+  ],
+  "altura_cadera_m": 0.955
+ }
+}

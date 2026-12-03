@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Poses 2026-12-03</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../marca.js"></script>
+<script type="module">
+// Hoja de revisión de las poses de 2026-12-03. t = índice de vista.
+import { crearEscenario } from '../escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../karateka3d.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, suelo: 'tatami' });
+const k = new Karateka3D({ cinturon: 'blanco' }); esc.escena.add(k.raiz);
+const P = cargarPoses();
+const C = { centro: [0, 0.95, 0], distancia: 6, azimut: 0, elevacion: 3, fov: 26 };
+const A = { centro: [0, 0.4, 0.3], distancia: 5, azimut: 0, elevacion: 80, fov: 26 };
+const M = (a, b, f) => mezclar(P[a], P[b], f);
+const CH = { centro: [0, 1.3, 0.1], distancia: 4.2, azimut: 0, elevacion: 3, fov: 26 };
+const VISTAS = [
+  ['osu-puno-pecho frente', P['osu-puno-pecho'], 0, C, 0], ['osu-puno-pecho perfil', P['osu-puno-pecho'], 90, C, 0],
+  ['asentir perfil', P.asentir, 90, C, 0], ['neutra→asentir 0,5', M('neutra', 'asentir', 0.5), 90, C, 0],
+  ['sensei-indica frente', P['sensei-indica'], 0, C, 1], ['sensei-indica 3/4', P['sensei-indica'], 50, C, 1],
+  ['age-uke-prep perfil', P['age-uke-prep'], 90, C, 0], ['age-uke-prep frente', P['age-uke-prep'], 0, C, 0],
+  ['age-uke-contacto perfil', P['age-uke-contacto'], 90, C, 0], ['age-uke-contacto cenital', P['age-uke-contacto'], 0, A, 0],
+  ['age-uke-contacto frente', P['age-uke-contacto'], 0, C, 0], ['age-uke-final perfil', P['age-uke-final'], 90, C, 0],
+  ['age-uke-final frente', P['age-uke-final'], 0, C, 0], ['age-uke-final cenital', P['age-uke-final'], 0, A, 0],
+  ['kata-giro frente', P['kata-giro'], 0, C, 0], ['kata-giro 3/4', P['kata-giro'], 40, C, 0]
+];
+window.DURACION = VISTAS.length;
+window.render = (t) => {
+  const [nombre, pose, rumbo, cam, neg] = VISTAS[Math.min(VISTAS.length - 1, Math.floor(t))];
+  k.cinturon(neg ? 'negro' : 'blanco'); k.colocar(0, 0, rumbo); k.aplicarPose(pose); k.cara({});
+  esc.orbita(cam); esc.dibujar(ctx, { grano: false });
+  EMAKI.texto(ctx, { lineas: nombre, size: 60, y: 120 });
+};
+</script></body></html>

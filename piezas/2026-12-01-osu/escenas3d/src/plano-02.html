@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+k.colocar(-1, 0, 90);
+const b = C.karateka(esc, 1, 0, -90);
+const M = C.mz(P);
+window.DURACION = 2.0;
+window.render = (t) => {
+  const g = C.pulso(t, 0.1, 1.7, 0.45, 0.5);
+  k.aplicarPose(M('neutra', 'rei', g));
+  b.aplicarPose(M('neutra', 'rei', C.pulso(t, 0.2, 1.7, 0.45, 0.5)));
+  C.camara(esc, { ...C.CAM.general, distancia: 9.5, fov: 34, centro: [0, 0.95, 0] });
+  esc.dibujar(ctx, { vineta: true });
+  // OSU pasa al lado de cada uno: primero sobre el de la izquierda, luego sobre el de la derecha
+  const f = U.prog(t, 0, 2.0);
+  const x = U.lerp(330, 750, U.easeInOut(U.prog(t, 0.55, 1.45)));
+  C.palabraOsu(ctx, t, { x, y: 520, size: 200, t0: -1, giro: (t < 0.55 ? -0.06 : 0.06) });
+  C.tarjeta(ctx, t, ['Osu = hola'], { size: 96, y: 330 });
+};
+</script></body></html>

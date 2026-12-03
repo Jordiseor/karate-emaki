@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+k.colocar(-0.9, 0, 90);
+const b = C.karateka(esc, 0.9, 0, -90);
+const M = C.mz(P);
+window.DURACION = 2.5;
+window.render = (t) => {
+  const e = U.easeOut(U.prog(t, 0, 0.3));
+  const bob = 0.012 * Math.sin(t * 7);
+  k.aplicarPose(M('neutra', 'kamae', e));
+  b.aplicarPose(M('neutra', 'kamae', e));
+  const cab = Math.sin(U.prog(t, 0.8, 1.3) * Math.PI);
+  k.cara({ grito: 0.4 * cab });
+  k.raiz.rotation.x = 0.05 * cab;
+  C.camara(esc, { ...C.CAM.lateral, distancia: 8.5, fov: 32 });
+  esc.dibujar(ctx, { vineta: true });
+  const flash = t > 0.8 && t < 1.2;
+  if (flash) { ctx.save(); ctx.globalAlpha = 0.25 * (1 - U.prog(t, 0.8, 1.2)); ctx.fillStyle = C.ROJO; ctx.beginPath(); ctx.arc(540, 520, 260, 0, 7); ctx.fill(); ctx.restore(); }
+  C.palabraOsu(ctx, t, { x: 540, y: 520, size: 210, t0: 0.8, alfa: 1, color: C.ROJO });
+  C.tarjeta(ctx, t, ['Osu = ¡ánimo!'], { size: 96, y: 330 });
+  C.pequeno(ctx, 'kumite: combate');
+};
+</script></body></html>

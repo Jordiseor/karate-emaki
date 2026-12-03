@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu · plano 8</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U, TINTA, ROJO, PAPEL, GRIS } = C;
+const ctx = document.getElementById('c').getContext('2d');
+window.DURACION = 2.5;
+const KANJI = '"Noto Serif CJK JP", "Noto Serif CJK SC", "Noto Sans CJK JP", "Hiragino Mincho ProN", serif';
+function kanji(ch, x, y, s, a, esc) {
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(esc, esc); ctx.font = `900 ${s}px ${KANJI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = TINTA; ctx.fillText(ch, 0, 0); ctx.restore();
+}
+function flecha(x0, x1, y, a) {              // flecha «origen» horizontal (rojo: flecha = dato clave)
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = ROJO; ctx.fillStyle = ROJO; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1 - 10, y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1 + 40, y); ctx.lineTo(x1 - 18, y - 42); ctx.lineTo(x1 - 18, y + 42); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function sello(t0) {
+  const p = U.easeBack(U.prog(t, t0, t0 + 0.3)); if (p <= 0) return;
+  ctx.save(); ctx.translate(540, 1470); ctx.rotate(-0.1); ctx.scale(p, p); ctx.globalAlpha = Math.min(1, p * 1.5);
+  ctx.strokeStyle = TINTA; ctx.fillStyle = PAPEL; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.roundRect(-300, -62, 600, 124, 20); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-286, -48, 572, 96, 12); ctx.stroke();
+  ctx.font = '900 62px "Arial Black", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = TINTA; ctx.fillText('lectura bonita', 0, 4); ctx.restore();
+}
+let t = 0;
+window.render = (tt) => {
+  t = tt; C.fondoPapel(ctx);
+  const sep = U.easeInOut(U.prog(t, 0.55, 1.0)), ent = U.easeBack(U.prog(t, 0, 0.3));
+  const esc = t < 0.3 ? 0.88 + 0.12 * Math.min(1, ent) : 1;            // pop desde t = 0 (visible desde el primer fotograma)
+  const dx = 105 + 100 * sep, yK = 800 - 0 * sep;
+  kanji('押', 540 - dx, yK, 330, 1, esc); kanji('忍', 540 + dx, yK, 330, 1, esc);
+  const lab = { size: 64, y: 980, t0: 0.9, entrada: 0.25 };
+  C.tarjeta(ctx, t, ['empujar'], { ...lab, x: 540 - 205 });
+  C.tarjeta(ctx, t, ['aguantar'], { ...lab, x: 540 + 205 });
+  // flecha «origen» con aspa roja sobre la flecha
+  flecha(130, 570, 1250, U.prog(t, 1.2, 1.4));
+  C.tarjeta(ctx, t, ['origen'], { size: 64, y: 1215, t0: 1.2, x: 800 });
+  C.aspa(ctx, 350, 1250, { r: 80, grosor: 20, prog: U.easeOut(U.prog(t, 1.55, 1.9)) });
+  sello(1.95);
+  C.tarjeta(ctx, t, ['Empujar y aguantar:', 'lectura bonita'], { size: 72, y: 290 });
+};
+</script></body></html>

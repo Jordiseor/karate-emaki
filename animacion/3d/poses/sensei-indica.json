@@ -1,0 +1,67 @@
+{
+ "nombre": "sensei-indica",
+ "descripcion": "El sensei indica: de pie, brazo derecho extendido al frente y ≈20° hacia abajo (señala algo en el suelo/tatami a ≈0,7 m delante), mano abierta con la palma hacia arriba, ligera inclinación de tronco y cabeza hacia lo señalado; brazo izquierdo atrás (mano cerrada a la espalda, como maestro-manos-atras). Pensada para un personaje con cinturón negro (k.cinturon(\"negro\")). Entrar/salir con mezclar(P.neutra, P[\"sensei-indica\"], f).",
+ "cadera": {},
+ "tronco": {
+  "inclina": 3
+ },
+ "cabeza": {
+  "inclina": 6,
+  "giro": -4
+ },
+ "brazoI": {
+  "adelante": -42.4,
+  "abre": 26.6,
+  "gira": -77.2
+ },
+ "brazoD": {
+  "adelante": 70.3,
+  "abre": 5.9,
+  "gira": -115.2
+ },
+ "codoI": 84.4,
+ "codoD": 5.3,
+ "manoI": 0,
+ "manoD": 1,
+ "munecaD": {
+  "flex": -10
+ },
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0
+  ],
+  "tobillo_D": [
+   -0.092,
+   0.075,
+   0
+  ],
+  "codo_I": [
+   0.279,
+   1.153,
+   -0.155
+  ],
+  "codo_D": [
+   -0.186,
+   1.219,
+   0.264
+  ],
+  "mano_I": [
+   0.036,
+   0.999,
+   -0.219
+  ],
+  "mano_D": [
+   -0.199,
+   1.098,
+   0.533
+  ],
+  "cabeza": [
+   -0.001,
+   1.606,
+   0.052
+  ],
+  "altura_cadera_m": 0.955
+ }
+}

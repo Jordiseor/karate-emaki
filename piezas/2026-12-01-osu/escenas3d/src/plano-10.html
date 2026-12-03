@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu · plano 10</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0, suelo: 'tatami' });
+const M = C.mz(P);
+window.DURACION = 2.0;
+window.render = (t) => {
+  // Viene del plano 9 con el puño al pecho ya en marcha; lo mantiene y sonríe a cámara.
+  const g = C.pulso(t, 0.0, 2.1, 0.12, 0.3);
+  k.aplicarPose(M('neutra', 'osu-puno-pecho', 0.55 + 0.45 * g));
+  k.cara({ sonrisa: 0.9, cejas: 0.15, grito: 0 });
+  C.camara(esc, { centro: [0, 1.15, 0], distancia: 6.2, azimut: 0, elevacion: 9, fov: 26 }, { centro: [0, 1.15, 0], distancia: 5.8, azimut: 0, elevacion: 9, fov: 26 }, U.easeInOut(U.prog(t, 0, 2.0)));
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['¿En tu dōjō', 'se dice?'], { size: 84, y: 1330 });
+  C.palabraOsu(ctx, t, { x: 540, y: 340, size: 190, t0: 0.9 });
+};
+</script></body></html>

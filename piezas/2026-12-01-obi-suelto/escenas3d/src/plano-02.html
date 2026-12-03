@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>obi-suelto · plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k, obi } = C.iniciar();
+window.DURACION = 1.5;   // t local; global = 1,5 + t
+window.render = (t) => {
+  k.aplicarPose(P['pies-juntos']);
+  // el lazo se afloja y un extremo resbala en ~0,5 s (0,9–1,4 s), en cámara lenta suave: 0,02 -> 0,33
+  obi.poner(U.lerp(0.02, 0.33, U.easeInOut(U.prog(t, 0.85, 1.45))), { t: 1.5 + t });
+  k.cara({ cejas: -0.25, sonrisa: 0 });
+  C.camara(esc, { ...C.CAM.nudo, distancia: 3.0 }, { ...C.CAM.nudo, distancia: 2.5 }, U.easeInOut(U.prog(t, 0, 1.5)));   // dolly lento
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Kata perfecto.'], { t0: -1, t1: 0.7 });
+  C.tarjeta(ctx, t, ['Y el obi: [r]adiós[/r].'], { t0: 0.7, t1: 9 });
+};
+</script></body></html>

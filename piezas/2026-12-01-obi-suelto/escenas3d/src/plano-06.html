@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>obi-suelto · plano 6</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+import { caraSeria, rayitas, gota, flechaRoja } from "./tramo-a.js";
+const { U } = C;
+const { ctx, esc, P, k, obi } = C.iniciar();
+window.DURACION = 3.8;   // global 8,2 + t
+window.render = (t) => {
+  // pies-juntos -> rei (0,1-0,8 s), se queda inclinado hasta el final
+  k.aplicarPose(C.mezclar(P['pies-juntos'], P.rei, U.easeInOut(U.prog(t, 0.1, 0.8))));
+  // obi: 0,66 hasta 0,3 s; cae 0,3-0,7 s; se desvanece 3,5-3,8 s
+  const p = t < 0.3 ? 0.66 : 0.66 + 0.34 * U.prog(t, 0.3, 0.7);
+  obi.poner(p, { t: 8.2 + t });
+  obi.mat.transparent = true; obi.mat.opacity = 1 - U.prog(t, 3.5, 3.8);
+  caraSeria(k);
+  C.camara(esc, C.CAM.general);
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Mándaselo al', 'del último segundo.'], { t0: 0.9, t1: 3.6 });
+};
+</script></body></html>

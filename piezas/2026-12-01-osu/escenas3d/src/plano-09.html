@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu · plano 9</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U, TINTA, ROJO, PAPEL } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 20 });
+k.colocar(-0.8, 0, 35);
+const s = C.sensei(esc, 0.85, 0, -35);
+const M = C.mz(P);
+window.DURACION = 2.0;
+const FUENTE = '"Arial Black", Arial, sans-serif';
+// Cabeza girada hacia el sensei = neutra con giro de cabeza (mezcla, no pose nueva).
+const mira = JSON.parse(JSON.stringify(P.neutra)); mira.cabeza = { ...(mira.cabeza || {}), giro: 38, inclina: 3 };
+// Dos dōjō 2D superpuestos: uno con «OSU», otro con la palabra atenuada.
+function dojo(x, y, w, h, a, osu) {
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+  ctx.fillStyle = PAPEL; ctx.strokeStyle = TINTA; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(0, 0, w, h, 24); ctx.fill(); ctx.save(); ctx.clip();
+  ctx.fillStyle = '#E3DACB'; ctx.fillRect(0, 0, w, h * 0.62);          // pared
+  ctx.fillStyle = '#C9A77C'; ctx.fillRect(0, h * 0.62, w, h * 0.38);   // suelo de madera
+  ctx.strokeStyle = 'rgba(26,26,26,0.35)'; ctx.lineWidth = 3;
+  for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(w * i / 6, h * 0.62); ctx.lineTo(w * (i / 6 - 0.5) * 1.5 + w / 2, h); ctx.stroke(); }
+  ctx.fillStyle = '#8A6A44'; ctx.fillRect(w * 0.06, h * 0.12, w * 0.16, h * 0.38);   // puerta
+  ctx.fillStyle = '#B79468'; ctx.fillRect(w * 0.78, h * 0.18, w * 0.14, h * 0.22);   // cuadro/kamiza
+  ctx.restore();
+  ctx.strokeStyle = TINTA; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(0, 0, w, h, 24); ctx.stroke();
+  ctx.font = `900 ${h * 0.34}px ${FUENTE}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = h * 0.03; ctx.strokeStyle = PAPEL; ctx.strokeText('OSU', w * 0.55, h * 0.42);
+  ctx.fillStyle = osu ? ROJO : 'rgba(26,26,26,0.22)'; ctx.fillText('OSU', w * 0.55, h * 0.42);
+  ctx.restore();
+}
+window.render = (t) => {
+  const g = C.pulso(t, 0.05, 2.0, 0.35, 0.3);                   // sensei: gesto suave, ya en marcha en t = 0
+  const gi = U.easeOut(U.prog(t, 0, 0.35));                      // karateka gira la cabeza hacia el sensei
+  const fin = U.easeInOut(U.prog(t, 1.5, 2.0));                  // al final empieza el puño al pecho (enlaza con el plano 10)
+  k.aplicarPose(M(M('neutra', mira, gi), 'osu-puno-pecho', 0.6 * fin));
+  s.aplicarPose(M('neutra', 'sensei-indica', 0.75 * Math.max(g, 0.2)));
+  k.cara({ cejas: 0.1, sonrisa: 0.3 }); s.cara({ cejas: 0.2, sonrisa: 0.5 });
+  C.camara(esc, { centro: [0, 1.0, 0], distancia: 8.5, azimut: 0, elevacion: 3, fov: 33 }, { centro: [0, 1.0, 0], distancia: 8.0, azimut: 0, elevacion: 3, fov: 33 }, U.easeInOut(U.prog(t, 0, 2.0)));
+  esc.dibujar(ctx, { vineta: true });
+  const e1 = U.easeOut(U.prog(t, 0, 0.35)), e2 = U.easeOut(U.prog(t, 0.1, 0.45));
+  dojo(300 + 200 * (1 - e2) + 6 * t, 330, 520, 310, 0.5 * e2, false);       // detrás, atenuado
+  dojo(90 - 160 * (1 - e1) - 6 * t, 280, 520, 310, 1 * Math.min(1, e1 * 1.5), true);   // delante, con «OSU»
+  C.tarjeta(ctx, t, ['Cada dōjō,', 'su costumbre'], { size: 72, y: 1420 });
+};
+</script></body></html>

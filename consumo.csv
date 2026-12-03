@@ -266,3 +266,13 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-02,editor,2026-11-27-podio-olimpico (montaje + voz),sonnet,39334,14,3.9
 2026-12-02,editor,2026-11-30-funakoshi-maestro (montaje + voz),sonnet,35344,13,4.2
 2026-12-02,editor,2026-11-30-examen-minuto (montaje + voz),sonnet,42917,14,3.1
+2026-12-03,modelador-3d,tanda poses osu/age-uke/obi + obi3d.js,sonnet,84174,19,4.4
+2026-12-03,animador,2026-12-01-bingo (7 imágenes + 1 retoque),sonnet,49920,17,2.5
+2026-12-03,animador (jefe),2026-12-01-osu (plan + plano 1),sonnet,68588,23,3.6
+2026-12-03,animador (jefe),2026-12-01-age-uke (plan + plano 1),sonnet,67481,21,3.8
+2026-12-03,animador (jefe),2026-12-01-obi-suelto (plan + planos 1-2),sonnet,52412,16,2.5
+2026-12-03,animador (tramo A),2026-12-01-osu (planos 2-5),sonnet,48530,24,10.2
+2026-12-03,animador (tramo B),2026-12-01-osu (planos 6-10),sonnet,108817,44,11.4
+2026-12-03,animador (tramo A),2026-12-01-age-uke (planos 2-6),sonnet,69071,31,14.3
+2026-12-03,animador (tramo B),2026-12-01-age-uke (planos 7-11),sonnet,57357,28,16.0
+2026-12-03,animador (tramo A),2026-12-01-obi-suelto (planos 3-6),sonnet,59814,24,13.7

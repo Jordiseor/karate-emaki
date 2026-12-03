@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 8</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3.0;
+const mz = C.mz(P);
+window.render = (t) => {
+  const f = U.easeInOut ? U.easeInOut(U.prog(t, 0.3, 2.3)) : U.prog(t, 0.3, 2.3);
+  const paso = U.easeOut(U.prog(t, 0.2, 1.6));
+  const ax = -0.3 + 0.45 * paso;
+  const pos = (tt) => { const ff = U.easeInOut ? U.easeInOut(U.prog(tt, 0.3, 2.3)) : U.prog(tt, 0.3, 2.3);
+    k.colocar(ax0(tt), 0, 90); C.poner(k, mz('age-uke-prep', 'age-uke-final', ff), ax0(tt), 0); k.raiz.updateMatrixWorld(true); return esc.proyectar(k.punto('manoI')); };
+  function ax0(tt) { return -0.3 + 0.45 * U.easeOut(U.prog(tt, 0.2, 1.6)); }
+  C.camara(esc, { ...C.CAM.medio, centro: [0.1, 1.42, 0], distancia: 5.0 });
+  // estela: posiciones recientes de la muñeca
+  const pts = []; for (let i = 6; i >= 0; i--) pts.push(pos(Math.max(0, t - i * 0.05)));
+  k.colocar(ax, 0, 90); C.poner(k, mz('age-uke-prep', 'age-uke-final', f), ax, 0);
+  k.cara({ cejas: -0.3, ojos: 0.3 });
+  esc.dibujar(ctx, { vineta: true });
+  const mov = U.prog(t, 0.3, 0.6) * (1 - U.prog(t, 2.2, 2.6));
+  if (mov > 0) { ctx.save(); ctx.strokeStyle = C.ROJO; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) { ctx.globalAlpha = mov * i / pts.length; ctx.lineWidth = 8 + 4 * i; ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); }
+    ctx.restore(); }
+  C.tarjeta(ctx, t, ['Sal a su', 'encuentro'], { t0: -1, size: 96, y: 290 });
+  C.pequeno(ctx, 'Guía de dōjō (The Martial Way)');
+};
+</script></body></html>

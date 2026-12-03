@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+const M = C.mz(P);
+window.DURACION = 3.0;
+// Gesto activo en t=0: el puño ya sube, cabeceo seco en 0,0-0,35 s, mantiene y se relaja un poco al final.
+window.render = (t) => {
+  const g = C.pulso(t, 0.0, 2.9, 0.18, 0.6);
+  const cab = Math.max(0, Math.sin(U.prog(t, 0, 0.4) * Math.PI)) * 0.0;
+  k.aplicarPose(M('neutra', 'osu-puno-pecho', 0.5 + 0.5 * g));
+  k.cara({ grito: 0.9 * (1 - U.prog(t, 0.0, 0.5)), cejas: -0.3, sonrisa: 0.0 });
+  const reb = 0.015 * Math.max(0, 1 - t * 4) * Math.sin(t * 40);        // temblor seco al inicio
+  C.camara(esc, { ...C.CAM.cara, centro: [0, 1.36 + reb, 0], distancia: 2.5 });
+  esc.dibujar(ctx, { vineta: true });
+  C.palabraOsu(ctx, t, { x: 540, y: 335, size: 300, t0: -1 });
+  C.interrogacion(ctx, t, { x: 900, y: 700, size: 220, t0: 2.2, giro: 0.15 });
+  C.tarjeta(ctx, t, ['¿Qué significa de verdad', '"¡osu!"?'], { size: 72, y: 1405 });
+};
+</script></body></html>

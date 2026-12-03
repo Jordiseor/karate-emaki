@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>obi-suelto · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k, obi } = C.iniciar();
+window.DURACION = 1.5;
+window.render = (t) => {
+  k.aplicarPose(C.saludoInicial(P, t));
+  obi.poner(0.02 * U.prog(t, 0.8, 1.5), { t });          // impecable; empieza a cambiar casi imperceptiblemente (plano 2 sigue desde 0,02)
+  k.cara({ cejas: -0.25, sonrisa: 0 });                   // seria, concentrada
+  C.camara(esc, C.CAM.general);
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Examen de cinturón.'], { t0: -1, t1: 1.5 });
+};
+</script></body></html>

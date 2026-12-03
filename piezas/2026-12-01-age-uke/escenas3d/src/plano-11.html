@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 11</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  k.colocar(0, 0, 90); C.poner(k, P['age-uke-final'], 0, 0);
+  k.cara({ cejas: 0.2, ojos: 0.1 });
+  C.camara(esc, C.CAM.lateral);
+  esc.dibujar(ctx, { vineta: true });
+  k.raiz.updateMatrixWorld(true);
+  const h = esc.proyectar(k.punto('manoI'));
+  const r = 1 + 0.05 * Math.sin(t * 6);
+  C.flecha2D(ctx, h.x + 130, h.y + 260, h.x + 130, h.y + 260 - 170 * r, { grosor: 18, prog: U.easeOut(U.prog(t, 0.1, 0.7)) });
+  C.tarjeta(ctx, t, ['¿Paras o desvías?'], { t0: 0.3, size: 84, y: 1440 });
+};
+</script></body></html>

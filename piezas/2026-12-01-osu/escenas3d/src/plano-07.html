@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu · plano 7</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U, TINTA, ROJO, PAPEL } = C;
+const ctx = document.getElementById('c').getContext('2d');
+window.DURACION = 3.0;
+// 2D puro: dos siluetas sin rostro ni época (marinero: gorra redonda + cuello marinero; estudiante: gorra con visera + cartera).
+function silueta(x, y, tipo, lado, sq, brazo) {      // (x, y) = pies; lado +1 mira a la derecha
+  ctx.save(); ctx.translate(x, y); ctx.scale(lado, 1); ctx.scale(1 + 0.04 * sq, 1 - 0.06 * sq);
+  ctx.fillStyle = TINTA; ctx.strokeStyle = TINTA; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // piernas
+  ctx.lineWidth = 52; ctx.beginPath(); ctx.moveTo(-34, -260); ctx.lineTo(-40, -20); ctx.moveTo(34, -260); ctx.lineTo(44, -20); ctx.stroke();
+  ctx.lineWidth = 40; ctx.beginPath(); ctx.moveTo(-40, -10); ctx.lineTo(-10, -10); ctx.moveTo(44, -10); ctx.lineTo(80, -10); ctx.stroke();
+  // torso
+  ctx.beginPath(); ctx.moveTo(-90, -500); ctx.quadraticCurveTo(0, -540, 90, -500); ctx.lineTo(70, -240); ctx.lineTo(-70, -240); ctx.closePath(); ctx.fill();
+  // brazo hacia el balón (ángulo variable) y brazo atrás
+  ctx.lineWidth = 44; ctx.beginPath(); ctx.moveTo(60, -490); ctx.lineTo(60 + 120 * Math.cos(brazo), -490 + 120 * Math.sin(brazo)); ctx.lineTo(60 + 230 * Math.cos(brazo + 0.1), -490 + 230 * Math.sin(brazo + 0.1)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-70, -490); ctx.lineTo(-100, -380); ctx.lineTo(-92, -290); ctx.stroke();
+  // cuello y cabeza (sin rasgos)
+  ctx.lineWidth = 36; ctx.beginPath(); ctx.moveTo(0, -520); ctx.lineTo(0, -560); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -620, 56, 64, 0, 0, 7); ctx.fill();
+  if (tipo === 'marinero') {
+    ctx.beginPath(); ctx.ellipse(0, -664, 70, 26, 0, 0, 7); ctx.fill();               // gorra redonda plana
+    ctx.beginPath(); ctx.roundRect(-58, -702, 116, 44, 14); ctx.fill();
+    ctx.strokeStyle = PAPEL; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-56, -666); ctx.lineTo(56, -666); ctx.stroke();   // cinta
+    ctx.beginPath(); ctx.moveTo(-60, -500); ctx.lineTo(0, -400); ctx.lineTo(60, -500); ctx.stroke();                          // cuello marinero (V)
+  } else {
+    ctx.beginPath(); ctx.roundRect(-58, -700, 116, 52, 18); ctx.fill();                  // gorra con visera
+    ctx.beginPath(); ctx.moveTo(10, -656); ctx.lineTo(96, -648); ctx.lineTo(10, -636); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = PAPEL; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-50, -472); ctx.lineTo(50, -472); ctx.stroke();   // cuello alto
+    ctx.fillStyle = TINTA; ctx.beginPath(); ctx.roundRect(-150, -430, 70, 150, 12); ctx.fill();                                 // cartera
+  }
+  ctx.restore();
+}
+window.render = (t) => {
+  C.fondoPapel(ctx);
+  const yS = 1400, xL = 250, xR = 830, bolaY = 940;
+  // El balón «OSU» va y vuelve: tramos de 0,8 s (de izquierda a derecha, de derecha a izquierda…); empieza ya en vuelo en t = 0.
+  const seg = 0.85, n = Math.floor(t / seg), f = (t % seg) / seg, dir = n % 2 === 0 ? 1 : -1;
+  const px = U.lerp(dir > 0 ? xL + 200 : xR - 200, dir > 0 ? xR - 200 : xL + 200, U.easeInOut(f));
+  const py = bolaY - 210 * Math.sin(f * Math.PI);
+  const catchL = n % 2 === 1 ? Math.pow(Math.max(0, 1 - f * 5), 1) : 0, catchR = n % 2 === 0 && n > 0 ? Math.max(0, 1 - f * 5) : 0;
+  silueta(xL, yS, 'marinero', 1, catchL, -0.55 - 0.2 * Math.sin(Math.min(1, f * 1.2) * Math.PI) * (dir < 0 ? 0 : 1));
+  silueta(xR, yS, 'estudiante', -1, catchR, -0.55 - 0.2 * Math.sin(Math.min(1, f * 1.2) * Math.PI) * (dir > 0 ? 0 : 1));
+  // sombra de suelo suave
+  ctx.save(); ctx.fillStyle = 'rgba(26,26,26,0.12)'; ctx.beginPath(); ctx.ellipse(xL, yS + 8, 130, 22, 0, 0, 7); ctx.ellipse(xR, yS + 8, 130, 22, 0, 0, 7); ctx.fill(); ctx.restore();
+  C.palabraOsu(ctx, t, { x: px, y: py, size: 150, t0: -1, giro: (f - 0.5) * 0.5 * dir });
+  C.interrogacion(ctx, t, { x: 540, y: 1130, size: 230, t0: 0.9, giro: 0.12 });
+  C.tarjeta(ctx, t, ['¿Jerga de marina y', 'universidades?'], { size: 72, y: 290 });
+  C.pequeno(ctx, 'hipótesis');
+};
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>obi-suelto · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+import { caraSeria, rayitas, gota, flechaRoja } from "./tramo-a.js";
+const { U } = C;
+const { ctx, esc, P, k, obi } = C.iniciar();
+window.DURACION = 1.8;   // global 3,0 + t
+window.render = (t) => {
+  // primer giro: de pies-juntos al giro de kata, sobrio; se queda en la pose final (la recoge el plano 4)
+  k.aplicarPose(C.mezclar(P['pies-juntos'], P['kata-giro'], U.easeInOut(U.prog(t, 0.1, 1.4))));
+  obi.poner(U.lerp(0.33, 0.45, U.easeInOut(U.prog(t, 0, 1.8))), { t: 3.0 + t });
+  caraSeria(k, { mirada: [0, -0.8] });
+  C.camara(esc, C.CAM.tres4);
+  esc.dibujar(ctx, { vineta: true });
+  rayitas(ctx, 700, 640, U.prog(t, 1.0, 1.15) * (1 - U.prog(t, 1.6, 1.8)));
+};
+</script></body></html>

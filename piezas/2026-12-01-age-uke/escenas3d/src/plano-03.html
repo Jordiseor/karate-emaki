@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+const Z0 = -0.15, mix = C.mz(P);
+window.render = (t) => {
+  const f = U.easeInOut(U.prog(t, 0.2, 1.1));            // neutra -> contacto, sin retroceder
+  k.colocar(0, Z0, 0); C.poner(k, mix('neutra', 'age-uke-contacto', f), 0, Z0 + 0.2);
+  k.cara({ cejas: 0.1, ojos: 0.2 });
+  C.camara(esc, C.CAM.cenital);
+  esc.dibujar(ctx, { vineta: true });
+  // antebrazo: línea 2D inclinada (codo -> muñeca) sobre el 3D
+  const co = k.punto('codoI'), ma = k.punto('manoI');
+  const pc = C.proy(esc, k, co.x, 0, co.z), pm = C.proy(esc, k, ma.x, 0, ma.z);
+  const dx = pm.x - pc.x, dy = pm.y - pc.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const e0 = [pc.x - ux * 70, pc.y - uy * 70], e1 = [pm.x + ux * 90, pm.y + uy * 90];
+  ctx.save(); ctx.strokeStyle = C.TINTA; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.globalAlpha = f;
+  ctx.beginPath(); ctx.moveTo(...e0); ctx.lineTo(...e1); ctx.stroke(); ctx.restore();
+  // punto de toque: mitad del antebrazo
+  const T = [(pc.x + pm.x) / 2, (pc.y + pm.y) / 2];
+  // flecha grande: llega desde abajo; luego se curva hacia un lado
+  const ap = U.easeIn(U.prog(t, 0.9, 1.7));
+  C.flecha2D(ctx, T[0], T[1] + 560, T[0], T[1], { grosor: 44, prog: ap, alfa: 1 - 0.5 * U.prog(t, 1.7, 2.0) });
+  const pd = U.easeOut(U.prog(t, 1.7, 2.6));
+  C.curva2D(ctx, T, [T[0] + 20, T[1] - 140], [T[0] + 330, T[1] - 340], { grosor: 34, prog: pd });
+  C.tarjeta(ctx, t, ['Desviar:', 'un toque lateral'], { t0: -1, size: 96, y: 290 });
+  C.etiquetaModelo(ctx);
+};
+</script></body></html>

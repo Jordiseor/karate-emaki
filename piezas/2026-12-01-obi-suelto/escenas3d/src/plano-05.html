@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>obi-suelto · plano 5</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+import { caraSeria, rayitas, gota, flechaRoja } from "./tramo-a.js";
+const { U } = C;
+const { ctx, esc, P, k, obi } = C.iniciar();
+window.DURACION = 1.6;   // global 6,6 + t
+const lio = P['lio-cinturon'], kg = P['kata-giro'];
+window.render = (t) => {
+  // brazos de lio-cinturon (mano al vientre) + piernas de kata a medias
+  const base = { ...lio };
+  for (const n of ['piernaI','piernaD','rodillaI','rodillaD','tobilloI','tobilloD']) base[n] = kg[n];
+  base.cadera = { giro: 10 }; base.piernasFijas = true;
+  const sway = Math.sin(t * 7) * 2.5;
+  base.tronco = { ...(lio.tronco || {}), ladeo: sway, giro: 4 * Math.sin(t * 5) };
+  k.aplicarPose(base);
+  obi.poner(0.66, { t: 6.6 + t });
+  caraSeria(k, { ojos: 1, mirada: [0, 0] });
+  C.camara(esc, C.CAM.medio);
+  esc.dibujar(ctx, { vineta: true });
+  gota(ctx, 700, 560 + 14 * U.prog(t, 0.3, 1.6), 1.1, U.prog(t, 0.2, 0.4));
+  C.tarjeta(ctx, t, ['Cara de no pasa nada.'], { t0: -1, t1: 1.6 });
+};
+</script></body></html>

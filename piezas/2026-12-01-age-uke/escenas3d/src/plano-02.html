@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 2.5;
+const Z0 = -0.15;
+window.render = (t) => {
+  // continúa el plano 1 (defensor en Z0-0.45): segundo paso atrás, a cámara lenta; reencuadre único cenital -> cenitalBaja
+  const g = U.easeInOut(U.prog(t, 0.3, 2.2));
+  const z = Z0 - 0.45 - 0.35 * g;
+  k.colocar(0, z, 0); C.poner(k, P.neutra, 0, z + 0.2);
+  k.cara({ cejas: -0.4, ojos: 0.3 });
+  const CB = { ...C.CAM.cenitalBaja, centro: [0, 0, -0.8] };   // cenitalBaja con el centro desplazado: el defensor no sube hasta la tarjeta
+  C.camara(esc, C.CAM.cenital, CB, U.easeInOut(U.prog(t, 0, 2.5)));
+  esc.dibujar(ctx, { vineta: true });
+  const sq = U.easeOut(U.prog(t, 0.1, 1.2));              // la flecha se aplasta contra el muro
+  const m = C.proy(esc, k, 0, 0, Z0 + 0.55);
+  C.muro2D(ctx, m.x, m.y, { w: 520, h: 64, prog: 1, golpe: U.prog(t, 0, 0.6) * 0.0 });
+  const a0 = C.proy(esc, k, 0, 0, Z0 + 1.35 - 0.3 * sq), a1 = C.proy(esc, k, 0, 0, Z0 + 0.45);
+  C.flecha2D(ctx, a0.x, a0.y, a1.x, a1.y, { grosor: 44 + 22 * sq });
+  const pa = U.easeOut(U.prog(t, 0.5, 0.9));
+  if (pa > 0) {                                            // marca roja «PARAR» sobre la flecha
+    const pp = C.proy(esc, k, 0, 0, Z0 + 1.0), mx = pp.x, my = pp.y + 100;
+    C.overlay.texto(ctx, { lineas: ['[r]PARAR[/r]'], size: 110, y: my - 90 + (1 - pa) * 20, alpha: pa, sombra: 'rgba(244,239,230,1)' });
+  }
+  C.tarjeta(ctx, t, ['Parar: frenar', 'todo el golpe'], { t0: -1, size: 96, y: 290 });
+};
+</script></body></html>

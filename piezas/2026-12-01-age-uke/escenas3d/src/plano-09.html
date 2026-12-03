@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 9</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 2.5;
+const Z0 = -0.15;
+window.render = (t) => {
+  const f = U.easeOut(U.prog(t, 0, 0.4));
+  k.colocar(0, Z0, 0); C.poner(k, C.mz(P)('neutra', 'age-uke-contacto', f), 0, Z0 + 0.2);
+  k.cara({ cejas: -0.2, ojos: 0.2 });
+  C.camara(esc, C.CAM.cenital);
+  esc.dibujar(ctx, { vineta: true });
+  k.raiz.updateMatrixWorld(true);
+  const h = esc.proyectar(k.punto('cabeza'));
+  const px = 600, py = h.y + 250;
+  // «parar» grande fantasmal a un lado; flecha que llega y se desvía poco
+  C.flecha2D(ctx, 300, py + 440, 300, py + 50, { grosor: 30, alfa: 0.3, prog: U.easeOut(U.prog(t, 0.1, 0.8)) });
+  const a = U.easeIn(U.prog(t, 0.2, 0.9));
+  C.flecha2D(ctx, px, py + 470, px, py + 330, { grosor: 30, prog: a });
+  C.curva2D(ctx, [px, py + 330], [px, py + 200], [px + 140, py + 90], { grosor: 22, prog: U.easeOut(U.prog(t, 0.9, 1.7)) });
+  C.tarjeta(ctx, t, ['Modelo', 'simplificado'], { t0: -1, size: 96, y: 290 });
+  C.etiquetaModelo(ctx, { alfa: U.prog(t, 1.7, 2.5) });
+};
+</script></body></html>

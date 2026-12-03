@@ -1,0 +1,85 @@
+{
+ "nombre": "age-uke-final",
+ "descripcion": "Age-uke, final (hidari zenkutsu-dachi): antebrazo izquierdo por encima y delante de la frente (≈ un puño de separación), en diagonal (el codo más bajo y hacia el centro, el puño más alto y hacia el lado izquierdo), la cara interior de la muñeca mirando hacia fuera; hikite derecho con el puño en la cadera. Sin ángulos escritos en pantalla.",
+ "cadera": {},
+ "tronco": {},
+ "cabeza": {},
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": -10
+ },
+ "munecaD": {
+  "gira": 94
+ },
+ "piernaI": {
+  "adelante": 50,
+  "abre": 0,
+  "gira": 0
+ },
+ "rodillaI": 50,
+ "tobilloI": {
+  "flex": 0,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": -34.6,
+  "abre": 3.2,
+  "gira": 36.5
+ },
+ "rodillaD": 0,
+ "tobilloD": {
+  "flex": 27.6,
+  "ladeo": -22
+ },
+ "brazoD": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "codoD": 115,
+ "brazoI": {
+  "adelante": 144.8,
+  "abre": -7.3,
+  "gira": 48.6
+ },
+ "codoI": 25.4,
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0.314
+  ],
+  "tobillo_D": [
+   -0.138,
+   0.075,
+   -0.465
+  ],
+  "codo_I": [
+   0.124,
+   1.396,
+   0.154
+  ],
+  "codo_D": [
+   -0.184,
+   1.039,
+   -0.23
+  ],
+  "mano_I": [
+   0.184,
+   1.67,
+   0.245
+  ],
+  "mano_D": [
+   -0.17,
+   0.873,
+   0.014
+  ],
+  "cabeza": [
+   0,
+   1.463,
+   0
+  ],
+  "altura_cadera_m": 0.809
+ }
+}

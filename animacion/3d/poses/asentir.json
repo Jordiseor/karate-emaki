@@ -1,0 +1,59 @@
+{
+ "nombre": "asentir",
+ "descripcion": "Asentir: igual que neutra con cabeza y cuello inclinados ≈22° hacia delante (el rig tiene cuello: la inclinación se reparte a medias entre cuello y cabeza) y el tronco 2°. Gesto de «sí»: mezclar(P.neutra, P.asentir, f) con f = 0 → 1 → 0 (≈0,35 s por cabeceo); para un «sí» doble repetir dos veces.",
+ "cadera": {},
+ "tronco": {
+  "inclina": 2
+ },
+ "cabeza": {
+  "inclina": 22
+ },
+ "brazoI": {
+  "abre": 6
+ },
+ "brazoD": {
+  "abre": 6
+ },
+ "codoI": 8,
+ "codoD": 8,
+ "manoI": 1,
+ "manoD": 1,
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0
+  ],
+  "tobillo_D": [
+   -0.092,
+   0.075,
+   0
+  ],
+  "codo_I": [
+   0.186,
+   1.054,
+   0.002
+  ],
+  "codo_D": [
+   -0.186,
+   1.054,
+   0.002
+  ],
+  "mano_I": [
+   0.217,
+   0.763,
+   0.033
+  ],
+  "mano_D": [
+   -0.217,
+   0.763,
+   0.033
+  ],
+  "cabeza": [
+   0,
+   1.593,
+   0.093
+  ],
+  "altura_cadera_m": 0.955
+ }
+}

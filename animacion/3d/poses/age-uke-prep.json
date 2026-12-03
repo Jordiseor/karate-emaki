@@ -1,0 +1,83 @@
+{
+ "nombre": "age-uke-prep",
+ "descripcion": "Age-uke, preparación (hidari zenkutsu-dachi, mismas piernas que zenkutsu-dachi): el antebrazo izquierdo (el del bloqueo) baja y cruza por delante del vientre con el puño cerca de la cadera derecha (contraria) y el codo delante de la cadera izquierda; el brazo derecho está delante del pecho con el puño a la altura del plexo, a medio recoger hacia hikite. Mezcla: age-uke-prep → age-uke-contacto → age-uke-final.",
+ "cadera": {},
+ "tronco": {},
+ "cabeza": {},
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": -20
+ },
+ "munecaD": {},
+ "piernaI": {
+  "adelante": 50,
+  "abre": 0,
+  "gira": 0
+ },
+ "rodillaI": 50,
+ "tobilloI": {
+  "flex": 0,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": -34.6,
+  "abre": 3.2,
+  "gira": 36.5
+ },
+ "rodillaD": 0,
+ "tobilloD": {
+  "flex": 27.6,
+  "ladeo": -22
+ },
+ "brazoD": {
+  "adelante": 32.8,
+  "abre": 6.7,
+  "gira": -27.1
+ },
+ "codoD": 71.8,
+ "brazoI": {
+  "adelante": 29.5,
+  "abre": -7.7,
+  "gira": -96.2
+ },
+ "codoI": 48.1,
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0.314
+  ],
+  "tobillo_D": [
+   -0.138,
+   0.075,
+   -0.465
+  ],
+  "codo_I": [
+   0.122,
+   0.944,
+   0.132
+  ],
+  "codo_D": [
+   -0.19,
+   0.952,
+   0.145
+  ],
+  "mano_I": [
+   -0.121,
+   0.788,
+   0.193
+  ],
+  "mano_D": [
+   -0.073,
+   0.997,
+   0.413
+  ],
+  "cabeza": [
+   0,
+   1.463,
+   0
+  ],
+  "altura_cadera_m": 0.809
+ }
+}

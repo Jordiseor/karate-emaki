@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>obi-suelto · plano 4</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+import { caraSeria, rayitas, gota, flechaRoja } from "./tramo-a.js";
+const { U } = C;
+const { ctx, esc, P, k, obi } = C.iniciar();
+window.DURACION = 1.8;   // global 4,8 + t
+window.render = (t) => {
+  // misma pose final del plano 3; segundo giro sobrio (leve mezcla hacia kamae y vuelta)
+  const f = 0.25 * Math.sin(Math.PI * U.prog(t, 0, 1.8));
+  k.aplicarPose(C.mezclar(P['kata-giro'], P.kamae, f));
+  const p = U.lerp(0.45, 0.66, U.easeInOut(U.prog(t, 0, 1.4)));
+  obi.poner(p, { t: 4.8 + t });
+  caraSeria(k, { mirada: [0, -0.5] });
+  C.camara(esc, { ...C.CAM.nudo, distancia: 2.2 }, { ...C.CAM.nudo, distancia: 1.9 }, U.easeInOut(U.prog(t, 0, 1.8)));
+  esc.dibujar(ctx, { vineta: true });
+  const a = U.prog(t, 0.1, 0.3);
+  flechaRoja(ctx, 930, U.lerp(1150, 1500, U.easeInOut(U.prog(t, 0.2, 1.5))), 170, a);
+  C.tarjeta(ctx, t, ['Aguanta…'], { t0: -1, t1: 1.8 });
+};
+</script></body></html>

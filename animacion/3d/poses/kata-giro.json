@@ -1,0 +1,94 @@
+{
+ "nombre": "kata-giro",
+ "descripcion": "Giro genérico de kata, sin técnica concreta: piernas en transición (mezcla al 50 % de kamae y su espejo: pies a medio camino entre una guardia y la contraria, rodillas flexionadas), cadera girada 38° y tronco 12° más, cabeza girada hacia el otro lado (mira por encima del hombro, −32°), brazos en guardia (puños a la altura del pecho y la barbilla, de kamae). Lleva piernasFijas: los pies no siguen la cadera. Animar: mezclar(P.kamae, P[\"kata-giro\"], f) y de ahí a espejo(P.kamae).",
+ "cadera": {
+  "giro": 38
+ },
+ "tronco": {
+  "giro": 12,
+  "inclina": 2
+ },
+ "cabeza": {
+  "giro": -32,
+  "inclina": -2
+ },
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": -75
+ },
+ "munecaD": {
+  "gira": -75
+ },
+ "piernaI": {
+  "adelante": 9.3,
+  "abre": 14.1,
+  "gira": 23
+ },
+ "rodillaI": 22,
+ "tobilloI": {
+  "flex": 8.9,
+  "ladeo": -6.4
+ },
+ "piernaD": {
+  "adelante": 9.2,
+  "abre": 14.1,
+  "gira": 23
+ },
+ "rodillaD": 22,
+ "tobilloD": {
+  "flex": 8.9,
+  "ladeo": -6.4
+ },
+ "brazoI": {
+  "adelante": 27.6,
+  "abre": 9.7,
+  "gira": -22.4
+ },
+ "codoI": 103.5,
+ "brazoD": {
+  "adelante": 27.6,
+  "abre": 9.7,
+  "gira": -22.5
+ },
+ "codoD": 103.5,
+ "piernasFijas": true,
+ "medidas": {
+  "tobillo_I": [
+   0.207,
+   0.076,
+   -0.07
+  ],
+  "tobillo_D": [
+   -0.207,
+   0.076,
+   0.042
+  ],
+  "codo_I": [
+   0.227,
+   1.057,
+   -0.075
+  ],
+  "codo_D": [
+   -0.034,
+   1.057,
+   0.237
+  ],
+  "mano_I": [
+   0.318,
+   1.217,
+   0.157
+  ],
+  "mano_D": [
+   0.21,
+   1.216,
+   0.285
+  ],
+  "cabeza": [
+   0.013,
+   1.583,
+   0.008
+  ],
+  "altura_cadera_m": 0.93
+ }
+}

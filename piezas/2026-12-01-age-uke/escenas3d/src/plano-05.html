@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 5</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+const Z0 = -0.15, ACT = 'lejos';
+// montaje común planos 5-6: defensor en age-uke-contacto fijo; marcas lejos/medio/tarde; el puño llega a la marca activa
+window.render = (t) => {
+  k.colocar(0, Z0, 0); C.poner(k, P['age-uke-contacto'], 0, Z0 + 0.2);
+  k.cara({ cejas: 0.1, ojos: 0.2 });
+  C.camara(esc, C.CAM.cenital);
+  esc.dibujar(ctx, { vineta: true });
+  const co = k.punto('codoI'), ma = k.punto('manoI');
+  const pc = C.proy(esc, k, co.x, 0, co.z), pm = C.proy(esc, k, ma.x, 0, ma.z);
+  const ys = C.marcasDistancia(ctx, { x: 480, yCara: 790, yLejos: 1330, activa: ACT, prog: U.prog(t, 0, 0.6) });
+  const T = [pm.x + 4, ys[ACT]];                            // punto de toque sobre la marca activa
+  // antebrazo: línea 2D inclinada desde el codo hasta el punto de toque
+  const aa = U.easeOut(U.prog(t, 0.5, 0.9));
+  ctx.save(); ctx.strokeStyle = C.TINTA; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.globalAlpha = aa;
+  ctx.beginPath(); ctx.moveTo(pc.x, pc.y); ctx.lineTo(U.lerp(pc.x, T[0] - 40, aa), U.lerp(pc.y, T[1] - 10, aa)); ctx.stroke(); ctx.restore();
+  // puño (flecha roja) llega desde abajo hasta el toque
+  const ap = U.easeIn(U.prog(t, 0.6, 1.4));
+  C.flecha2D(ctx, T[0], 1480, T[0], T[1] + 30, { grosor: 40, prog: ap });
+  // flecha lateral (empujón) y trayectoria del puño que sigue recto y pasa de largo de la cara
+  const pl = U.easeOut(U.prog(t, 1.4, 1.9)), pulso = 1 + 0.07 * Math.sin(t * 8) * pl;
+  C.flecha2D(ctx, T[0] + 6, T[1], T[0] + 6 + 70 * pulso, T[1], { grosor: 26, prog: pl });
+  const pt = U.easeOut(U.prog(t, 1.7, 2.5));
+  C.curva2D(ctx, [T[0], T[1] - 30], [T[0] + 10, T[1] - 200], [T[0] + 260, 600], { grosor: 26, prog: pt, alfa: 0.9 });
+  C.tarjeta(ctx, t, ['Lejos:', 'empujón pequeño'], { t0: -1, size: 96, y: 290 });
+  C.etiquetaModelo(ctx);
+};
+</script></body></html>

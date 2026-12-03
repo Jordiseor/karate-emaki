@@ -1,0 +1,85 @@
+{
+ "nombre": "age-uke-contacto",
+ "descripcion": "Age-uke, a medio camino (hidari zenkutsu-dachi): el antebrazo izquierdo sube en diagonal por delante de la cara, el puño a la altura de los ojos y cruzando la línea media (hacia el lado derecho del cuerpo) a ≈0,33 m del frente, el codo más bajo, a la altura del pecho y por delante; hikite derecho a la cadera. Legible desde cámara cenital (el antebrazo se ve como una diagonal sobre el cuerpo). Sin ángulo escrito en pantalla.",
+ "cadera": {},
+ "tronco": {},
+ "cabeza": {},
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": -10
+ },
+ "munecaD": {
+  "gira": 94
+ },
+ "piernaI": {
+  "adelante": 50,
+  "abre": 0,
+  "gira": 0
+ },
+ "rodillaI": 50,
+ "tobilloI": {
+  "flex": 0,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": -34.6,
+  "abre": 3.2,
+  "gira": 36.5
+ },
+ "rodillaD": 0,
+ "tobilloD": {
+  "flex": 27.6,
+  "ladeo": -22
+ },
+ "brazoD": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "codoD": 115,
+ "brazoI": {
+  "adelante": 76.9,
+  "abre": -3.9,
+  "gira": -31.9
+ },
+ "codoI": 85.8,
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0.314
+  ],
+  "tobillo_D": [
+   -0.138,
+   0.075,
+   -0.465
+  ],
+  "codo_I": [
+   0.14,
+   1.116,
+   0.262
+  ],
+  "codo_D": [
+   -0.184,
+   1.039,
+   -0.23
+  ],
+  "mano_I": [
+   -0.017,
+   1.357,
+   0.33
+  ],
+  "mano_D": [
+   -0.17,
+   0.873,
+   0.014
+  ],
+  "cabeza": [
+   0,
+   1.463,
+   0
+  ],
+  "altura_cadera_m": 0.809
+ }
+}

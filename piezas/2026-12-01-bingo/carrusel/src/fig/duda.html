@@ -1,0 +1,14 @@
+<!doctype html><html><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario } from '../../../../../animacion/3d/escenario.js';
+import { Karateka3D, cargarPoses } from '../../../../../animacion/3d/karateka3d.js';
+const ctx=document.getElementById('c').getContext('2d');
+const esc=crearEscenario({escala:0.5,fondo:'degradado',suelo:'tatami'});
+const k=new Karateka3D({cinturon:'blanco'});esc.escena.add(k.raiz);const P=cargarPoses();
+k.colocar(0,0,10);
+window.DURACION=1;
+window.render=(t)=>{k.aplicarPose(P['levantarse-vacilando']);k.cara({sonrisa:0,cejas:1,asimetria:0.6,mirada:[0.8, 0]});
+esc.orbita({centro:[0,1.0,0],distancia:5.2,azimut:0,elevacion:3,fov:26});esc.dibujar(ctx);};
+</script></body></html>

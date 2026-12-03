@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>age-uke · plano 4</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  window.EMAKI.fondoPapel(ctx);
+  C.parDeVectores(ctx, t, { prog: U.prog(t, 0.1, 1.6), pulso: t > 1.8 });
+  C.tarjeta(ctx, t, ['Grande para parar.', 'Pequeña para desviar.'], { t0: -1, size: 76, y: 290 });
+  C.etiquetaModelo(ctx);
+};
+</script></body></html>

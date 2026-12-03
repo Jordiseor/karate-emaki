@@ -746,3 +746,19 @@ Hojas: `prueba/poses-2026-11-24.png` (poses), `prueba/kumite-2026-11-24.png` (pa
 | `P['mae-geri-rodilla-baja']` | Error: muslo derecho a 38° bajo la horizontal, pie lanzado a ≈0,23 m del suelo, tronco −9°, apoyo izquierdo como `mae-geri-prep`/`-chudan`. Rumbo 90. Mezcla con ellas y con `neutra` (hoja, vistas 4-5) |
 | `P['kiba-dachi']` | Postura del jinete, **de frente (rumbo 0)**: pies paralelos (≈ 15° de punta hacia fuera, ver límites), tobillos a 0,42 m, cadera 0,62 m, puños en hikite. Límite: las rodillas salen más hacia delante que hacia fuera |
 | `P['kiba-dachi-cerrado']` | Mismas piernas/tronco con la rodilla ≈ 5 cm más hacia dentro (valgo suave). `mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], f)`: pies casi fijos (≤ 1 cm) |
+
+## Poses 2026-12-03 — `herramientas/disenar-poses-2026-12-03.mjs` (hoja: `prueba/poses-2026-12-03.png`, escena `prueba/poses-2026-12-03.html`)
+
+| Pose | Uso |
+| --- | --- |
+| `P['osu-puno-pecho']` | De pie, puño derecho en el esternón, izquierdo relajado, cabeceo 14°. Rumbo 0 o 90. `mezclar(P.neutra, …, f)` |
+| `P.asentir` | Neutra + cabeza y cuello 22° hacia delante (el rig tiene cuello: se reparte entre cuello y cabeza). Gesto «sí»: `mezclar(P.neutra, P.asentir, f)`, f 0→1→0 |
+| `P['sensei-indica']` | Brazo derecho al frente y ≈20° abajo, palma arriba; izquierdo atrás. Con `k.cinturon('negro')` |
+| `P['age-uke-prep']` → `P['age-uke-contacto']` → `P['age-uke-final']` | Hidari zenkutsu (piernas de `zenkutsu-dachi`, no deslizan al mezclar). Bloquea el brazo izquierdo; hikite derecho. Legibles de perfil (rumbo 90), de frente y cenital |
+| `P['kata-giro']` | Giro genérico: piernas a medio camino entre `kamae` y su espejo, cadera 38°, tronco +12°, cabeza mirando atrás, guardia. Lleva `piernasFijas`. `mezclar(P.kamae, P['kata-giro'], f)` |
+
+### Obi — `obi3d.js`: `const obi = crearObi(k, { color: 'blanco' }); esc.escena.add(obi.raiz)`
+
+Cada fotograma, tras `k.aplicarPose(...)`: `obi.poner(p)` (`p` 0..1; opcional `{ t }` en segundos para el balanceo). Oculta el cinturón normal del personaje; `obi.ocultar()` lo devuelve.
+`p=0` nudo impecable con lazo y extremos iguales (= bucle) · `0,33` lazo flojo, un extremo resbala · `0,66` sin nudo, extremos colgando y balanceándose · `0,66–1` cae (≈0,4 s: mapear `p` con 0,4 s) y queda en un aro en el suelo. Hoja: `prueba/obi-2026-12-03.png`.
+Límites: tras caer sigue la posición x/z de la cadera (no se queda atrás si el personaje se desplaza); durante la caída el aro atraviesa las piernas (0,4 s); el aro del suelo es plano y algo geométrico; `kata-giro` es sobria (pies a medio paso, no zancada). Fade-out del obi caído: `obi.mat.transparent = true; obi.mat.opacity = a`.

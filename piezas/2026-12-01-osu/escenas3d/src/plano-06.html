@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>osu · plano 6</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './comun.js';
+const { U, TINTA, ROJO, PAPEL } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+const M = C.mz(P);
+window.DURACION = 3.0;
+const FUENTE = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
+// Pose pensativa = neutra con la cabeza ladeada (mezcla, no pose nueva).
+const pensativa = JSON.parse(JSON.stringify(P.neutra)); pensativa.cabeza = { ...(pensativa.cabeza || {}), ladeo: 14, inclina: -4 };
+const off = document.createElement('canvas'); off.width = 1080; off.height = 1920; const octx = off.getContext('2d');
+
+// Sílabas de «ohayō gozaimasu» → caen las que sobran y queda «ossu» (o + s + su).
+const TOK = ['o', 'ha', 'yō', 'go', 'za', 'i', 'ma', 'su'];
+const CAE = { ha: 0.9, 'yō': 1.0, go: 1.12, za: 1.22, i: 1.32, ma: 1.42 };
+function anchos(s, lista) { ctx.font = `900 ${s}px ${FUENTE}`; return lista.map((x) => ctx.measureText(x).width); }
+function palabra(t) {
+  const sA = 104, sB = 200, yC = 650;
+  const wA = anchos(sA, TOK), gap = sA * 0.3; const totA = wA.reduce((a, b) => a + b, 0) + gap;   // hueco entre «ohayō» y «gozaimasu»
+  let xA = 540 - totA / 2; const posA = {};
+  TOK.forEach((tk, i) => { if (i === 3) xA += gap; posA[tk] = xA; xA += wA[i]; });
+  const FIN = ['o', 's', 'su']; const wB = anchos(sB, FIN); const totB = wB.reduce((a, b) => a + b, 0); let xB = 540 - totB / 2; const posB = {};
+  FIN.forEach((tk, i) => { posB[tk] = xB; xB += wB[i]; });
+  const m = U.easeInOut(U.prog(t, 1.75, 2.2));            // las que quedan se juntan y crecen
+  const s = U.lerp(sA, sB, m);
+  ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  const dib = (tx, x, y, a, giro, col) => { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(giro); ctx.font = `900 ${s}px ${FUENTE}`; ctx.lineWidth = s * 0.07; ctx.strokeStyle = PAPEL; ctx.strokeText(tx, 0, 0); ctx.fillStyle = col; ctx.fillText(tx, 0, 0); ctx.restore(); };
+  const ent = U.easeOut(U.prog(t, 0, 0.25));
+  for (const tk of TOK) {
+    if (CAE[tk] !== undefined) {
+      const c = Math.max(0, t - CAE[tk]); if (c > 0.6) continue;
+      dib(tk, posA[tk] + c * 40, yC + 1500 * c * c + 0 * c, ent * (1 - U.prog(t, CAE[tk] + 0.35, CAE[tk] + 0.6)), c * 3 * (tk.length % 2 ? 1 : -1), TINTA);
+    } else dib(tk, U.lerp(posA[tk], posB[tk], m), yC, ent, 0, TINTA);
+  }
+  const sx = posB.s, a = U.easeBack(U.prog(t, 1.8, 2.25));   // la «s» doble nace en el hueco
+  if (a > 0) { ctx.save(); ctx.globalAlpha = Math.min(1, a); ctx.translate(sx + wB[1] / 2, yC); ctx.scale(a, a); ctx.font = `900 ${sB}px ${FUENTE}`; ctx.textAlign = 'center'; ctx.lineWidth = sB * 0.07; ctx.strokeStyle = PAPEL; ctx.strokeText('s', 0, 0); ctx.fillStyle = TINTA; ctx.fillText('s', 0, 0); ctx.restore(); }
+  ctx.restore();
+}
+window.render = (t) => {
+  // 3D del karateka pequeño en una ventana (cámara medio, recorte).
+  k.aplicarPose(M('neutra', pensativa, U.easeOut(U.prog(t, 0, 0.5))));
+  k.cara({ cejas: 0.35, torcida: 0.4, sonrisa: 0.0, mirada: [0.6, 0.8] });
+  C.camara(esc, { ...C.CAM.medio, centro: [0, 1.2, 0], distancia: 4.6 });
+  esc.dibujar(octx, { vineta: false, grano: false });
+  C.fondoPapel(ctx);
+  const vx = 560, vy = 940, vw = 450, vh = 562;
+  ctx.save(); ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 36); ctx.clip();
+  ctx.drawImage(off, 140, 330, 800, 1000, vx, vy, vw, vh); ctx.restore();
+  ctx.save(); ctx.strokeStyle = TINTA; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 36); ctx.stroke(); ctx.restore();
+  C.interrogacion(ctx, t, { x: 300, y: 1190, size: 260, t0: 0.4, giro: -0.15 });
+  palabra(t);
+  C.tarjeta(ctx, t, ['¿"Ohayō gozaimasu"', 'abreviado?'], { size: 72, y: 290 });
+  C.tarjeta(ctx, t, ['buenos días'], { size: 60, y: 790, t0: 0.15, t1: 2.0, x: 540 });
+  C.pequeno(ctx, 'se dice');
+};
+</script></body></html>
