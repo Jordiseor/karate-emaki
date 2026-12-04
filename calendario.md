@@ -22,11 +22,11 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Lun 30 nov | 12:20 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Publicada 30 nov 12:20 (https://www.instagram.com/reel/DgXSM9whXIG/) |
 | Lun 30 nov | 12:15 | Notas del móvil v2 (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | Publicada 30 nov 12:15 (https://www.instagram.com/reel/DgXRmKHy6tx/) |
 | Lun 30 nov | 18:05 | Carrusel: ¿Eres juez de kumite? ¿Puntúa o no? (`2026-11-23-puntua-o-no`) | Competición | Programado 30 nov 18:05 (Metricool 448079328), pedido por Jorge; publicado (DgX7ICHmEQW) |
-| Vie 4 dic | 12:00 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Programada (Metricool 453901957), pedido por Jorge |
-| Vie 4 dic | 12:05 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Programada (453902002), pedido por Jorge |
-| Vie 4 dic | 12:10 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Programada (453902026), pedido por Jorge |
-| Vie 4 dic | 12:15 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor | Programada (453902052), pedido por Jorge |
-| Vie 4 dic | 12:20 | Carrusel: Dōjō kun y niju kun (`2026-11-30-dojo-kun`) | Historia | Programado (453902072), pedido por Jorge |
+| Vie 4 dic | 12:00 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Publicada 4 dic (https://www.instagram.com/reel/DghjwO9hcbM/) |
+| Vie 4 dic | 12:05 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Publicada 4 dic (https://www.instagram.com/reel/Dghj5F9hQs8/) |
+| Vie 4 dic | 12:10 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Publicada 4 dic (https://www.instagram.com/reel/DghkMLLhqeh/) |
+| Vie 4 dic | 12:15 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor | Publicada 4 dic (https://www.instagram.com/reel/DghkzA6z1rg/) |
+| Vie 4 dic | 12:20 | Carrusel: Dōjō kun y niju kun (`2026-11-30-dojo-kun`) | Historia | Publicado 4 dic (https://www.instagram.com/p/DghlbkziF2A/) |
 | Sáb 5 dic | 19:30 | Se te suelta el obi en pleno examen (`2026-12-01-obi-suelto`) | Anécdotas y humor | Programada (453914014), aprobada 4 dic |
 | Lun 7 dic | 19:30 | Age-uke no es un muro: es un desvío (`2026-12-01-age-uke`) | Ciencia | Programada (453914049), aprobada 4 dic |
 | Mié 9 dic | 19:30 | Osu: la palabra que lo dice todo (`2026-12-01-osu`) | Curiosidades | Programada (453914075), aprobada 4 dic |
@@ -38,6 +38,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Storyboard |
 
 Notas:
+- 4 dic (cierre, Sensei): Metricool confirma publicados mae-geri, podio, Funakoshi maestro, examen y carrusel dōjō kun. Obi (sáb 5), age-uke (lun 7), osu (mié 9) y bingo (jue 17) siguen pendientes en Metricool. Faltan piezas desde el lun 21 dic.
 - 4 dic (Sensei, con Jorge en directo): PAUSA LEVANTADA. Las 5 aprobadas salen hoy 12:00–12:20; Jorge aprueba obi (sáb 5), age-uke (lun 7), osu (mié 9) y bingo (jue 17), programados. Huecos sáb 12, lun 14 y sáb 19 cubiertos con punto y zanshin, Itosu y primer día con el obi; carrusel 28 dic–10 ene: bloqueos. Kiba-dachi desbloqueada (giro de tobillo). Faltan piezas para lun 21 dic en adelante.
 - 4 dic (producción, Sensei): Jorge aprueba mae-geri, podio, Funakoshi, examen y dōjō kun; copys hechos, sin programar por la PAUSA (pregunta en el buzón). Osu, age-uke y obi suelto montados; copy del bingo. Sin huecos nuevos.
 - 3 dic (producción, Sensei): mae-geri, podio, Funakoshi, examen y carrusel dōjō kun revisados y a aprobación de Jorge. Osu, obi suelto y age-uke animados (tanda de poses + obi 3D); bingo con 7 imágenes. Sin huecos nuevos (16 dic sigue siendo kiba-dachi, parada). PAUSA vigente.
