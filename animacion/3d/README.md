@@ -138,7 +138,9 @@ Mide ≈ 1,82 m (cabeza grande de juguete); pie 0,243 m. Ejes: +Z delante, +Y ar
 - Pose nueva o retoque: edita `herramientas/disenar-poses.mjs` (las poses salen de restricciones: pies planos, espinilla vertical…), `node animacion/3d/herramientas/disenar-poses.mjs [nombre]`, y revisa con `herramientas/taller.sh salida.png`. Los animadores de tramo **no** editan poses: se piden al Modelador 3D.
 
 Campos de una pose (grados): `cadera/tronco/cabeza {giro, inclina, ladeo}`, `brazoI/D {adelante, abre, gira}`, `codoI/D`,
-`munecaI/D {flex, gira, desvio}`, `manoI/D` (0 puño, 1 abierta), `piernaI/D {adelante, abre, gira}`, `rodillaI/D`, `tobilloI/D {flex, ladeo}`.
+`munecaI/D {flex, gira, desvio}`, `manoI/D` (0 puño, 1 abierta), `piernaI/D {adelante, abre, gira}`, `rodillaI/D`, `tobilloI/D {flex, ladeo, gira}`.
+
+`tobillo.gira` (desde 2026-12-04, + = punta hacia fuera, eje vertical del pie): gira el pie sin mover la pierna. Sin `gira` (o 0) todo queda exactamente igual que antes: las poses antiguas no cambian (comprobado píxel a píxel). Se mezcla con `mezclar` y se refleja con `espejo` como el resto.
 
 ## Diagramas de física — `const d = new Diagrama3D(esc, k)`
 
@@ -744,8 +746,16 @@ Hojas: `prueba/poses-2026-11-24.png` (poses), `prueba/kumite-2026-11-24.png` (pa
 | Pose | Uso |
 | --- | --- |
 | `P['mae-geri-rodilla-baja']` | Error: muslo derecho a 38° bajo la horizontal, pie lanzado a ≈0,23 m del suelo, tronco −9°, apoyo izquierdo como `mae-geri-prep`/`-chudan`. Rumbo 90. Mezcla con ellas y con `neutra` (hoja, vistas 4-5) |
-| `P['kiba-dachi']` | Postura del jinete, **de frente (rumbo 0)**: pies paralelos (≈ 15° de punta hacia fuera, ver límites), tobillos a 0,42 m, cadera 0,62 m, puños en hikite. Límite: las rodillas salen más hacia delante que hacia fuera |
-| `P['kiba-dachi-cerrado']` | Mismas piernas/tronco con la rodilla ≈ 5 cm más hacia dentro (valgo suave). `mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], f)`: pies casi fijos (≤ 1 cm) |
+| `P['kiba-dachi']` · `P['kiba-dachi-cerrado']` | Sustituidas el 2026-12-04 (ver abajo) |
+
+### Poses 2026-12-04 — rig con giro de tobillo · `herramientas/disenar-poses-2026-12-04.mjs` (hoja: `prueba/poses-2026-12-04.png`, escena `prueba/poses-2026-12-04.html`, fotogramas en `prueba/2026-12-04/`)
+
+| Pose | Uso |
+| --- | --- |
+| `P['kiba-dachi']` | Postura del jinete, **de frente** (`k.colocar(0, 0, 0)`): pies paralelos mirando al frente y planos, tobillos a 0,73 m (≈ 0,82 m de borde exterior a borde exterior, «unos dos anchos de hombros»), vertical de la rodilla sobre la base del dedo gordo (sin exagerar la apertura), cadera 0,76 m, tronco vertical, puños en hikite. Para la vista «cenital» usa `elevacion` ≈ 60 (a 85° la cabeza y los muslos tapan los pies) |
+| `P['kiba-dachi-cerrado']` | El error: mismos pies (posición y orientación, < 1 cm), misma cadera y tronco; la rodilla cae 12 cm por dentro del dedo gordo. `mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], f)` cierra/abre las rodillas sin mover los pies (a mitad de mezcla los pies se desvían ≤ 1,7 cm, apenas visible) |
+
+Límites: con las piernas cortas del personaje la cadera no baja de ≈ 0,76 m sin abrir más los pies (kiba algo alta; se ve bien de frente y de perfil). `neutra`/`yoi` → `kiba-dachi` con `mezclar` desliza los pies (no hay IK): para «bajar a kiba-dachi» funde o corta.
 
 ## Poses 2026-12-03 — `herramientas/disenar-poses-2026-12-03.mjs` (hoja: `prueba/poses-2026-12-03.png`, escena `prueba/poses-2026-12-03.html`)
 

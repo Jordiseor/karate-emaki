@@ -1,26 +1,28 @@
 {
  "nombre": "kiba-dachi-cerrado",
- "descripcion": "Kiba-dachi con las rodillas hacia dentro (valgo, error): mismos pies (posición y orientación), misma cadera y tronco que kiba-dachi, pero la vertical de la rodilla cae ≈ 9 cm por dentro del dedo gordo. mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], f) mueve las rodillas sin mover los pies. Se ve de frente (rumbo 0).",
+ "descripcion": "Kiba-dachi con las rodillas hacia dentro (error): mismos pies (posición y orientación) que kiba-dachi, misma altura de cadera y tronco, pero la vertical de la rodilla cae ≈ 12 cm por dentro del dedo gordo. mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], f) mueve las rodillas sin mover apenas los pies. Se ve de frente: k.colocar(0, 0, 0).",
  "cadera": {},
  "piernaI": {
-  "adelante": 80.3,
-  "abre": 9.7,
-  "gira": -6.9
+  "adelante": 37.4,
+  "abre": 18.1,
+  "gira": -16.1
  },
- "rodillaI": 80.3,
+ "rodillaI": 67.9,
  "tobilloI": {
-  "flex": -1,
-  "ladeo": -15.6
+  "flex": 33.7,
+  "ladeo": -22.8,
+  "gira": 2.7
  },
  "piernaD": {
-  "adelante": 80.3,
-  "abre": 9.7,
-  "gira": -6.9
+  "adelante": 37.4,
+  "abre": 18.1,
+  "gira": -16.1
  },
- "rodillaD": 80.3,
+ "rodillaD": 67.9,
  "tobilloD": {
-  "flex": -1,
-  "ladeo": -15.6
+  "flex": 33.7,
+  "ladeo": -22.8,
+  "gira": 2.7
  },
  "tronco": {},
  "cabeza": {},
@@ -46,25 +48,35 @@
  },
  "medidas": {
   "tobillo_I": [
-   0.221,
-   0.081,
-   0.39
+   0.367,
+   0.075,
+   0.016
   ],
   "tobillo_D": [
-   -0.221,
-   0.081,
-   0.39
+   -0.367,
+   0.075,
+   0.016
+  ],
+  "punta_I": [
+   0.37,
+   0.001,
+   0.201
+  ],
+  "talon_I": [
+   0.369,
+   0,
+   -0.042
   ],
   "rodilla_I": [
-   0.161,
-   0.486,
-   0.398
+   0.219,
+   0.388,
+   0.237
   ],
   "rodilla_D": [
-   -0.161,
-   0.486,
-   0.398
+   -0.219,
+   0.388,
+   0.237
   ],
-  "altura_cadera_m": 0.614
+  "altura_cadera_m": 0.757
  }
 }

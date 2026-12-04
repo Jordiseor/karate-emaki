@@ -10,7 +10,7 @@
 //   brazoI/D: {adelante (flexión: 90 = brazo horizontal al frente, 180 = arriba), abre (abducción: 90 = en cruz), gira (+ = rotación externa)}
 //   codoI/D: flexión (0 = recto)            munecaI/D: {flex, gira, desvio}      manoI/D: 0 = puño, 1 = abierta
 //   piernaI/D: {adelante (flexión de cadera), abre (abducción), gira (+ = punta hacia fuera)}
-//   rodillaI/D: flexión (0 = recta)         tobilloI/D: número (flexión dorsal +) o {flex, ladeo (+ = planta hacia fuera)}
+//   rodillaI/D: flexión (0 = recta)         tobilloI/D: número (flexión dorsal +) o {flex, ladeo (+ = planta hacia fuera), gira (+ = punta hacia fuera)}
 import * as THREE from './lib/three.module.min.js';
 export { THREE };
 
@@ -547,7 +547,8 @@ export class Karateka3D {
       if (p.piernasFijas && p.cadera && p.cadera.giro) j['pierna' + L].quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), -r(p.cadera.giro)));
       j['rodilla' + L].rotation.set(r(p['rodilla' + L]), 0, 0);
       const tb = typeof p['tobillo' + L] === 'number' ? { flex: p['tobillo' + L] } : (p['tobillo' + L] || {});
-      j['tobillo' + L].rotation.set(-r(tb.flex), 0, s * r(tb.ladeo), 'XZY');
+      // gira (yaw, + = punta hacia fuera) sobre el eje vertical del pie; Y es el giro más interno de 'XZY': sin gira, idéntico a antes
+      j['tobillo' + L].rotation.set(-r(tb.flex), s * r(tb.gira), s * r(tb.ladeo), 'XZY');
     }
     this.raiz.updateMatrixWorld(true);
     if (op.suelo !== false) {
@@ -799,7 +800,7 @@ export function espejo(p) {
   return o;
 }
 // Carga las poses 3D. render.mjs las inyecta en window.EMAKI_POSES3D; si no (navegador normal), las pide por XHR.
-export function cargarPoses(nombres = ['yoi', 'kamae', 'zenkutsu-dachi', 'zenkutsu-bajo', 'pies-juntos', 'gedan-barai-prep', 'zenkutsu-bajo-misma-base', 'rei', 'cargar-viga', 'brazos-arriba', 'maestro-seiza-pincel', 'maestro-pie-escribiendo', 'maestro-manos-atras', 'choku-zuki-kiai', 'gyaku-zuki-kiai', 'gyaku-zuki-hanmi', 'hikite-medio', 'agarre-brazo', 'tiron-cadera', 'rival-brazo-extendido', 'mano-hara', 'atar-cinturon', 'pasar-objeto', 'recibir', 'mawashi-geri-jodan', 'mawashi-geri-prep', 'mae-geri-chudan', 'mae-geri-prep', 'kumite-esquiva', 'espalda-tras-patada', 'mawashi-geri-chudan', 'ao-de-espaldas', 'ao-guardia-alta', 'seiza', 'empuje-recto', 'encoge-hombros', 'seiza-alto', 'en-cuclillas-medio', 'manos-rodillas', 'levantarse-vacilando', 'oi-zuki-migi', 'paso-nivel', 'paso-alto', 'gyaku-zuki-jodan', 'espalda-tras-puno', 'barrido', 'puno-remate-bajo', 'caido-de-espaldas', 'osu-puno-pecho', 'asentir', 'sensei-indica', 'age-uke-prep', 'age-uke-contacto', 'age-uke-final', 'kata-giro']) {
+export function cargarPoses(nombres = ['yoi', 'kamae', 'zenkutsu-dachi', 'zenkutsu-bajo', 'pies-juntos', 'gedan-barai-prep', 'zenkutsu-bajo-misma-base', 'rei', 'cargar-viga', 'brazos-arriba', 'maestro-seiza-pincel', 'maestro-pie-escribiendo', 'maestro-manos-atras', 'choku-zuki-kiai', 'gyaku-zuki-kiai', 'gyaku-zuki-hanmi', 'hikite-medio', 'agarre-brazo', 'tiron-cadera', 'rival-brazo-extendido', 'mano-hara', 'atar-cinturon', 'pasar-objeto', 'recibir', 'mawashi-geri-jodan', 'mawashi-geri-prep', 'mae-geri-chudan', 'mae-geri-prep', 'kumite-esquiva', 'espalda-tras-patada', 'mawashi-geri-chudan', 'ao-de-espaldas', 'ao-guardia-alta', 'seiza', 'empuje-recto', 'encoge-hombros', 'seiza-alto', 'en-cuclillas-medio', 'manos-rodillas', 'levantarse-vacilando', 'oi-zuki-migi', 'paso-nivel', 'paso-alto', 'gyaku-zuki-jodan', 'espalda-tras-puno', 'barrido', 'puno-remate-bajo', 'caido-de-espaldas', 'osu-puno-pecho', 'asentir', 'sensei-indica', 'age-uke-prep', 'age-uke-contacto', 'age-uke-final', 'kata-giro', 'kiba-dachi', 'kiba-dachi-cerrado']) {
   const P = Object.assign({}, (typeof window !== 'undefined' && window.EMAKI_POSES3D) || {});
   for (const n of nombres) if (!P[n] && typeof XMLHttpRequest !== 'undefined') {
     try { const x = new XMLHttpRequest(); x.open('GET', new URL('./poses/' + n + '.json', import.meta.url).href, false); x.send(); if (x.status === 200 || x.status === 0) P[n] = JSON.parse(x.responseText); } catch (e) { console.warn('pose 3D no encontrada', n); }

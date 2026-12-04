@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Taller 3D</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../marca.js"></script>
+<script type="module">
+// Taller de revisión: cada t entero es una vista fija (pose + cámara). Ver herramientas/taller.sh
+import { crearEscenario } from '../escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../karateka3d.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 });
+const k = new Karateka3D({ cinturon: new URLSearchParams(location.search).get('cinturon') || 'negro' });
+esc.escena.add(k.raiz);
+const P = cargarPoses(['kiba-dachi', 'kiba-dachi-cerrado', 'yoi']);
+P['kiba-mezcla'] = mezclar(P['kiba-dachi'], P['kiba-dachi-cerrado'], 0.5);
+const VISTAS = [
+  ['kiba-dachi', 0, { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }, 'kiba-dachi · frente'],
+  ['kiba-dachi', 0, { centro: [0, 0.15, 0.15], distancia: 5.5, azimut: 0, elevacion: 60, fov: 26 }, 'kiba-dachi · pies 60°'],
+  ['kiba-dachi', 0, { centro: [0, 0.6, 0], distancia: 5, azimut: 0, elevacion: 2, fov: 26 }, 'kiba-dachi · piernas'],
+  ['kiba-dachi', 90, { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }, 'kiba-dachi · perfil'],
+  ['kiba-dachi', 35, { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 6, fov: 26 }, 'kiba-dachi · 3/4'],
+  ['kiba-dachi-cerrado', 0, { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }, 'cerrado · frente'],
+  ['kiba-dachi-cerrado', 0, { centro: [0, 0.15, 0.15], distancia: 5.5, azimut: 0, elevacion: 60, fov: 26 }, 'cerrado · pies 60°'],
+  ['kiba-dachi-cerrado', 0, { centro: [0, 0.6, 0], distancia: 5, azimut: 0, elevacion: 2, fov: 26 }, 'cerrado · piernas'],
+  ['kiba-mezcla', 0, { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }, 'mezcla 0,5 · frente'],
+  ['kiba-dachi-cerrado', 35, { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 6, fov: 26 }, 'cerrado · 3/4'],
+];
+window.DURACION = VISTAS.length;
+window.render = (t) => {
+  const [pose, rumbo, cam, rot] = VISTAS[Math.min(VISTAS.length - 1, Math.floor(t))];
+  k.colocar(0, 0, rumbo).aplicarPose(P[pose]);
+  k.cara({ sonrisa: t % 1 > 0.5 ? 0.8 : 0.2, parpadeo: 0 });
+  esc.orbita(cam);
+  esc.dibujar(ctx, { grano: false });
+  EMAKI.texto(ctx, { lineas: rot, size: 60, y: 120 });
+  const ro = k.punto('rodillaI'), pu = k.punto('puntaI'), ti = k.punto('tobilloI'), td = k.punto('tobilloD');
+  EMAKI.texto(ctx, { lineas: `tobillos ${ti.distanceTo(td).toFixed(2)} m · rodilla-dedo ${(Math.abs(ro.x) - Math.abs(pu.x) + 0.03).toFixed(2)} · cadera ${k.punto('cadera').y.toFixed(2)}`, size: 48, y: 1800, peso: 600 });
+};
+</script></body></html>

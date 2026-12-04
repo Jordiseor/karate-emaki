@@ -1,26 +1,28 @@
 {
  "nombre": "kiba-dachi",
- "descripcion": "Kiba-dachi (postura del jinete): pies paralelos mirando al frente y planos, tobillos a 0,80 m (≈ dos anchos de hombros), rodillas empujadas hacia fuera de modo que su vertical cae sobre el dedo gordo, cadera a ≈ 0,66 m con el muslo casi horizontal, tronco vertical y puños cerrados en hikite en las caderas. Se ve de frente (rumbo 0); de perfil las dos piernas se solapan. Rumbo 0 + k.colocar(0, 0, 0).",
+ "descripcion": "Kiba-dachi (postura del jinete): pies paralelos mirando al frente y planos, tobillos a 0,72 m (≈ 0,82 m de borde exterior a borde exterior, unos dos anchos de hombros), rodillas empujadas hacia fuera justo hasta que su vertical cae sobre la base del dedo gordo (sin exagerar), cadera ≈ 0,75 m (no baja más con estas piernas sin abrir de más), tronco vertical y puños en hikite en las caderas. Usa tobillo.gira (2026-12-04). Se ve de frente: k.colocar(0, 0, 0).",
  "cadera": {},
  "piernaI": {
-  "adelante": 79.5,
-  "abre": 16.6,
-  "gira": 2.7
+  "adelante": 37.7,
+  "abre": 38.4,
+  "gira": 14.6
  },
- "rodillaI": 79.9,
+ "rodillaI": 68.1,
  "tobilloI": {
-  "flex": -0.3,
-  "ladeo": -17.1
+  "flex": 20.4,
+  "ladeo": -17.5,
+  "gira": -35.8
  },
  "piernaD": {
-  "adelante": 79.5,
-  "abre": 16.6,
-  "gira": 2.7
+  "adelante": 37.7,
+  "abre": 38.4,
+  "gira": 14.6
  },
- "rodillaD": 79.9,
+ "rodillaD": 68.1,
  "tobilloD": {
-  "flex": -0.3,
-  "ladeo": -17.1
+  "flex": 20.4,
+  "ladeo": -17.5,
+  "gira": -35.8
  },
  "tronco": {},
  "cabeza": {},
@@ -46,25 +48,35 @@
  },
  "medidas": {
   "tobillo_I": [
-   0.211,
-   0.082,
-   0.386
+   0.367,
+   0.075,
+   0.015
   ],
   "tobillo_D": [
-   -0.211,
-   0.082,
-   0.386
+   -0.367,
+   0.075,
+   0.015
+  ],
+  "punta_I": [
+   0.371,
+   0.002,
+   0.2
+  ],
+  "talon_I": [
+   0.368,
+   0,
+   -0.043
   ],
   "rodilla_I": [
-   0.209,
-   0.492,
-   0.386
+   0.347,
+   0.442,
+   0.196
   ],
   "rodilla_D": [
-   -0.209,
-   0.492,
-   0.386
+   -0.347,
+   0.442,
+   0.196
   ],
-  "altura_cadera_m": 0.624
+  "altura_cadera_m": 0.757
  }
 }
