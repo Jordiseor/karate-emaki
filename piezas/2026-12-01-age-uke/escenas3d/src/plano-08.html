@@ -27,6 +27,7 @@ window.render = (t) => {
     for (let i = 1; i < pts.length; i++) { ctx.globalAlpha = mov * i / pts.length; ctx.lineWidth = 8 + 4 * i; ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); }
     ctx.restore(); }
   C.tarjeta(ctx, t, ['Sal a su', 'encuentro'], { t0: -1, size: 96, y: 290 });
-  C.pequeno(ctx, 'Guía de dōjō (The Martial Way)');
+  ctx.save(); ctx.fillStyle = 'rgba(244,239,230,0.96)'; ctx.fillRect(110, 1476, 860, 84); ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 3; ctx.strokeRect(110, 1476, 860, 84); ctx.restore();   // placa de papel para el crédito
+  C.pequeno(ctx, 'Guía de dōjō (The Martial Way)', { abajo: false, y: 1500, size: 48 });
 };
 </script></body></html>

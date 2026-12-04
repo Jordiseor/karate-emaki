@@ -23,7 +23,7 @@ window.render = (t) => {
   const a = U.easeIn(U.prog(t, 0.2, 0.9));
   C.flecha2D(ctx, px, py + 470, px, py + 330, { grosor: 30, prog: a });
   C.curva2D(ctx, [px, py + 330], [px, py + 200], [px + 140, py + 90], { grosor: 22, prog: U.easeOut(U.prog(t, 0.9, 1.7)) });
-  C.tarjeta(ctx, t, ['Modelo', 'simplificado'], { t0: -1, size: 96, y: 290 });
+  C.tarjeta(ctx, t, ['La idea', 'es clara'], { t0: -1, size: 96, y: 290 });
   C.etiquetaModelo(ctx, { alfa: U.prog(t, 1.7, 2.5) });
 };
 </script></body></html>

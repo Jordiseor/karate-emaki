@@ -5,14 +5,16 @@
 <script src="../../../../animacion/marca.js"></script>
 <script type="module">
 import * as C from './comun.js';
+import { caraSeria } from './tramo-a.js';
 const { U } = C;
 const { ctx, esc, P, k, obi } = C.iniciar();
+obi.color('#E6DFD2');
 window.DURACION = 1.5;   // t local; global = 1,5 + t
 window.render = (t) => {
   k.aplicarPose(P['pies-juntos']);
   // el lazo se afloja y un extremo resbala en ~0,5 s (0,9–1,4 s), en cámara lenta suave: 0,02 -> 0,33
   obi.poner(U.lerp(0.02, 0.33, U.easeInOut(U.prog(t, 0.85, 1.45))), { t: 1.5 + t });
-  k.cara({ cejas: -0.25, sonrisa: 0 });
+  caraSeria(k);
   C.camara(esc, { ...C.CAM.nudo, distancia: 3.0 }, { ...C.CAM.nudo, distancia: 2.5 }, U.easeInOut(U.prog(t, 0, 1.5)));   // dolly lento
   esc.dibujar(ctx, { vineta: true });
   C.tarjeta(ctx, t, ['Kata perfecto.'], { t0: -1, t1: 0.7 });

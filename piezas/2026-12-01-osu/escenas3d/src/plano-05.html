@@ -15,10 +15,10 @@ window.render = (t) => {
   C.camara(esc, { ...C.CAM.medio, distancia: 4.6, fov: 34, centro: [0, 1.2, 0] });
   esc.dibujar(ctx, { vineta: true });
   const fl = Math.sin(t * 3) * 12;
-  C.palabraOsu(ctx, t, { x: 540, y: 500 + fl, size: 160, t0: 0.0 });
+  C.palabraOsu(ctx, t, { x: 540, y: 468 + fl, size: 130, t0: 0.0 });
   C.interrogacion(ctx, t, { x: 190, y: 520 - fl, size: 150, t0: 0.4, giro: -0.2 });
   C.interrogacion(ctx, t, { x: 900, y: 700 + fl, size: 130, t0: 0.6, giro: 0.2 });
   C.interrogacion(ctx, t, { x: 820, y: 440 - fl, size: 100, t0: 0.8, giro: 0.1 });
-  C.tarjeta(ctx, t, ['¿De dónde viene?'], { size: 96, y: 330 });
+  C.tarjeta(ctx, t, ['¿De dónde viene?'], { size: 96, y: 300 });
 };
 </script></body></html>

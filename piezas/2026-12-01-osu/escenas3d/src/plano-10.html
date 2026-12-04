@@ -16,7 +16,7 @@ window.render = (t) => {
   k.cara({ sonrisa: 0.9, cejas: 0.15, grito: 0 });
   C.camara(esc, { centro: [0, 1.15, 0], distancia: 6.2, azimut: 0, elevacion: 9, fov: 26 }, { centro: [0, 1.15, 0], distancia: 5.8, azimut: 0, elevacion: 9, fov: 26 }, U.easeInOut(U.prog(t, 0, 2.0)));
   esc.dibujar(ctx, { vineta: true });
-  C.tarjeta(ctx, t, ['¿En tu dōjō', 'se dice?'], { size: 84, y: 1330 });
-  C.palabraOsu(ctx, t, { x: 540, y: 340, size: 190, t0: 0.9 });
+  C.tarjeta(ctx, t, ['¿En tu dōjō', 'se dice?'], { size: 84, y: 330 });
+  C.palabraOsu(ctx, t, { x: 855, y: 900, size: 150, giro: 0.08, t0: 0.9 });
 };
 </script></body></html>
