@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiba-dachi · plano 07</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.5;
+window.render = (t) => {
+  const g = U.easeInOut(U.prog(t, 0.2, 1.0));
+  const base = P['kiba-dachi'];
+  const gesto = { ...base, brazoD: { adelante: 25 * g, abre: 22 * g, gira: 0 }, codoD: 70 * g, manoD: g };
+  k.colocar(0, 0, 0); k.aplicarPose(gesto);
+  k.cara({ cejas: 0.6 * g, parpadeo: U.parpadeo(t, [2.6]), mirada: [0, -0.2 * g] });
+  C.camara(esc, { ...C.CAM.frontal, distancia: 6.3, centro: [0, 1.15, 0] }, { ...C.CAM.frontal, distancia: 5.9, centro: [0, 1.15, 0] }, U.prog(t, 0, 3.5));
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Si te molesta,', 'baja menos'], { size: 84 });
+  C.pequeno(ctx, 'Consulta a tu profesor', { alfa: U.prog(t, 0.8, 1.2) });
+};
+</script></body></html>

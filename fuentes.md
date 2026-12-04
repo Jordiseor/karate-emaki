@@ -176,3 +176,37 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Way of Least Resistance, «Back to the rising block», https://www.wayofleastresistance.net/2009/05/reinventing-wheel-back-to-rising-block.html | Opinión; solo pista | Baja-media |
 | Camomilla et al., J Sports Sci Med 2009, https://www.jssm.org/jssm-08-CSSI3-29.xml-Fulltext | Biomecánica de kata Unsu (no mide bloqueos) | Alta |
 | Branco et al., J Healthc Eng 2019, https://pmc.ncbi.nlm.nih.gov/articles/PMC6589306 | Biomecánica de mae-geri (no mide bloqueos) | Alta |
+
+## Itosu (4 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| Gottner, *Távol-keleti Tanulmányok* 2022/2 — https://ojs.elte.hu/tkt/article/download/4885/3871/10548 | 1901 primaria Shuri; 1905 instituto y Normal; carta de 1908 a la sección de estudios de la prefectura (9 páginas, posible borrador); Pinan para escuelas | Media-alta (académico) |
+| Fightingarts, «Examining Yasutsune Itosu, part 2» — https://fightingarts.com/examining-yasutsune-itosu-part-2/ | 1901 Shuri Jinjō, 1905 Dai-ichi y Normal (cita Iwai 1992); carta oct 1908 a ministerios | Media |
+| Fightingarts, «Channan» — https://fightingarts.com/channan-the-lost-kata-of-itosu/ | Pinan «hacia 1907» sin fuente; origen discutido (Channan/Kūshankū); renombradas Heian | Media-baja (fecha) |
+| Ryukyu-bugei, Tokuda Antei's Memorandum — https://ryukyu-bugei.com/?p=7324 | Testimonio de 1905-1911: Itosu, Hanashiro, Yabu; Funakoshi en la reunión de 1911 | Media (memoria de 1961) |
+| isshin-concentration 2019 (school karate) y 2025 (1st Prefectural Middle School) | Cronología 1904-1905 y papel de Hanashiro; sanchin retirado | Media-baja (blog con citas, traducción automática) |
+| Wikipedia «Ankō Itosu» — https://en.wikipedia.org/wiki/Ank%C5%8D_Itosu | Solo pista: 1905 profesor a tiempo parcial; carta 1908; fechas vitales inconsistentes | Media (pista) |
+
+## Primer día con el obi (4 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| Jundokan Karate NZ, «Karate-do Gi and Obi» — https://jundokannz.squarespace.com/karatedo-gi-and-obi | Chaqueta: izquierda siempre sobre derecha; cruce contrario = difuntos; obi por encima de la cadera; no describe el nudo en texto | Media |
+| The Martial Way, «Buying a Karate Uniform» — https://themartialway.com.au/?p=6868 | Izquierda sobre derecha (derecha sobre izquierda = muerte, según el autor); extremos cerca del borde inferior; riesgo de golpearse con los extremos | Media-baja |
+| Kihon Supplies, «How to tie your belt» — https://kihonsupplies.squarespace.com/how-to-tie-your-belt | Secuencia del nudo plano, de tienda; no nombra el nudo | Media-baja |
+| KarateMart, «How to Tie a Karate Belt» — https://www.karatemart.com/blog/how-to-tie-a-karate-belt | Pasos básicos y extremos iguales; no nombra el nudo | Baja-media |
+| isshindo (blog), «karate gi and obi wearing them etc» — https://isshindo.blogspot.com/2011/05/karate-gi-and-obi-wearing-them-etc.html?m=1 | Izquierda sobre derecha; extremos 15-20 cm (una sola opinión) | Baja (solo pista) |
+| Wikipedia «Judogi» — https://en.wikipedia.org/wiki/Judogi | Izquierda sobre derecha en judogi (no karate) | Media (pista) |
+| Wikipedia «Obi (martial arts)» — https://en.wikipedia.org/wiki/Obi_(martial_arts) | Obi atado normalmente con nudo cuadrado («koma-musubi»), parecido al de rizo | Media (pista; nombre no contrastado) |
+| Kanzenki «Tie belt» (ya en fuentes.md) — reconfirmado, ahora con los pasos 5-10 del nudo | Pasos del nudo plano | Media-baja |
+
+## Soto-uke, uchi-uke y gedan-barai (4 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| JKA Manual (es) y Technical Manual 2008 (reconfirmados, esta vez con acceso) — URLs ya en fuentes.md | Soto-uke (chūdan ude-uke): de fuera hacia dentro, final delante del hombro contrario; gedan-barai: diagonal desde el hombro opuesto, final a un puño de la rodilla, protege bajo vientre; uchi-ude-uke NO aparece | Alta |
+| Wikipedia «Soto uke» — https://en.wikipedia.org/wiki/Soto_uke | Inversión de nombres soto/uchi entre Shotokan y Wadō-ryū/Doshinkan/Uechi-ryū | Media (pista) |
+| Wikipedia «Uchi-Uke» — https://en.wikipedia.org/wiki/Uchi-Uke | 内腕受け; bloqueo de antebrazo de nivel medio; sin recorrido | Media (pista) |
+| Karate DCU, terminología — https://karate.redbrick.dcu.ie/terminology.html | age-uke, gedan-barai, soto-uke, uchi-(ude-)uke: traducciones | Media |
+| Berkeley Karate (Wadō-kai) — https://karate.studentorg.berkeley.edu/?p=67 | Tabla con la nomenclatura invertida | Media-baja |
+| The Martial Way, «Uchi-uke» — https://www.themartialway.com.au/?p=7303 ; «Soto-uke» — https://www.themartialway.com.au/soto-uke-outsied-block/ | Recorrido y contacto de un bloqueo interior→exterior; nomenclatura no declarada | Media-baja |
+| Way of Least Resistance, soto-uke — https://www.wayofleastresistance.net/2011/01/soto-uke-unfairly-maligned-cornerstone.html | «La terminología varía de estilo a estilo» (opinión) | Baja-media |
+| U. Michigan Shotokan, kihon (ya en fuentes.md) | Traducciones de age-uke, gedan-barai, soto-uke, uchi-uke (sin recorrido) | Media |

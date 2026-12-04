@@ -208,3 +208,14 @@ Candidatas nuevas en la oficina: osu (19), se te suelta el obi (18), por qué te
 - Por qué funciona: Metricool apunta guardados altos en carrusel (+92 % al pedirlos) y encaja como chuleta de examen.
 - Animación: diapositivas con la trayectoria del brazo en rojo sobre figura 3D; un vídeo corto de 3 s en la última.
 - Dato a verificar: nombres y trayectorias oficiales (Shotokan JKA), traducción de cada término y zona de protección; elegir tres que no se confundan entre escuelas.
+
+## Elegidas — 4 dic 2026 (huecos libres, pausa levantada)
+
+| Pieza | Pilar | Formato | Puntos | Hueco |
+| --- | --- | --- | --- | --- |
+| 2026-12-04-punto-zanshin · Por qué te quitan el punto aunque llegue | Competición | Reel 30 s | «gusta» (18) | sáb 12 dic |
+| 2026-12-04-itosu · Itosu y el karate que entró en las aulas | Historia | Reel 30 s | «gusta» (17) | lun 14 dic |
+| 2026-12-04-primer-dia-obi · POV: tu primer día con el cinturón | Anécdotas y humor | Reel 20 s | «gusta» (17) | sáb 19 dic |
+| 2026-12-04-tres-uke · Soto-uke, uchi-uke y gedan-barai | Técnica | Carrusel | «gusta» (17) | quincena 28 dic–10 ene |
+
+Candidatas nuevas en la oficina (fichas en `archivo/propuestas-2026-11-30.md`): regalos de Navidad (Humor, carrusel, 18), kokutsu-dachi (Técnica, 18), mawashi-geri y el pie de apoyo (Técnica, 17), romper ladrillos (Curiosidades, 17), contar en japonés (Humor, 17). Sigue: katas con otro nombre (17).

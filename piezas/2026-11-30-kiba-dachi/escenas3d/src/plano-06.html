@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiba-dachi · plano 06</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  k.colocar(0, 0, 90); k.aplicarPose(P['kiba-dachi']); k.cara({ parpadeo: U.parpadeo(t, [1.6]) });
+  C.camara(esc, C.CAM.perfil);
+  esc.dibujar(ctx, { vineta: true });
+  const c = k.punto('cadera'), h = C.proy(esc, k, c.x, c.y, c.z), a = U.prog(t, 0.3, 1.0);
+  // vertical por la espalda (tinta) y horizontal por la cadera
+  const e0 = C.proy(esc, k, c.x - 0.22, 0.1, c.z), e1 = C.proy(esc, k, c.x - 0.22, 1.55, c.z);
+  C.punteada(ctx, e0.x, e0.y, e0.x, U.lerp(e0.y, e1.y, U.easeOut(a)), { grosor: 8 });
+  C.punteada(ctx, h.x - 260, h.y, U.lerp(h.x - 260, h.x + 260, U.easeOut(a)), h.y, { grosor: 8 });
+  // trasero sacado: aspa roja detrás de la cadera (sin pose fantasma), aparece y se va
+  const x = h.x - 210, y = h.y + 30, q = U.prog(t, 1.3, 1.7) * (1 - U.prog(t, 2.3, 2.6));
+  if (q > 0) { ctx.save(); ctx.globalAlpha = q; ctx.strokeStyle = C.ROJO; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 45, y - 45); ctx.lineTo(x + 45, y + 45); ctx.moveTo(x + 45, y - 45); ctx.lineTo(x - 45, y + 45); ctx.stroke(); ctx.restore(); }
+  C.tarjeta(ctx, t, ['Tronco recto, sin', 'sacar el trasero'], { size: 80 });
+};
+</script></body></html>

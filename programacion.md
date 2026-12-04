@@ -18,10 +18,18 @@ La voz se genera en el PC de Jorge con `herramientas/generar-voz.ps1`; los audio
 1. Clona el repositorio del estudio y entra en él.
 2. Lee `CLAUDE.md`, `marca.md`, `.claude/agents/sensei.md` y `presupuesto.md`.
 3. Lee el buzón de la oficina: mensajes con `estado: pendiente`. Atiende los que puedas en esta tarea y contesta en su campo `respuesta`, poniendo `estado: respondido`.
-4. Mira en la oficina las piezas en `aprobacion` con `decision` puesta por Jorge: si `aprobada`, pásala a `programada` y lanza a Marketing; si `cambios`, devuélvela al estado que pida su comentario.
+4. Mira en la oficina las piezas en `aprobacion` con `decision` puesta por Jorge: si `aprobada`, lanza a Marketing, prográmala en Metricool ese mismo día y pásala a `programada`; si `cambios`, devuélvela al estado que pida su comentario.
 5. Lee también la colección `candidatas` y aplica la sección «Huecos libres» (abajo). En la reunión de los lunes, además, sube a `candidatas` las 6 mejores ideas que no se elijan, para que Jorge vaya descartando.
 
-> **PAUSA desde el 27 nov 2026 (Jorge):** no se publica ni se programa nada, ni se reactivan los borradores de Metricool, hasta que Jorge mande sus correcciones y lo diga en la oficina o el buzón.
+> **Pausa levantada el 4 dic 2026 (Jorge, en directo):** «súbelas ya esas 5, empieza a programar las siguientes, reactiva las subidas 3 días a la semana». Vuelve el ritmo de `marca.md` (lun, mié, sáb 19:30 + carrusel quincenal). La pausa del 27 nov ya no rige.
+
+## Nunca parados (4 dic 2026, Jorge)
+
+Jorge quiere que el estudio trabaje siempre y que se suba contenido. Por eso:
+- Si una pregunta del Sensei a Jorge lleva **más de un día sin respuesta**, el Sensei decide con la opción que recomendó, lo apunta en el buzón como «decidido por el Sensei» y la pieza sigue. Solo espera a Jorge en lo irreversible: publicar (cada reel sigue necesitando su aprobación), gastar dinero y tocar el perfil.
+- Si una pieza está parada, el resto del calendario no espera: se cubre su hueco con otra.
+- Cuando haya hueco de tiempo en una producción, la pieza puede avanzar más de un estado el mismo día, siempre que se revise cada paso (hojas, dosier).
+- En cada producción, todo lo que Jorge haya aprobado y tenga copy se programa ese mismo día en su hueco del calendario.
 
 ## Publicar con Metricool (desde el 11 nov 2026)
 

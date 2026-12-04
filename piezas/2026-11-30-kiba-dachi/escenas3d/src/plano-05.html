@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiba-dachi · plano 05</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  k.colocar(0, 0, 0); k.aplicarPose(P['kiba-dachi']); k.cara({ parpadeo: U.parpadeo(t, [1.8]) });
+  C.camara(esc, C.CAM.piernas, { ...C.CAM.piernas, distancia: 5.2 }, U.easeInOut(U.prog(t, 0, 3)));
+  esc.dibujar(ctx, { vineta: true });
+  const g = U.easeOut(U.prog(t, 0.5, 1.4));
+  for (const n of ['I', 'D']) {
+    const q = k.punto('rodilla' + n), a = C.proy(esc, k, q.x, q.y, q.z), b = C.proy(esc, k, q.x, 0.02, q.z);
+    C.punteada(ctx, a.x, a.y, U.lerp(a.y, b.y, g) && a.x, U.lerp(a.y, b.y, g), { grosor: 8 });
+    if (g > 0.98) { ctx.save(); ctx.fillStyle = C.ROJO; ctx.beginPath(); ctx.ellipse(b.x, b.y, 30 * U.prog(t, 1.4, 1.7), 14 * U.prog(t, 1.4, 1.7), 0, 0, 7); ctx.fill(); ctx.restore(); }
+    const s = Math.sign(a.x - 540) || 1, m = C.proy(esc, k, q.x, q.y + 0.35, q.z);   // muslo interior: flechita hacia fuera
+    const h = U.prog(t, 1.8, 2.3); C.flecha2D(ctx, m.x - s * 60, m.y + 40, m.x + s * 20, m.y + 40, { grosor: 20, prog: h });
+  }
+  C.tarjeta(ctx, t, ['Rodilla sobre', 'el dedo gordo']);
+};
+</script></body></html>

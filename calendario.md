@@ -1,4 +1,4 @@
-# Calendario KARATE EMAKI: 14 de noviembre al 27 de diciembre de 2026
+# Calendario KARATE EMAKI: 14 de noviembre al 10 de enero de 2027
 
 Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miércoles y sábado a las 19:30. Un interactivo cada 2 semanas. Nunca dos piezas de humor seguidas.
 
@@ -20,21 +20,25 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Sáb 5 dic | 19:30 | La cadera no es un adorno (`2026-11-19-cadera`) | Ciencia | v2 publicada sáb 28 nov 14:40 (Metricool 445434431), pedido por Jorge |
 | Quincena 30 nov–13 dic | — | Interactivo: Embusen de Heian Shodan (`2026-11-16-embusen`) | Técnica | Aprobada por Jorge, copy listo; sin programar hasta tener enlace público (propuesto jue 10 dic 19:30); pasos 18–21 «a confirmar» |
 | Lun 30 nov | 12:20 | Tatami helado: el baile del descalzo (`2026-11-30-tatami-helado`) | Anécdotas y humor del dōjō | Publicada 30 nov 12:20 (https://www.instagram.com/reel/DgXSM9whXIG/) |
-| Lun 7 dic | 19:30 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Aprobada por Jorge (3 dic), copy listo; sin programar por la pausa — En aprobación (30 s, voz Kokoro); ocupa el hueco del ascensor, publicado el 28 nov |
-| Mié 9 dic | 19:30 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Aprobada por Jorge (3 dic), copy listo; sin programar por la pausa — En aprobación (35 s, voz Kokoro); sustituye al dōjō 1939–1945, que Jorge devolvió («No me gusta») |
 | Lun 30 nov | 12:15 | Notas del móvil v2 (`2026-11-23-notas-movil`) | Anécdotas y humor del dōjō | Publicada 30 nov 12:15 (https://www.instagram.com/reel/DgXRmKHy6tx/) |
-| Lun 14 dic | 19:30 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Aprobada por Jorge (3 dic), copy listo; sin programar por la pausa — En aprobación (25 s, voz Kokoro) |
-| Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Storyboard hecho; parada: el rig no hace kiba-dachi (pregunta a Jorge) |
-| Sáb 19 dic | 19:30 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor del dōjō | Aprobada por Jorge (3 dic), copy listo; sin programar por la pausa — En aprobación (18 s en bucle, voz Kokoro) |
 | Lun 30 nov | 18:05 | Carrusel: ¿Eres juez de kumite? ¿Puntúa o no? (`2026-11-23-puntua-o-no`) | Competición | Programado 30 nov 18:05 (Metricool 448079328), pedido por Jorge; publicado (DgX7ICHmEQW) |
-
-| Sin fecha | 19:30 | Osu: la palabra que lo dice todo (`2026-12-01-osu`) | Curiosidades | Montada (4 dic); el mié 2 pasó con la pausa; falta re-render del plano 3 |
-| Sáb 5 dic | 19:30 | Se te suelta el obi en pleno examen (`2026-12-01-obi-suelto`) | Anécdotas y humor | Montada (4 dic, bucle 12 s); el sáb 5 no sale por la pausa |
-| Sáb 12 dic | 19:30 | Age-uke no es un muro: es un desvío (`2026-12-01-age-uke`) | Ciencia | Montada (4 dic, 30 s) |
-| Quincena 14–27 dic | — | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | 7 imágenes + copy; a revisión |
-| Quincena 28 dic–10 ene | — | Carrusel: Dōjō kun y niju kun: no son lo mismo (`2026-11-30-dojo-kun`) | Historia | Aprobada por Jorge (3 dic), copy listo; sin programar por la pausa — 6 imágenes + copy; en aprobación |
+| Vie 4 dic | 12:00 | Mae-geri: tu rodilla sube, pero ¿hacia dónde? (`2026-11-30-mae-geri`) | Técnica | Programada (Metricool 453901957), pedido por Jorge |
+| Vie 4 dic | 12:05 | Dos españoles en el podio olímpico (`2026-11-27-podio-olimpico`) | Competición | Programada (453902002), pedido por Jorge |
+| Vie 4 dic | 12:10 | Funakoshi no era luchador: era maestro de escuela (`2026-11-30-funakoshi-maestro`) | Historia | Programada (453902026), pedido por Jorge |
+| Vie 4 dic | 12:15 | El minuto antes de que te llamen al examen (`2026-11-30-examen-minuto`) | Anécdotas y humor | Programada (453902052), pedido por Jorge |
+| Vie 4 dic | 12:20 | Carrusel: Dōjō kun y niju kun (`2026-11-30-dojo-kun`) | Historia | Programado (453902072), pedido por Jorge |
+| Sáb 5 dic | 19:30 | Se te suelta el obi en pleno examen (`2026-12-01-obi-suelto`) | Anécdotas y humor | Programada (453914014), aprobada 4 dic |
+| Lun 7 dic | 19:30 | Age-uke no es un muro: es un desvío (`2026-12-01-age-uke`) | Ciencia | Programada (453914049), aprobada 4 dic |
+| Mié 9 dic | 19:30 | Osu: la palabra que lo dice todo (`2026-12-01-osu`) | Curiosidades | Programada (453914075), aprobada 4 dic |
+| Sáb 12 dic | 19:30 | Por qué te quitan el punto aunque llegue (`2026-12-04-punto-zanshin`) | Competición | Storyboard |
+| Lun 14 dic | 19:30 | Itosu y el karate que entró en las aulas (`2026-12-04-itosu`) | Historia | Storyboard |
+| Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Animada (rig con giro de tobillo); a montaje |
+| Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Programado (453914099), aprobado 4 dic |
+| Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Storyboard |
+| Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Storyboard |
 
 Notas:
+- 4 dic (Sensei, con Jorge en directo): PAUSA LEVANTADA. Las 5 aprobadas salen hoy 12:00–12:20; Jorge aprueba obi (sáb 5), age-uke (lun 7), osu (mié 9) y bingo (jue 17), programados. Huecos sáb 12, lun 14 y sáb 19 cubiertos con punto y zanshin, Itosu y primer día con el obi; carrusel 28 dic–10 ene: bloqueos. Kiba-dachi desbloqueada (giro de tobillo). Faltan piezas para lun 21 dic en adelante.
 - 4 dic (producción, Sensei): Jorge aprueba mae-geri, podio, Funakoshi, examen y dōjō kun; copys hechos, sin programar por la PAUSA (pregunta en el buzón). Osu, age-uke y obi suelto montados; copy del bingo. Sin huecos nuevos.
 - 3 dic (producción, Sensei): mae-geri, podio, Funakoshi, examen y carrusel dōjō kun revisados y a aprobación de Jorge. Osu, obi suelto y age-uke animados (tanda de poses + obi 3D); bingo con 7 imágenes. Sin huecos nuevos (16 dic sigue siendo kiba-dachi, parada). PAUSA vigente.
 - 2 dic (producción, Sensei): mae-geri, podio, Funakoshi y examen retocados y montados con voz; storyboards de osu, obi suelto y age-uke; carrusel del bingo; copy del dōjō kun. Sin huecos hasta el 16 dic. PAUSA vigente.

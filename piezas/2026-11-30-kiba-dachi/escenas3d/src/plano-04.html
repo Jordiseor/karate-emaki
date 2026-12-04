@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiba-dachi · plano 04</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  const f = 1 - U.easeOut(U.prog(t, 0.2, 1.4));
+  k.colocar(0, 0, 0); k.aplicarPose(C.kiba(P, f)); k.cara({ cejas: -0.3 * f, sonrisa: 0.5 * (1 - f), parpadeo: U.parpadeo(t, [2.5]) });
+  C.camara(esc, C.CAM.cenital);
+  esc.dibujar(ctx, { vineta: true });
+  for (const [n, m] of [['puntaI', 'rodillaI'], ['puntaD', 'rodillaD']]) {
+    const p = k.punto(n), q = k.punto(m), s = Math.sign(p.x) || 1;
+    const d0 = C.proy(esc, k, p.x, 0.03, p.z + 0.05), d1 = C.proy(esc, k, p.x, 0.03, p.z + 0.55);
+    C.flecha2D(ctx, d0.x, d0.y, d1.x, d1.y, { grosor: 18 });
+    const r0 = C.proy(esc, k, q.x + s * 0.08, 0.03, q.z + 0.05), r1 = C.proy(esc, k, q.x + s * 0.08 - s * 0.55 * f, 0.03, q.z + 0.55);
+    C.flecha2D(ctx, r0.x, r0.y, r1.x, r1.y, { grosor: 18 });
+  }
+  C.cuadro(ctx, U.prog(t, 1.1, 1.3) > 0.5 ? 1 : 0);
+  C.tarjeta(ctx, t, ['Rodilla en la', 'dirección del pie']);
+};
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiba-dachi · plano 03</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  const f = U.easeInOut(U.prog(t, 0.4, 1.4));
+  k.colocar(0, 0, 0); k.aplicarPose(C.kiba(P, f)); k.cara({ cejas: -0.3 * f, parpadeo: U.parpadeo(t, [2.4]) });
+  C.camara(esc, C.CAM.cenital);
+  esc.dibujar(ctx, { vineta: true });
+  for (const [n, m] of [['puntaI', 'rodillaI'], ['puntaD', 'rodillaD']]) {
+    const p = k.punto(n), q = k.punto(m), s = Math.sign(p.x) || 1;
+    const d0 = C.proy(esc, k, p.x, 0.03, p.z + 0.05), d1 = C.proy(esc, k, p.x, 0.03, p.z + 0.55);
+    C.flecha2D(ctx, d0.x, d0.y, d1.x, d1.y, { grosor: 18, prog: 1, alfa: 0.9 });
+    // la flecha de la rodilla sale de su posición y se inclina hacia el centro: se cruza con la del pie
+    const r0 = C.proy(esc, k, q.x + s * 0.08, 0.03, q.z + 0.05), r1 = C.proy(esc, k, q.x + s * 0.08 - s * 0.55 * f - s * 0.0, 0.03, q.z + 0.55);
+    C.flecha2D(ctx, r0.x, r0.y, r1.x, r1.y, { grosor: 18, prog: U.prog(t, 0.5, 1.2), color: C.ROJO });
+  }
+  C.cuadro(ctx, 0, { alfa: U.prog(t, 1.2, 1.5) });
+  C.tarjeta(ctx, t, ['Rodillas hacia', 'dentro: error']);
+};
+</script></body></html>

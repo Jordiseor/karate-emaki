@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiba-dachi · plano 02</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./comun.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  k.colocar(0, 0, 0); k.aplicarPose(P['kiba-dachi']); k.cara({ parpadeo: U.parpadeo(t, [1.9]) });
+  C.camara(esc, C.CAM.frontal, C.CAM.cenital, U.easeInOut(U.prog(t, 0, 0.6)));
+  esc.dibujar(ctx, { vineta: true });
+  const a = U.easeOut(U.prog(t, 0.9, 1.6));
+  for (const n of ['puntaI', 'puntaD']) {
+    const p = k.punto(n), d0 = C.proy(esc, k, p.x, 0.03, p.z + 0.05), d1 = C.proy(esc, k, p.x, 0.03, p.z + 0.55);
+    C.flecha2D(ctx, d0.x, d0.y, d1.x, d1.y, { grosor: 22, prog: a });
+  }
+  C.tarjeta(ctx, t, ['Pies paralelos,', 'mirando al frente']);
+};
+</script></body></html>
