@@ -10,6 +10,11 @@ Fuente: `informes/2026-11.md` (11 reels, 14–28 nov; muestra pequeña, orientat
 2. Vigente: los bucles se miden aparte. Tatami helado (retención 0,90 por el bucle, 3 dic) y obi suelto (bucle de 12 s). Marcarlos en `metricas.csv` y no compararlos con el resto.
 3. Vigente: la próxima Curiosidades es osu (mié 9 dic), con primer plano de gesto en t=0. Comparar el salto a 3 s con el 41,5 % del pilar.
 
+## Reunión del 7 dic 2026: puntuación (gancho + encaje + viabilidad + valor)
+
+Propuestas íntegras en `archivo/propuestas-2026-12-07.md`; tendencias en `informes/tendencias-2026-12-07.md`.
+Elegidas: alcance del hombro 19, diccionario del dōjō 19, sensei 18, kokutsu-dachi 18 (reserva), POV primer entreno 18, campeonato 1957 17 (Historia, por peso del pilar). A candidatas: kiai 18, tipos de alumnos 18, kagami biraki 17, dónde miras 17, dōjō templo 17, propósitos 17. Quedan en el archivo: expectativa vs realidad 17, «otra vez» 17, yoko-geri 17, empate senshu/hantei 17 (para el sáb 9 ene si se confirma Tbilisi), cinturón y error 17, ¿dato o leyenda? 17, 1922 Tokio 15 (solapa con la línea temporal), Chintō 15, giro de kata 16, compañero de las katas 16, POV del turrón (= POV primer entreno).
+
 ## Elegidas (tienen pieza en `piezas/`)
 
 | Pieza | Pilar | Estado (4 dic) | Hueco / situación |
@@ -42,10 +47,16 @@ Fuente: `informes/2026-11.md` (11 reels, 14–28 nov; muestra pequeña, orientat
 | 2026-12-04-itosu · Itosu y el karate que entró en las aulas | Historia | storyboard (4 dic) | lun 14 dic |
 | 2026-12-04-primer-dia-obi · POV: tu primer día con el cinturón | Anécdotas y humor | storyboard (4 dic) | sáb 19 dic |
 | 2026-12-04-tres-uke · Soto-uke, uchi-uke y gedan-barai | Técnica (carrusel) | storyboard (4 dic) | quincena 28 dic–10 ene |
+| 2026-12-07-alcance-zuki · ¿Cuánto avanza tu hombro al girar la cadera? | Ciencia | investigacion (dosier 7 dic) | lun 21 dic |
+| 2026-12-07-sensei-significado · Sensei: literalmente, «nacido antes» | Curiosidades | investigacion (dosier 7 dic) | mié 23 dic |
+| 2026-12-07-diccionario-dojo · Diccionario del dōjō: lo que dice el sensei y lo que oyes | Anécdotas y humor | investigacion (dosier 7 dic) | sáb 26 dic |
+| 2026-12-07-campeonato-1957 · El primer campeonato de Japón (1957) y el año que murió Funakoshi | Historia | elegida | lun 28 dic |
+| 2026-12-07-kokutsu-dachi · Kokutsu-dachi: ¿dónde está tu peso de verdad? | Técnica | elegida (de la reserva) | mié 30 dic |
+| 2026-12-07-primer-entreno-ano · POV: el primer entrenamiento del año | Anécdotas y humor | elegida | sáb 2 ene |
 
-## Reserva (candidatas vigentes, 4 dic)
+## Reserva (candidatas vigentes, 7 dic)
 
-Ocho candidatas; una (quién trajo el karate a España) está bloqueada hasta tener fuente y dosier.
+Kokutsu-dachi pasa a elegida. Se suben a la oficina 6 nuevas de la reunión del 7 dic (fichas en `archivo/propuestas-2026-12-07.md`). Quién trajo el karate a España sigue bloqueada.
 
 | Candidata | Pilar | Puntos | Nota |
 | --- | --- | --- | --- |
@@ -53,10 +64,15 @@ Ocho candidatas; una (quién trajo el karate a España) está bloqueada hasta te
 | ¿Dato o leyenda? (interactivo) | — | 17 | sin ficha; sin mención desde el 23 nov: confirmar con el Sensei |
 | ¿Quién trajo el karate a España? | Historia | — | bloqueada: sin fuente ni dosier previo |
 | Regalos de Navidad | Anécdotas y humor (carrusel) | 18 | ficha en `archivo/propuestas-2026-11-30.md` |
-| Kokutsu-dachi | Técnica | 18 | ídem |
 | Mawashi-geri y el pie de apoyo | Técnica | 17 | ídem |
 | Romper ladrillos | Curiosidades | 17 | ídem; el 30 nov se apuntó como no elegida (riesgo de seguridad): confirmar |
 | Contar en japonés | Anécdotas y humor | 17 | ídem |
+| ¿Por qué gritas al golpear? El kiai | Ciencia | 18 | 7 dic; fisiología del kiai, sin exagerar el efecto |
+| Tipos de alumnos en el dōjō | Anécdotas y humor (carrusel) | 18 | 7 dic; para etiquetar al compañero |
+| Kagami biraki: el espejo que se rompe | Curiosidades (carrusel) | 17 | 7 dic; para el lun 11 ene, costumbre de algunos dōjōs |
+| ¿Dónde miras cuando haces kata? | Técnica | 17 | 7 dic; metsuke |
+| Dōjō: de la sala del templo a tu gimnasio | Curiosidades | 17 | 7 dic |
+| Propósitos de año nuevo del karateka | Anécdotas y humor | 17 | 7 dic; alternativa al POV del 2 ene |
 
 POV cinturón (17) se convirtió en 2026-12-04-primer-dia-obi; su ficha está en `archivo/ideas-2026-11.md`.
 Descartadas (fichas y motivo en `archivo/ideas-2026-11.md`): corrige al karateka, gyaku-zuki y hombro, tiempo de contacto, kata sin puntos WKF, kangeiko, makiwara.

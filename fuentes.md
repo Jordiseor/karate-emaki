@@ -210,3 +210,29 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | The Martial Way, «Uchi-uke» — https://www.themartialway.com.au/?p=7303 ; «Soto-uke» — https://www.themartialway.com.au/soto-uke-outsied-block/ | Recorrido y contacto de un bloqueo interior→exterior; nomenclatura no declarada | Media-baja |
 | Way of Least Resistance, soto-uke — https://www.wayofleastresistance.net/2011/01/soto-uke-unfairly-maligned-cornerstone.html | «La terminología varía de estilo a estilo» (opinión) | Baja-media |
 | U. Michigan Shotokan, kihon (ya en fuentes.md) | Traducciones de age-uke, gedan-barai, soto-uke, uchi-uke (sin recorrido) | Media |
+
+## Añadidas el 7 dic 2026 (reunión de ideas: alcance-zuki, sensei-significado, diccionario-dojo)
+
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| --- | --- | --- |
+| Vuković et al., «Variability and the Correlation of Kinematic and Temporal Modalities of the Reverse Punch Measured by Sensors», Appl. Sci. 13(18):10348, 2023 — https://mdpi.com/2076-3417/13/18/10348 | Gyaku-zuki: giro corporal máx. 14,4° sin cadera, 74,95° y 64,8° con cadera (n = 7, sensor lumbar); sin alcance | Alta (n pequeño) |
+| Hofmann y Witte, JOMAR 2019, «Biomechanische Technikdiagnostik des Gyaku Zuki…» — https://jomar.dshs-koeln.de/wp-content/uploads/2022/01/Biomechanische-Technikdiagnostik-des-Gyaku-Zuki-im-Karate-Kumite-unter-dem-Aspekt-verschiedener-Ausfuehrungsvarianten.pdf | 4 variantes de gyaku-zuki (con/sin cadera, con paso): velocidad pico 7,6–9,5 m/s; momento angular máx. 21,33 J·s; sin ángulos ni alcance | Media-alta (n = 3) |
+| Wang y Liu, ISBS 2002, «Effect of Karate Stance on Attack-Time: Part II – Reverse Punch» — https://ojs.ub.uni-konstanz.de/cpa/article/view/696/616 | Gyaku-zuki, 24 élite; 7:3 vs 5:5, tiempo ≈ 0,74–0,75 s; impulso de rotación (cualitativo) | Media (tabla con etiquetas confusas) |
+| Brito, Fernandes et al., J Electromyogr Kinesiol 21:1023, 2011 — https://dspace.uevora.pt/rdpc/bitstream/10174/10609/1/Brito_Fernandes_2011_21_1023_JEKinesiology_Kinematic-and-electromyographic-analyses-of-a-karate-punch.pdf | Choku-zuki (18 cinturones negros vs 19 control); secuencia de activación del brazo; no mide tronco | Alta (técnica distinta) |
+| Wikipedia «Oi-zuki» y «Gyaku-zuki» — https://en.wikipedia.org/wiki/Oi-zuki ; https://en.wikipedia.org/wiki/Gyaku-zuki | Definiciones de divulgación; citan Kanazawa 2017, Mercado 2017, Lind 1999 | Media (pista; la de gyaku-zuki tiene un pie de foto absurdo) |
+| McCann 1992, tesis SJSU, «Kinematic analysis of the gyaku-zuki in zenkutsu-dachi» — https://core.ac.uk/download/70405534.pdf | Solo ficha; existe, no se vio el contenido | Baja (solo pista) |
+| --- | --- | --- |
+| Kotobank, 先生 (Daijisen; Nihon Kokugo Daijiten; Jitsu) — https://kotobank.jp/word/%E5%85%88%E7%94%9F | Sentido original «nacido antes»; usos actuales (enseñar, médicos, legisladores, burla); cita de 1223-24 y del Liji | Alta |
+| Kotobank, 先輩 (Daijisen) — https://kotobank.jp/word/%E5%85%88%E8%BC%A9 | Definición de sempai; antónimo kōhai (後輩) | Alta |
+| Kotobank, 師範 (Daijisen) — https://kotobank.jp/word/%E5%B8%AB%E7%AF%84 | Shihan = modelo / instructor de un arte con certificación / escuela normal | Alta |
+| JapanKnowledge, blog Nihongo — https://japanknowledge.com/articles/blognihongo/entry.html?entryid=497 | Quién recibe «sensei»; desacuerdo entre diccionarios sobre políticos; origen shosei no confirmado | Media |
+| Jisho.org (JMdict), 先生 y kanji 生 — https://jisho.org/word/%E5%85%88%E7%94%9F | Lecturas y significados de 先 y 生; sensei para médicos y abogados | Media-alta |
+| shorin-ryu.com, karate-titles — https://shorin-ryu.com/karate-titles | Sensei, shihan, sempai/kōhai; uso según organización | Media |
+| isshindo.blogspot.com, títulos de artes marciales (2025) — https://isshindo.blogspot.com/2025/08/officially-sanctioned-ma-titles-of.html | Sensei «el que ha ido antes» (cita a Draeger 1973); shihan sin norma única | Baja-media (solo pista) |
+| Wikipedia «Sensei» (reconfirmada) — https://en.wikipedia.org/wiki/Sensei | Subir a Media (sin cambios mayores): etimología, usos, sempai en artes marciales | Media |
+| --- | --- | --- |
+| UNC Shotokan, terminología — https://shotokankarate.web.unc.edu/terminology | Yoi, hajime, yame, mawatte, naore, mokusō (sin kanji); entrada de «rei» dudosa | Media |
+| Kotobank, 用意 — https://kotobank.jp/word/用意 | 用意 (yōi) = prepararse con antelación | Alta |
+| Kotobank, 気を付け — https://kotobank.jp/word/気を付け-1480316 | Orden (号令) de firmes; también la postura | Alta |
+| NBC Olympics, Karate 101 glossary — https://nbcolympics.com/news/karate-101-glossary | Hajime = inicio del combate; yame = alto, árbitro corta con la mano | Media |

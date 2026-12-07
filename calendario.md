@@ -35,9 +35,16 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Animada (rig con giro de tobillo); a montaje |
 | Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Programado (453914099), aprobado 4 dic |
 | Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Storyboard |
+| Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Dosier (7 dic) |
+| Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Dosier (7 dic) |
+| Sáb 26 dic | 19:30 | Diccionario del dōjō (`2026-12-07-diccionario-dojo`) | Anécdotas y humor | Dosier (7 dic) |
+| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Elegida |
+| Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Elegida |
+| Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Elegida |
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Storyboard |
 
 Notas:
+- 7 dic (reunión de ideas, Sensei): huecos del 21 dic al 2 ene cubiertos (alcance del hombro, sensei, diccionario del dōjō con dosier; campeonato 1957, kokutsu-dachi y POV primer entreno elegidas). Falta el carrusel de la quincena 11–24 ene (candidata: kagami biraki, 11 ene) y reels desde el lun 4 ene.
 - 4 dic (cierre, Sensei): Metricool confirma publicados mae-geri, podio, Funakoshi maestro, examen y carrusel dōjō kun. Obi (sáb 5), age-uke (lun 7), osu (mié 9) y bingo (jue 17) siguen pendientes en Metricool. Faltan piezas desde el lun 21 dic.
 - 4 dic (Sensei, con Jorge en directo): PAUSA LEVANTADA. Las 5 aprobadas salen hoy 12:00–12:20; Jorge aprueba obi (sáb 5), age-uke (lun 7), osu (mié 9) y bingo (jue 17), programados. Huecos sáb 12, lun 14 y sáb 19 cubiertos con punto y zanshin, Itosu y primer día con el obi; carrusel 28 dic–10 ene: bloqueos. Kiba-dachi desbloqueada (giro de tobillo). Faltan piezas para lun 21 dic en adelante.
 - 4 dic (producción, Sensei): Jorge aprueba mae-geri, podio, Funakoshi, examen y dōjō kun; copys hechos, sin programar por la PAUSA (pregunta en el buzón). Osu, age-uke y obi suelto montados; copy del bingo. Sin huecos nuevos.
