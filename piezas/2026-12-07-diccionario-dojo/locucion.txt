@@ -1,0 +1,11 @@
+[0,0] Lo que dice el sensei. Lo que oyes tú.
+[2,0] Yoi: preparados.
+[3,5] Y tú oyes: ¿yo?
+[5,0] Hajime: empezad.
+[6,5] Tú: ¿empiezo yo? ¿Ya?
+[8,0] Yame: parad.
+[9,5] Tú: un último, ¿no?
+[11,0] Mawatte: girad.
+[12,5] Tú: ¿hacia dónde?
+[14,5] Y rei: saludo. Esta vez, bien.
+[17,5] Cada dōjō lo dice un poco distinto. ¿Qué te pasó a ti?

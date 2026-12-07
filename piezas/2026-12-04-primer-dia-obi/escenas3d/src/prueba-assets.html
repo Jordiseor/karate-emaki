@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba assets obi-dia</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import { povCamara, crearLazoGag, crearSempai, solapaInvertida, diagrama2D, COL } from './obi-dia.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 });
+const P = cargarPoses();
+const alumno = new Karateka3D({ cinturon: 'blanco' }); esc.escena.add(alumno.raiz); alumno.colocar(0, 0, 0);
+const obi = crearLazoGag(alumno, { color: 'blanco' }).agregarA(esc);
+const sempai = crearSempai(esc, { x: 0.62, z: -0.1, rumbo: -25 });
+window.DURACION = 1;
+// t = índice del asset: 0 POV lazo gag · 1 POV solapa invertida · 2 sempai · 3-7 diagramas
+window.render = (t) => {
+  const i = Math.round(t);
+  if (i===99){ alumno.aplicarPose(P['lio-cinturon']); for (const n of ['cabeza','pecho','cadera','nudo','manoI','manoD','codoI']) {if(n==='cabeza'){ctx.fillStyle='#fff';ctx.fillRect(0,0,1080,600);}ctx.fillStyle='#000';ctx.font='50px sans-serif';ctx.fillText(n+' '+JSON.stringify(alumno.punto(n).toArray().map(v=>+v.toFixed(2))),40,100+60*(['cabeza','pecho','cadera','nudo','manoI','manoD','codoI'].indexOf(n)));} return; }
+  if (i >= 20) { alumno.aplicarPose(P[i===20?'lio-cinturon':'atar-cinturon']); obi.poner(1); esc.orbita({ centro:[0,1.0,0], distancia:3.2, azimut:i===22?60:0, elevacion:10, fov:28 }); esc.dibujar(ctx); return; }
+  if (i >= 3) { diagrama2D.fondo(ctx); [null,null,null,'paso1','paso2','paso3','paso4','comparativa'].forEach((n, j) => j === i && diagrama2D[n](ctx, 1));
+    overlay.tarjeta(ctx, 5, { lineas: ['Paso ' + (i - 2)], t0: -1, size: 84, y: 280 }); return; }
+  sempai.raiz.visible = i === 2; alumno.raiz.visible = true;
+  if (i === 0) { alumno.aplicarPose(P['lio-cinturon']); povCamara(esc, alumno, { t: 0.3 }); obi.poner(1, { t: 0.3 }); solapaInvertida(alumno, false);
+    esc.dibujar(ctx); overlay.tarjeta(ctx, 5, { lineas: 'POV: primer día con cinturón.', t0: -1, size: 84, y: 280 }); }
+  if (i === 1) { alumno.aplicarPose(P['atar-cinturon']); povCamara(esc, alumno, { t: 0, baja: 0.1 }); obi.poner(0.3); solapaInvertida(alumno, true);
+    esc.dibujar(ctx); overlay.tarjeta(ctx, 5, { lineas: 'Chaqueta al revés.', t0: -1, size: 84, y: 280 }); }
+  if (i === 2) { alumno.colocar(-0.62, 0.1, 25); alumno.aplicarPose(P.neutra); alumno.j.cabezaMalla.visible = true; obi.ocultar(); sempai.aplicarPose(P['cierra-chaqueta']); sempai.cara({ sonrisa: 0.4 });
+    esc.orbita({ centro: [0, 1.0, 0], distancia: 7.6, azimut: 0, elevacion: 3, fov: 28 }); esc.dibujar(ctx); overlay.tarjeta(ctx, 5, { lineas: 'Sempai: el veterano.', t0: -1, size: 84, y: 280 }); }
+};
+</script></body></html>

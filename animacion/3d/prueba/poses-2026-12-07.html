@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Taller 3D</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../marca.js"></script>
+<script type="module">
+// Taller de revisión: cada t entero es una vista fija (pose + cámara). Ver herramientas/taller.sh
+import { crearEscenario } from '../escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../karateka3d.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 });
+const k = new Karateka3D({ cinturon: new URLSearchParams(location.search).get('cinturon') || 'negro' });
+esc.escena.add(k.raiz);
+const P = cargarPoses(['mae-geri-jodan-freno','cierra-chaqueta','soto-uke-inicio','soto-uke-final','uchi-uke-inicio','uchi-uke-final']);
+const F = { centro: [0, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 };
+const C = { centro: [0, 1.15, 0], distancia: 4.2, azimut: 0, elevacion: 3, fov: 26 };
+const VISTAS = [
+  ['mae-geri-jodan-freno', 90, F, 'mae-geri-jodan-freno · perfil'],
+  ['mae-geri-jodan-freno', 35, F, 'mae-geri-jodan-freno · 3/4'],
+  ['cierra-chaqueta', 0, C, 'cierra-chaqueta · frente'],
+  ['cierra-chaqueta', 30, C, 'cierra-chaqueta · 3/4'],
+  ['soto-uke-inicio', 0, F, 'soto-uke-inicio · frente'],
+  ['soto-uke-final', 0, F, 'soto-uke-final · frente'],
+  ['uchi-uke-inicio', 0, F, 'uchi-uke-inicio · frente'],
+  ['uchi-uke-final', 0, F, 'uchi-uke-final · frente'],
+  ['soto-uke-final', 90, F, 'soto-uke-final · perfil'],
+  ['uchi-uke-final', 90, F, 'uchi-uke-final · perfil'],
+];
+window.DURACION = VISTAS.length;
+window.render = (t) => {
+  const [pose, rumbo, cam, rot] = VISTAS[Math.min(VISTAS.length - 1, Math.floor(t))];
+  k.colocar(0, 0, rumbo).aplicarPose(P[pose]);
+  k.cara({ sonrisa: t % 1 > 0.5 ? 0.8 : 0.2, parpadeo: 0 });
+  esc.orbita(cam);
+  esc.dibujar(ctx, { grano: false });
+  EMAKI.texto(ctx, { lineas: rot, size: 60, y: 120 });
+};
+</script></body></html>

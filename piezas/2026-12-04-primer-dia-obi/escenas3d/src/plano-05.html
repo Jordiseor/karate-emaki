@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 5 · y zas</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, cargarPoses, overlay, alumno3D, obiAlumno, solapaInvertida, cl } from './tramo-a.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const k = alumno3D(esc), obi = obiAlumno(k, esc);
+window.DURACION = 1.0;
+window.render = (t) => {
+  const m = Math.sin(cl(t / 0.3) * Math.PI / 2);            // «zas»: mira abajo y se sorprende
+  k.aplicarPose(Object.assign({}, P.neutra, { cabeza: { inclina: 22 * m } })); solapaInvertida(k, false);
+  obi.poner(0, { t }); k.cara({ ojos: 1, cejas: 1, sonrisa: 0 });
+  esc.orbita({ centro: [0, 0.95, 0], distancia: 5.2, azimut: 0, elevacion: 4, fov: 28 });
+  esc.dibujar(ctx);
+};
+</script></body></html>

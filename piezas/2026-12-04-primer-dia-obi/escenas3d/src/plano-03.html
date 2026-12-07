@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 3 · te sobra cinturón</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, cargarPoses, mezclar, overlay, THREE, povCam, alumno3D, obiAlumno, crearCinta, cl } from './tramo-a.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const k = alumno3D(esc), obi = obiAlumno(k, esc), cinta = crearCinta(esc, { ancho: 0.06 });
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const ms = obi.raiz.children[0].children; ms[1].visible = false; ms[2].visible = false;   // colas cortas de la biblioteca: se dibujan largas con la cinta
+const suave = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+window.DURACION = 1.5;
+window.render = (t) => {
+  const r = suave(t / 1.0);                                   // las manos se rinden: brazos caen
+  const pose = mezclar(P['atar-cinturon'], P.neutra, r);
+  // pisotón: el pie derecho sube y baja sobre la cola hacia t = 0,9 s (fotograma 150 del reel)
+  const s = Math.sin(cl((t - 0.45) / 0.45) * Math.PI);
+  pose.piernaD = Object.assign({}, pose.piernaD, { adelante: (pose.piernaD?.adelante || 0) + 28 * s });
+  k.aplicarPose(pose); k.raiz.updateMatrixWorld(true);
+  obi.poner(0.66, { t });
+  const n = k.punto('nudo'), pD = k.punto('puntaD'), pI = k.punto('puntaI');
+  const bal = Math.sin(t * 6) * 0.01;
+  // dos colas del nudo al tatami; la de la derecha larga, con el pie encima
+  cinta.poner([V(n.x + 0.02, n.y, n.z + 0.01), V(n.x + 0.03, n.y - 0.3, n.z + 0.05 + bal), V(n.x + 0.04, 0.05, n.z + 0.12), V(n.x + 0.04, 0.012, n.z + 0.2), V(n.x + 0.045, 0.012, n.z + 0.38), V(n.x + 0.05, 0.012, n.z + 0.56)], { N: () => V(0, 0.707, 0.707), rayita: true });
+  const e = suave(t / 1.5);
+  povCam(esc, k, { t, temblor: 0.3, pos: [0, 1.7, 0.55], mirar: [0, 1.0 - 0.45 * e, 0.12 + 0.55 * e] });
+  esc.dibujar(ctx);
+  overlay.tarjeta(ctx, t, { lineas: 'Y te sobra cinturón.', t0: -1, size: 84, y: 280 });
+};
+</script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 11 · 840-900 (60 f). Silueta con cinturón (banda de papel) a cámara, niños y maestro detrás; la silueta sale de cuadro
+// y la cámara llega a la del plano 1 (az 30, centro [-0.5,0.8,0.5] dist 13): el último fotograma = fotograma 0 del plano 1 (niños firmes, sin texto) para el bucle.
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import * as I from './itosu.js';
+import { siluetaCinturon, tarjeta } from './comun-c.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' });
+const P = cargarPoses(); I.fondoPapel(esc);
+const nin = I.crearNinos(esc, { origen: [0, 0] });
+const maes = I.crearMaestroSilueta(esc);
+const k = siluetaCinturon(esc); k.verRostro(false); nin.miembros.forEach((m) => m.verRostro(false));
+window.DURACION = 60 / 30;
+maes.colocar(-1.7, 1.0, 150).pose(P, 'maestro-manos-atras');
+nin.pose(P, 0).destello(0);
+window.render = (t) => {
+  const f = t * 30;
+  const a = U.easeInOut(U.prog(f, 36, 58));            // cámara -> plano 1
+  const sal = U.easeInOut(U.prog(f, 34, 56));          // la silueta sale de cuadro por la derecha
+  const saludo = U.easeInOut(U.prog(f, 4, 16)) * (1 - U.prog(f, 30, 36));
+  k.colocar(0.2 + 7 * sal, 3.0, 0 + 90 * sal).aplicarPose(mezclar(P['pies-juntos'], P['osu-puno-pecho'], saludo));
+  const L = (x, y) => x + (y - x) * a;
+  esc.orbita({ centro: [L(0, -0.5), L(1.0, 0.8), L(1.0, 0.5)], distancia: L(11, 13), azimut: L(0, 30), elevacion: L(4, 5), fov: 30 });
+  esc.dibujar(ctx);
+  tarjeta(ctx, t, '¿Tu primera Heian?', 0.1, { y: 280, t1: 60 / 30, salida: 0.3 });
+};
+</script></body></html>

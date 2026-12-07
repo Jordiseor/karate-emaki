@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 8 (f 510-585): pareja en kamae quieta (respiración mínima), rótulo con pincel «Conciencia del rival (zanshin)».
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses } from '../../../../animacion/3d/karateka3d.js';
+import { crearPareja, crearAreaWKF } from '../../../../animacion/3d/kumite3d.js';
+import * as Q from './punto.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, suelo: 'tatami' }); esc.escena.fog.near = 16; esc.escena.fog.far = 60;
+const P = cargarPoses(), par = crearPareja(esc, { distancia: 1.6 }); crearAreaWKF(esc);
+const { aka, ao } = par;
+window.DURACION = 2.5;
+const FPS = 30, pr = (f, a, b) => Math.min(1, Math.max(0, (f - a) / (b - a)));
+par.colocar(1.6); aka.cinturon('rojo'); ao.cabeza?.(0);
+const resp = (f, ph) => ({ ...P.kamae, tronco: { ...P.kamae.tronco, inclina: (P.kamae.tronco.inclina || 0) + 1.2 * Math.sin(2 * Math.PI * (f / 60 + ph)) } });
+window.render = (t) => {
+  const f = Math.round(t * FPS);
+  aka.aplicarPose(resp(f, 0)); ao.aplicarPose(resp(f, 0.3));
+  const [x, z] = par.centro(); esc.sombraEn(x, z);
+  esc.orbita({ centro: [0, 1.0, z], distancia: 10.5 - 0.9 * U.easeInOut(pr(f, 0, 75)), azimut: -90, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  Q.rotuloPincel(ctx, { lineas: ['Conciencia del rival', '(zanshin)'], y: 300, tam: 84, p: pr(f, 7, 22), pTexto: pr(f, 12, 22) });
+};
+</script></body></html>

@@ -236,3 +236,26 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Kotobank, 用意 — https://kotobank.jp/word/用意 | 用意 (yōi) = prepararse con antelación | Alta |
 | Kotobank, 気を付け — https://kotobank.jp/word/気を付け-1480316 | Orden (号令) de firmes; también la postura | Alta |
 | NBC Olympics, Karate 101 glossary — https://nbcolympics.com/news/karate-101-glossary | Hajime = inicio del combate; yame = alto, árbitro corta con la mano | Media |
+
+## Añadidas el 7 dic 2026 (producción)
+
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| JKA, https://www.jka.or.jp/?p=5917 | 1.er All Japan oct 1957, Gimnasio Metropolitano de Tokio, lleno; Nakayama adaptó kata y kumite | Alta |
+| JKA, https://www.jka.or.jp/?p=4180 | 4 divisiones masculinas; «primer torneo con reglas de competición de la historia» (autodescripción); estatus legal 10 abr 1957; Nakayama jefe en 1958; divisiones posteriores | Alta (autodescripción: no hecho independiente) |
+| The Martial Way, cronología JKA — https://www.themartialway.com.au/?p=3401 | Coincide: 20 oct 1957, Tokyo Metropolitan Gymnasium, 4 divisiones | Media |
+| Gottner, *Távol-keleti Tanulmányok* 18/2, 2026 — https://real.mtak.hu/242430/1/05-Gottner_TKT_2026-2_doi.pdf | Postura de Funakoshi en 1922 ante la competición; hostilidad tardía «no probada»; Péter 2026 sobre 1957 | Media-alta |
+| Wikipedia «Shōtōkai» — https://en.wikipedia.org/wiki/Sh%C5%8Dt%C5%8Dkai | Solo pista: el Shōtōkai dice que Funakoshi enseñaba «no hay combates»; ruptura de 1957 | Media-baja (pista; faltan citas) |
+| oocities «Karatedo» — https://www.oocities.org/TOkyo/Dojo/1627/karatedo.htm | Solo para descartar: «incidente de 1927» sin fuente | Baja (no usar) |
+| André Bertel, «correct form of kokutsu dachi» (2024) — https://andrebertel.blogspot.com/2024/10/correct-form-of-kokutsu-dachi.html | 3:7; pie trasero 90°, delantero al frente; rodillas; la cifra la atribuye a Funakoshi, Nakayama, Asai sin cita; algunos cargan más atrás | Media |
+| The Martial Way, «Kokutsu-dachi» — https://themartialway.com.au/?p=7152 | ~66 % (pie de foto 70/30); errores típicos; cadera a 45° | Media-baja |
+| Club Karate UV, temario kyu — https://www.uv.es/clubkarateuv/temario_kyu.pdf | 70–80 % atrás; cadera 45° | Media-baja |
+| Shotokan Fitness, «Kokutsu dachi» (2025) — https://shotokanfitness.blogspot.com/2025/05/kokutsu-dachi.html | Cadera 3/4; rodilla trasera sobre el pie; errores | Media-baja |
+| Gottwirt, Dō Gakuin (2021) — https://do-gakuin-blog.blogspot.com/2021/01/weight-distribution.html | 75/25; testimonio de que cada instructor da una cifra | Baja-media |
+| Wikipedia «Kōkutsu dachi» — https://en.wikipedia.org/wiki/K%C5%8Dkutsu_dachi | Pista; sin cifras; pierna delantera según estilo | Media (pista) |
+| ITFNZ, «13 stances» — https://members.itkd.co.nz/reference/essays/13-stances.pdf | Dwitbal sogi (taekwon-do ITF), solo contraste | Media |
+| Tenshinryu Hyōhō internacional — https://international.tenshinryu.net/?p=1738 | Keiko-hajime 稽古始め = hatsu-geiko 初稽古, primera práctica del año; keiko-osame = última; kagami biraki «a menudo»; otro budō, no karate | Media (fuente única) |
+| André Bertel, «Kangeiko, part 1» — https://andrebertel.blogspot.com/2021/01/kangeiko-part-1-article.html | Kangeiko 寒稽古 = entrenamiento de frío en pleno invierno en budō/karate; sin fechas ni origen | Media |
+| Nihongo Master, 準備運動 — https://www.nihongomaster.com/japanese/dictionary/word/88499/junbiundou-%E6%BA%96%E5%82%99%E9%81%8B%E5%8B%95-%E3%81%98%E3%82%85%E3%82%93%E3%81%B3%E3%81%86%E3%82%93%E3%81%A9%E3%81%86 | Junbi undō = calentamiento (warming-up exercises) | Media-alta |
+| DKV, resumen de reglas 2026 — https://karate.nrw/wp-content/uploads/2026/01/DKV-2026-Zusammenfassung-Regeln.pdf | Adultos: mano 2 cm, patada 5 cm (jóvenes 5/10); criterio 4 «Wachsamkeit»; girarse tras la técnica | Media-alta (federación nacional) |
+| WKF Kumite Competition Rules 2024 (Karateliitto) — https://karateliitto.fi/app/uploads/2024/02/WKF_Kumite_Competition_Rules_2024.pdf | p. 23 art. 8.5(4) conciencia del rival, 8.8 distancias 2/5 cm, 8.10 skin touch; p. 24 art. 8.12(e) dar la espalda | Alta (2024) |

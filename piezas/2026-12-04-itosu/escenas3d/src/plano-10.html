@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 10 · 765-840 (75 f). Rótulo Pinan -> Heian (giro f775-800, local 10-35); la silueta repite el gesto (giro completo).
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import * as I from './itosu.js';
+import { siluetaCinturon, tarjeta } from './comun-c.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' });
+const P = cargarPoses(); I.fondoPapel(esc);
+const rot = I.crearRotulo(); esc.escena.add(rot.raiz); rot.colocar(0, 2.45, -0.3);
+const k = siluetaCinturon(esc); k.verRostro(false); k.raiz.traverse((m) => { const g = m.geometry && m.geometry.parameters; if (m.isMesh && g && g.radius === 0.03 && g.widthSegments === 20 && g.heightSegments === 12) m.visible = false; });
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const g = U.prog(t, 10 / 30, 35 / 30);
+  rot.girar(g);
+  const e = U.easeInOut(g);
+  k.colocar(0, 0.3, 360 * e).aplicarPose(mezclar(P['pies-juntos'], P['kata-giro'], Math.sin(Math.PI * g)));
+  esc.orbita({ centro: [0, 1.5, 0], distancia: 10.5 - 0.5 * (t / 2.5), azimut: 0, elevacion: 3, fov: 30 });
+  esc.dibujar(ctx);
+  tarjeta(ctx, t, ['Hoy las llamamos', 'Heian'], 0.1, { y: 270 });
+};
+</script></body></html>

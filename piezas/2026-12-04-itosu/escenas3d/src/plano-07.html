@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 7 · 510-600 (90 f). Seiza con pincel -> corte a f555 (local 45) al pergamino «10»; «1908» en rojo.
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses } from '../../../../animacion/3d/karateka3d.js';
+import { crearMesita } from '../../../../animacion/3d/historia3d.js';
+import * as I from './itosu.js';
+import { tarjeta } from './comun-c.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' });
+const P = cargarPoses(); I.fondoPapel(esc);
+const maes = I.crearMaestroSilueta(esc);
+const mesa = crearMesita({ texto: '', ancho: 0.8, fondo: 0.45 }); esc.escena.add(mesa.raiz);
+const per = I.crearPergamino10(); esc.escena.add(per.raiz);
+window.DURACION = 90 / 30;
+maes.colocar(-0.5, 0, 35).pose(P, 'maestro-seiza-pincel', { escribir: 0 });
+mesa.colocar(0.05, 0.75, 35 + 90 - 90);
+per.colocar(-0.3, 3.6, -0.6);
+window.render = (t) => {
+  maes.pose(P, 'maestro-seiza-pincel', { escribir: t, pincel: true });
+  per.abrir(U.prog(t, 35 / 30, 65 / 30));
+  if (t < 45 / 30) esc.orbita({ centro: [0.1, 1.15, 0], distancia: 10.5 - 0.8 * (t / 1.5), azimut: 0, elevacion: 6, fov: 30 });
+  else esc.orbita({ centro: [-0.3, 1.85, 0], distancia: 11.7, azimut: 0, elevacion: 3, fov: 30 });
+  esc.dibujar(ctx);
+  tarjeta(ctx, t, '[r]1908[/r]: diez preceptos', 45 / 30);
+};
+</script></body></html>

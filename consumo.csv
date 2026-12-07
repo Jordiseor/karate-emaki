@@ -305,3 +305,29 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-07,investigador,2026-12-07-sensei-significado (dosier),sonnet,40930,16,3.7
 2026-12-07,investigador,2026-12-07-diccionario-dojo (dosier),sonnet,34850,12,1.6
 2026-12-07,sensei,reunión de ideas 7 dic (buzón + elegir + oficina + cierre),opus,110000,30,20.0
+2026-12-07,modelador-3d,tanda poses 7 dic (mae-geri-jodan-freno, cierra-chaqueta, 4 uke),sonnet,56472,15,2.3
+2026-12-07,animador,2026-11-30-kiba-dachi (retoques planos 1/7/8),sonnet,40188,18,5.2
+2026-12-07,animador,2026-12-04-itosu (jefe: plan + assets),sonnet,71903,20,3.6
+2026-12-07,guionista,2026-12-07-alcance-zuki (storyboard),sonnet,29230,10,1.0
+2026-12-07,guionista,2026-12-07-sensei-significado (storyboard),sonnet,45175,10,0.7
+2026-12-07,guionista,2026-12-07-diccionario-dojo (storyboard),sonnet,46815,13,0.9
+2026-12-07,investigador,2026-12-07-campeonato-1957 (dosier),sonnet,56951,26,7.5
+2026-12-07,investigador,2026-12-07-kokutsu-dachi (dosier),sonnet,50262,23,6.9
+2026-12-07,investigador,2026-12-07-primer-entreno-ano (dosier),sonnet,38061,11,0.6
+2026-12-07,investigador,2026-12-04-punto-zanshin (repaso WKF),sonnet,26625,10,6.0
+2026-12-07,editor,2026-11-30-kiba-dachi (montaje),sonnet,33480,9,3.2
+2026-12-07,animador,2026-12-04-punto-zanshin (jefe: plan + assets),sonnet,114046,24,5.8
+2026-12-07,animador,2026-12-04-itosu (tramo B planos 1-6; 52 usos sobre tope 30),sonnet,164329,63,13.8
+2026-12-07,animador,2026-12-04-itosu (tramo C planos 7-11),sonnet,110478,39,10.1
+2026-12-07,animador,2026-12-04-punto-zanshin (tramo A planos 1-4),sonnet,84674,33,8.0
+2026-12-07,animador,2026-12-04-punto-zanshin (tramo B planos 5-8),sonnet,94318,34,8.3
+2026-12-07,animador,2026-12-04-punto-zanshin (tramo C planos 9-12),sonnet,93220,31,12.9
+2026-12-07,editor,2026-12-04-punto-zanshin (montaje),sonnet,42842,12,2.6
+2026-12-07,animador,2026-12-04-itosu (retoques planos 7/9/10),sonnet,62957,26,5.2
+2026-12-07,animador,2026-12-04-primer-dia-obi (jefe: plan + assets),sonnet,108505,44,6.0
+2026-12-07,animador,2026-12-04-tres-uke (carrusel 6 diapositivas + vídeo),sonnet,87194,19,3.6
+2026-12-07,editor,2026-12-04-itosu (montaje),sonnet,35243,11,3.7
+2026-12-07,animador,2026-12-04-primer-dia-obi (tramo A planos 1-5),sonnet,119384,37,8.8
+2026-12-07,animador,2026-12-04-primer-dia-obi (tramo B planos 6-11),sonnet,63030,19,3.1
+2026-12-07,editor,2026-12-04-primer-dia-obi (montaje),sonnet,35343,11,3.2
+2026-12-07,sensei,producción 7 dic (buzón + reparto + 6 hojas + revisión final + métricas + oficina + cierre),opus,160000,75,125.0

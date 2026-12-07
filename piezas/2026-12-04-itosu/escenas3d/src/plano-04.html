@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { iniciar, I, U, mezclar, pop, bump, lienzo, planoTextura } from './comun-b.js';
+const { esc, P, ctx } = iniciar();
+const pri = I.crearEdificio('primaria').colocar(-1.5, -11); esc.escena.add(pri.raiz);
+const nin = I.crearNinos(esc, { origen: [0, 0] }).colocar(0, 0, 0);
+const mae = I.crearMaestroSilueta(esc); mae.pincel.raiz.visible = false;
+// Cartel de gimnasia: tablero de papel con pelota y cuerda de saltar (silueta de tinta, sin texto) sobre dos postes
+const c = lienzo(400, 560), g = c.getContext('2d');
+g.fillStyle = '#6B4630'; g.fillRect(70, 300, 18, 260); g.fillRect(312, 300, 18, 260);
+g.fillStyle = '#F7F1E4'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 10; g.beginPath(); g.roundRect(10, 10, 380, 320, 24); g.fill(); g.stroke();
+g.fillStyle = '#1A1A1A'; g.beginPath(); g.arc(120, 150, 62, 0, 7); g.fill();               // pelota
+g.strokeStyle = '#F7F1E4'; g.lineWidth = 7; g.beginPath(); g.arc(120, 150, 40, 0.6, 2.4); g.stroke(); g.beginPath(); g.moveTo(76, 120); g.lineTo(164, 180); g.stroke();
+g.strokeStyle = '#1A1A1A'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(230, 80); g.bezierCurveTo(200, 300, 380, 300, 350, 80); g.stroke(); // cuerda
+g.fillStyle = '#1A1A1A'; g.fillRect(222, 60, 20, 44); g.fillRect(338, 60, 20, 44);          // asas
+const cartel = planoTextura(esc, c, 2.4, 3.36); cartel.rotation.y = -34 * Math.PI / 180; cartel.scale.setScalar(0.75);
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  const g1 = bump(f, 30, 8, 10);
+  nin.pose(P, g1).destello(g1);
+  mae.colocar(1.95, 0.05, 0).pose(P, mezclar(P['maestro-manos-atras'], P['choku-zuki-kiai'], U.easeInOut(g1)));
+  const u = U.clamp((f - 4) / 68, 0, 1); { const s = -5.5 + 11 * u; cartel.position.set(0.3 + 0.829 * s + 0.559 * 5.5, 1.25, 0.2 + 0.559 * s - 0.829 * 5.5); }
+  esc.orbita({ centro: [0.3, 0.9, 0.2], distancia: 14.6 - 0.8 * f / 75, azimut: -34, elevacion: 5, fov: 30 });
+  esc.dibujar(ctx);
+  pop(ctx, f, 2, { lineas: ['Karate como', 'educación física'], y: 1290, size: 84 });
+};
+</script></body></html>

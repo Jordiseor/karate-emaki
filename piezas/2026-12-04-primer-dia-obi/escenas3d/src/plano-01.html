@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 1 · POV lío</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, Karateka3D, cargarPoses, mezclar, overlay, THREE, povCam, alumno3D, crearCinta, cl } from './tramo-a.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const k = alumno3D(esc), cinta = crearCinta(esc);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+window.DURACION = 2.0;
+window.render = (t) => {
+  const w = Math.sin(t * 9);                                 // oscilar manos ±3°
+  const pose = JSON.parse(JSON.stringify(P['lio-cinturon']));
+  pose.brazoI.adelante += 3 * w; pose.brazoD.adelante -= 3 * w;
+  k.aplicarPose(pose); k.raiz.updateMatrixWorld(true);
+  for (const n of ['cinturon', 'nudo', 'lazo', 'colaI', 'colaD']) k.partes[n].visible = false;
+  const mI = k.punto('manoI'), mD = k.punto('manoD'), g = cl(t / 2);
+  const o = 0.012 * g * Math.sin(t * 7);                      // el lazo se enreda más
+  // un solo cinturón: sale del puño izquierdo, se enreda en un lazo torcido delante del vientre y acaba en el puño derecho
+  const pts = [mI.clone().add(V(-0.09, -0.01, 0.0)), mI, V(-0.1, 0.95, 0.37 + o), V(-0.04, 0.9, 0.42), V(0.05, 0.93, 0.38 - o), V(0.03, 0.98, 0.33), V(-0.03, 0.95, 0.34), V(0.0, 0.92, 0.4 + o), V(0.09, 0.96, 0.38), mD, mD.clone().add(V(0.09, -0.01, 0.0))];
+  cinta.poner(pts, { rayita: true });
+  povCam(esc, k, { t, temblor: 1 });
+  esc.dibujar(ctx);
+  overlay.tarjeta(ctx, t, { lineas: 'POV: primer día con cinturón.', t0: -1, size: 84, y: 280 });
+};
+</script></body></html>

@@ -767,6 +767,17 @@ Límites: con las piernas cortas del personaje la cadera no baja de ≈ 0,76 m s
 | `P['age-uke-prep']` → `P['age-uke-contacto']` → `P['age-uke-final']` | Hidari zenkutsu (piernas de `zenkutsu-dachi`, no deslizan al mezclar). Bloquea el brazo izquierdo; hikite derecho. Legibles de perfil (rumbo 90), de frente y cenital |
 | `P['kata-giro']` | Giro genérico: piernas a medio camino entre `kamae` y su espejo, cadera 38°, tronco +12°, cabeza mirando atrás, guardia. Lleva `piernasFijas`. `mezclar(P.kamae, P['kata-giro'], f)` |
 
+### Poses 2026-12-07 — `herramientas/disenar-poses-2026-12-07.mjs` (hoja: `prueba/poses-2026-12-07.png`, escena `prueba/poses-2026-12-07.html`)
+
+| Pose | Uso |
+| --- | --- |
+| `P['mae-geri-jodan-freno']` | Patada frontal alta detenida: tobillo derecho a ≈1,40 m (cara), pie en koshi, apoyo recto y plano, tronco 8° atrás, hikite izquierdo. De perfil (rumbo 90) o 3/4 |
+| `P['cierra-chaqueta']` | De pie, cabeza 14° abajo: mano izquierda sobre el pecho derecho (izquierda sobre derecha), la derecha algo más abajo. Mejor plano medio (distancia ≈4) |
+| `P['soto-uke-inicio']` → `['soto-uke-final']` | Brazo derecho, hidari zenkutsu (piernas de `zenkutsu-dachi`, no deslizan al mezclar), hikite izquierdo. Inicio: puño junto a la oreja, codo atrás; final: puño al hombro izquierdo, codo delante |
+| `P['uchi-uke-inicio']` → `['uchi-uke-final']` | Mismas piernas y hikite. Inicio: puño derecho en la cadera izquierda, brazo cruzado; final: puño al hombro derecho, codo delante |
+
+Límites: manos sin dedos (puño/palma esféricos); en `cierra-chaqueta` los antebrazos se cruzan como una X y la solapa no se mueve (el cruce ya viene modelado); en soto/uchi-uke-final el antebrazo queda ≈10-15° inclinado, no perfectamente vertical (error de 3 cm en soto-uke-final); de frente el hikite izquierdo queda medio oculto.
+
 ### Obi — `obi3d.js`: `const obi = crearObi(k, { color: 'blanco' }); esc.escena.add(obi.raiz)`
 
 Cada fotograma, tras `k.aplicarPose(...)`: `obi.poner(p)` (`p` 0..1; opcional `{ t }` en segundos para el balanceo). Oculta el cinturón normal del personaje; `obi.ocultar()` lo devuelve.

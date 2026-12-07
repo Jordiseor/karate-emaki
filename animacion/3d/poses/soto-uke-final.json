@@ -1,0 +1,89 @@
+{
+ "nombre": "soto-uke-final",
+ "descripcion": "Soto-uke, final con el brazo derecho: puño delante a la altura del hombro contrario (izquierdo), antebrazo vertical y codo doblado delante del tronco a la altura del plexo. Hidari zenkutsu-dachi (piernas de zenkutsu-dachi), hikite izquierdo (puño a la cadera). Vista frontal: k.colocar(0, 0, 0).",
+ "cadera": {},
+ "tronco": {},
+ "cabeza": {},
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": 94
+ },
+ "munecaD": {
+  "gira": -20
+ },
+ "piernaI": {
+  "adelante": 50,
+  "abre": 0,
+  "gira": 0
+ },
+ "rodillaI": 50,
+ "tobilloI": {
+  "flex": 0,
+  "ladeo": 0
+ },
+ "piernaD": {
+  "adelante": -34.6,
+  "abre": 3.2,
+  "gira": 36.5
+ },
+ "rodillaD": 0,
+ "tobilloD": {
+  "flex": 27.6,
+  "ladeo": -22
+ },
+ "brazoI": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "codoI": 115,
+ "brazoD": {
+  "adelante": 45.6,
+  "abre": -39.9,
+  "gira": -24.9
+ },
+ "codoD": 68.6,
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0.314
+  ],
+  "tobillo_D": [
+   -0.138,
+   0.075,
+   -0.465
+  ],
+  "codo_I": [
+   0.184,
+   1.039,
+   -0.23
+  ],
+  "codo_D": [
+   0.015,
+   1.032,
+   0.148
+  ],
+  "mano_I": [
+   0.17,
+   0.873,
+   0.014
+  ],
+  "mano_D": [
+   0.173,
+   1.204,
+   0.328
+  ],
+  "punta_D": [
+   -0.23,
+   0,
+   -0.305
+  ],
+  "cabeza": [
+   0,
+   1.463,
+   0
+  ]
+ }
+}

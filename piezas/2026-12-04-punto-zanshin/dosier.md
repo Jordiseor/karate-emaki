@@ -40,3 +40,30 @@ Abrir con el gancho (corregido: sin cifras de karate.news). Plano 1: el puño ll
 
 ## Fuentes nuevas para fuentes.md
 Ninguna fuente nueva verificada hoy. Todas las usadas ya están en el banco (WKF 2026.01 PDF, WKF 2024 Karateliitto, karate.news como pista). Pendiente para otra pasada: abrir el PDF 2026.01 y leer arts. 8.5, 8.8, 8.11, el artículo de penalizaciones (10) y la regla de protecciones por edad.
+
+## Repaso reglamento WKF (7 dic)
+**Resultado: el PDF oficial 2026.01 NO se pudo abrir** (WebFetch lo rechazó por permiso sin respuesta). Se contrastó con el texto oficial WKF 2024 (primario, abierto) y con el resumen 2026 de la federación alemana (DKV, secundario). Las cifras de 2026 siguen sin lectura directa del PDF; numeración de 2026 tomada del dosier del 16 nov.
+
+| Punto | Lo verificado | Fuente | Fiabilidad |
+| --- | --- | --- | --- |
+| (1) Distancias jōdan adultos | WKF 2024, p. 23, art. 8.8: «Techniques to the JODAN can score when stopped within 5 cm of the target for kicks and 2 cm for hand techniques». Confirmado: mano 2 cm, patada 5 cm | WKF Kumite Competition Rules 2024 (Karateliitto), https://karateliitto.fi/app/uploads/2024/02/WKF_Kumite_Competition_Rules_2024.pdf | Alta (2024) |
+| (1) Idem en 2026 | DKV 2026, sec. 3 «Erklärungen», p. 2: seniors y juniors, de skin touch hasta 5 cm (pie) y 2 cm (mano); jóvenes/escolares/niños 10 cm (pie) y 5 cm (mano) | https://karate.nrw/wp-content/uploads/2026/01/DKV-2026-Zusammenfassung-Regeln.pdf | Media-alta (federación nacional, no el PDF WKF) |
+| (1) «Piel contacto» en patadas jōdan de seniors | Permitido. DKV 2026, p. 2: en seniors/juniors se permiten «controlled touches» a cara, cabeza y cuello, nunca en laringe. WKF 2024, p. 23, art. 8.10: «Skin touch is defined as touching the target without transferring energy into the head or body». El DKV no distingue mano/patada, vale para ambas | Ambas, arriba | Alta (2024) / Media-alta (2026) |
+| (2) Zanshin entre los 6 criterios | WKF 2024, p. 23, art. 8.5 (4): «Maintaining awareness of the opponent both during and after execution of the technique». DKV 2026, p. 1, criterio 4: «Wachsamkeit (Kein Abdrehen oder Hinfallen nach Abschluss der Technik)». Confirmado: la conciencia del rival es el criterio 4 de 6. La extracción del texto no mostró la palabra «zanshin»; el dosier del 16 nov dice que no figura. Sigue sin releerse el PDF para cerrarlo | WKF 2024 y DKV 2026 | Alta (contenido) / Media (si aparece la palabra) |
+| (3) Dar la espalda | WKF 2024, p. 24, art. 8.12 (e): técnica inválida si «One turns one's back to the opponent after a technique (lack of awareness)». En 2026 sería 8.11 (e) (numeración del dosier del 16 nov, no releída). DKV 2026 añade «Abdrehen oder Hinfallen» (girarse o caerse): la caída también aparece en un resumen federativo, pero no en el texto WKF leído | WKF 2024 y DKV 2026 | Alta (espalda) / Media (caída) |
+
+**Discrepancia explicada.** Un boletín del club alemán Hamburg (resumen de novedades 2026) da «5 cm manos / 10 cm pies» sin distinguir edad, igual que karate.news. El DKV, más completo, muestra que 5/10 es solo la regla de jóvenes/escolares. Se mantiene 2/5 para adultos; los boletines que dan 5/10 como regla general se descartan.
+
+**Sigue sin verificar:** número y página exactos en el PDF 2026.01 (arts. 8.5, 8.8, 8.11); penalizaciones; casco en menores; «si te caes se anula» (solo resúmenes secundarios; no ponerlo).
+
+### Cambios necesarios en storyboard/locución
+- Ninguno de contenido: 2 cm, 5 cm, seis criterios y espalda coinciden con lo animado. La locución («frena a dos centímetros», «a cinco») es correcta para adultos.
+- Plano 5: «Roce de piel permitido» no entra en pantalla (fuera de alcance). Si se anima el roce, no mostrar contacto real, según la regla de seguridad.
+- Aviso menor: en el plano 8 el rótulo dice «(zanshin)». Es lícito como traducción cultural, pero no decir «lo dice el reglamento» en copy ni en locución (el reel ya dice «En karate lo llamamos zanshin»).
+- Recomendable, sin bloquear la animación: que alguien abra el PDF 2026.01 para cerrar el número de artículo antes de publicar.
+
+### Fuentes abiertas (7 dic)
+- WKF Kumite Competition Rules 2024 (Karateliitto), abierto (primeros 100.000 caracteres): ya en el banco; ahora con pp. 23-24 verificadas. Para fuentes.md: art. 8.5(4), 8.8, 8.10, 8.12(e) con páginas.
+- DKV 2026 Zusammenfassung Regeln, https://karate.nrw/wp-content/uploads/2026/01/DKV-2026-Zusammenfassung-Regeln.pdf: nueva, merece entrar en fuentes.md (media-alta; confirma 2/5 adultos y 5/10 jóvenes en 2026).
+- Boletín club Hamburg 2026, abierto: pista (media-baja; omite la edad en las cifras 5/10).
+- PDF WKF 2026.01: bloqueado de nuevo, no abierto.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 11</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearObi } from '../../../../animacion/3d/obi3d.js';
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import { crearSempai } from './obi-dia.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 });
+const P = cargarPoses();
+const alumno = new Karateka3D({ cinturon: 'blanco' }); esc.escena.add(alumno.raiz); alumno.colocar(0, 0.3, 0);
+const obi = crearObi(alumno, { color: '#E6DFD2' }); esc.escena.add(obi.raiz);   // blanco roto, como el tramo A
+const sempai = crearSempai(esc, { x: 0.7, z: -1.9, rumbo: -8 });
+window.DURACION = 1.5;
+const cl = (v) => Math.max(0, Math.min(1, v)), ss = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+window.render = (t) => {
+  // saludo: baja 0,15-0,55 s, mantiene, sube 1,0-1,4 s
+  const f = ss((t - 0.15) / 0.4) - ss((t - 1.0) / 0.4);
+  alumno.aplicarPose(mezclar(P['pies-juntos'], P.rei, f)); alumno.cara({ sonrisa: 0.5 }); obi.poner(0);
+  // el sempai asiente al fondo (un cabeceo de 0,35 s) cuando el alumno ya ha saludado
+  const a = Math.sin(cl((t - 0.45) / 0.5) * Math.PI);
+  sempai.aplicarPose(mezclar(P.neutra, P.asentir, a)); sempai.cara({ sonrisa: 0.6 });
+  esc.orbita({ centro: [0.2, 1.25, 0], distancia: 6.4, azimut: 0, elevacion: 4, fov: 28 });
+  esc.dibujar(ctx);
+  overlay.tarjeta(ctx, t, { lineas: ['Guárdalo para', 'tu primer día.'], t0: 0, size: 84, y: 280 });
+};
+</script></body></html>

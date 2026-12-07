@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 09</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import { diagrama2D, COL } from './obi-dia.js';
+const ctx = document.getElementById('c').getContext('2d');
+const D = 2; window.DURACION = D;
+const cl = (v) => Math.max(0, Math.min(1, v)), ease = (x) => x * x * (3 - 2 * x);
+
+window.render = (t) => {
+  diagrama2D.fondo(ctx);
+  const w = ease(cl(t / 0.5));                       // barrido de entrada del diagrama (plano 6: horizontal 0,3 s)
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1080, 1920 * w); ctx.clip();
+  diagrama2D.paso4(ctx, cl((t - 0.4) / 1.5));
+  ctx.restore();
+  overlay.tarjeta(ctx, t, { lineas: ['Ahora al revés.','Y tira.'], t0: 0, size: 84, y: 280 });
+};
+</script></body></html>

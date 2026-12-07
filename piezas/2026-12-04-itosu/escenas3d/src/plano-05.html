@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { iniciar, I, U, pop, bump } from './comun-b.js';
+const { esc, P, ctx } = iniciar({ fondo: { near: 70, far: 160 } });
+const ins = I.crearEdificio('instituto').colocar(-4.6, -4), nor = I.crearEdificio('normal').colocar(4.6, -4);
+esc.escena.add(ins.raiz, nor.raiz);
+const TINTA = '#1A1A1A', ROJO = '#C8102E', PAPEL = '#F4EFE6';
+// ---- pizarra de horario 2D: 3 filas x 2 columnas (instituto | Normal); cada celda = icono de asignatura + silueta golpeando ----
+function silueta(c, x, y, s, g) { // x,y = pies; s = alto en px; g 0..1 golpe
+  c.save(); c.translate(x, y); c.fillStyle = TINTA; c.strokeStyle = TINTA; c.lineCap = 'round'; c.lineJoin = 'round';
+  const u = s / 10;
+  c.lineWidth = u * 1.5; c.beginPath(); c.moveTo(-u * 0.8, -u * 4.6); c.lineTo(-u * 1.4, 0); c.moveTo(u * 0.8, -u * 4.6); c.lineTo(u * 1.4, 0); c.stroke();      // piernas
+  c.beginPath(); c.roundRect(-u * 1.5, -u * 8, u * 3, u * 3.8, u * 0.8); c.fill();                                                                  // torso
+  c.beginPath(); c.arc(0, -u * 8.9, u * 1.05, 0, 7); c.fill();                                                                                       // cabeza
+  c.lineWidth = u * 1.1; c.beginPath(); c.moveTo(-u * 1.1, -u * 7.3); c.lineTo(-u * 1.9, -u * 6.2); c.stroke();                                   // hikite
+  const L = u * (1.4 + 2.6 * g); c.beginPath(); c.moveTo(u * 1.1, -u * 7.3); c.lineTo(u * 1.1 + L, -u * 7.1); c.stroke();                            // tsuki
+  c.beginPath(); c.arc(u * 1.1 + L, -u * 7.1, u * 0.65, 0, 7); c.fill();
+  if (g > 0.85) { c.fillStyle = ROJO; c.beginPath(); c.arc(u * 1.1 + L + u * 1.5, -u * 7.1, u * 0.75, 0, 7); c.fill(); }
+  c.restore();
+}
+function icono(c, k, x, y, s) { // x,y = centro
+  c.save(); c.translate(x, y); c.strokeStyle = TINTA; c.fillStyle = TINTA; c.lineWidth = s * 0.07; c.lineCap = 'round'; c.lineJoin = 'round';
+  if (k === 0) { c.strokeRect(-s * 0.4, -s * 0.3, s * 0.8, s * 0.6); c.beginPath(); c.moveTo(0, -s * 0.3); c.lineTo(0, s * 0.3); c.stroke(); }                 // libro
+  else if (k === 1) { c.beginPath(); c.arc(0, 0, s * 0.35, 0, 7); c.stroke(); c.beginPath(); c.ellipse(0, 0, s * 0.15, s * 0.35, 0, 0, 7); c.moveTo(-s * 0.35, 0); c.lineTo(s * 0.35, 0); c.stroke(); } // mundo
+  else if (k === 2) { c.beginPath(); c.moveTo(-s * 0.4, s * 0.3); c.lineTo(s * 0.4, s * 0.3); c.lineTo(-s * 0.4, -s * 0.3); c.closePath(); c.stroke(); }             // escuadra
+  else if (k === 3) { c.beginPath(); c.moveTo(-s * 0.4, s * 0.3); c.lineTo(s * 0.3, -s * 0.4); c.stroke(); c.beginPath(); c.arc(s * 0.36, -s * 0.44, s * 0.06, 0, 7); c.fill(); } // pincel
+  else if (k === 4) { for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-s * 0.4, -s * 0.25 + i * s * 0.25); c.lineTo(s * 0.4, -s * 0.25 + i * s * 0.25); c.stroke(); c.beginPath(); c.arc(-s * 0.2 + i * s * 0.2, -s * 0.25 + i * s * 0.25, s * 0.07, 0, 7); c.fill(); } } // ábaco
+  else { c.beginPath(); c.moveTo(-s * 0.4, s * 0.1); c.quadraticCurveTo(-s * 0.2, -s * 0.5, 0, s * 0.1); c.quadraticCurveTo(s * 0.2, s * 0.6, s * 0.4, -s * 0.1); c.stroke(); } // ondas
+  c.restore();
+}
+function pizarra(c, f0) { // f0 = fotogramas desde el corte
+  const X = 80, Y = 300, W = 920, H = 930;
+  c.save(); c.fillStyle = '#F7F1E4'; c.strokeStyle = TINTA; c.lineWidth = 12; c.beginPath(); c.roundRect(X, Y, W, H, 24); c.fill(); c.stroke();
+  c.lineWidth = 6; c.beginPath(); c.moveTo(X + W / 2, Y + 20); c.lineTo(X + W / 2, Y + H - 20); c.moveTo(X + 20, Y + 150); c.lineTo(X + W - 20, Y + 150); c.stroke();
+  // cabecera: dos edificios en miniatura
+  for (const [i, nm] of [[0, 'i'], [1, 'n']]) { const cx = X + W / 4 + i * W / 2; c.fillStyle = TINTA; c.fillRect(cx - 70, Y + 62, 140, 66); c.beginPath(); c.moveTo(cx - 84, Y + 62); c.lineTo(cx, Y + 22); c.lineTo(cx + 84, Y + 62); c.closePath(); c.fill();
+    c.fillStyle = '#F7F1E4'; for (let j = 0; j < 3; j++) c.fillRect(cx - 52 + j * 40, Y + 80, 24, 30); if (nm === 'n') { c.fillStyle = '#F7F1E4'; c.beginPath(); c.moveTo(cx - 20, Y + 60); c.lineTo(cx, Y + 44); c.lineTo(cx + 20, Y + 60); c.fill(); } }
+  const ch = (H - 150) / 3, cw = W / 2;
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) {
+    const n = r * 2 + k, a = U.clamp((f0 - 6 - n * 5) / 6, 0, 1); if (a <= 0) continue;
+    const cx = X + k * cw + cw / 2, cy = Y + 150 + r * ch + ch / 2, e = a < 1 ? 0.6 + 0.5 * Math.sin(a * Math.PI * 0.5) : 1;
+    c.save(); c.translate(cx, cy); c.scale(e, e); c.translate(-cx, -cy); c.globalAlpha = Math.min(1, a * 2);
+    icono(c, n, cx - 130, cy - 20, 110);
+    const g = bump(f0 - 6 - n * 5 - 6, 0, 5, 6); silueta(c, cx + 80, cy + ch * 0.34, ch * 0.62, g);
+    c.restore();
+  }
+  c.restore();
+}
+window.DURACION = 105 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  if (f < 60) {
+    ins.entrar(U.clamp(f / 30, 0, 1) || 0.0001, -1, 12); nor.entrar(U.clamp(f / 30, 0, 1) || 0.0001, 1, 12);
+    esc.orbita({ centro: [0, 2.6, -4], distancia: 62 - 4 * f / 60, azimut: 0, elevacion: 5, fov: 32 });
+    esc.dibujar(ctx);
+  } else { // corte: pizarra de horario (2D) sobre papel
+    ctx.fillStyle = PAPEL; ctx.fillRect(0, 0, 1080, 1920); pizarra(ctx, f - 60);
+  }
+  pop(ctx, f, 8, { lineas: ['[r]1905[/r]: instituto y', 'Escuela Normal'], y: 1320, size: 84 });
+};
+</script></body></html>

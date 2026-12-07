@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { Karateka3D } from '../../../../animacion/3d/karateka3d.js';
+import * as I from './itosu.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' });
+const P = cargarPoses(); I.fondoPapel(esc);
+const nin = I.crearNinos(esc, { origen: [0, 0] });
+const maes = I.crearMaestroSilueta(esc);
+const pri = I.crearEdificio('primaria').colocar(0, -4), ins = I.crearEdificio('instituto').colocar(-3.6, -4), nor = I.crearEdificio('normal').colocar(3.6, -4);
+const per = I.crearPergamino10(); const emb = I.crearEmbusen(); const rot = I.crearRotulo();
+const kata = new Karateka3D({ cinturon: 'negro' }); kata.silueta('#1A1A1A');
+for (const o of [pri, ins, nor, per, emb, rot]) esc.escena.add(o.raiz); esc.escena.add(kata.raiz);
+window.DURACION = 6;
+// segmentos de 1 s: 0 niños+maestro, 1 primaria, 2 instituto+normal, 3 maestro+pergamino, 4 embusen+kata, 5 rótulo
+window.render = (t) => {
+  const s = Math.floor(t), f = t - s;
+  for (const o of [nin.grupo, maes.raiz, pri.raiz, ins.raiz, nor.raiz, per.raiz, emb.raiz, rot.raiz, kata.raiz]) o.visible = false;
+  maes.pincel.raiz.visible = false;
+  if (s === 0) { nin.grupo.visible = true; nin.miembros.forEach(k => k.raiz.visible = true); nin.colocar(0, 0).pose(P, 1).destello(1);
+    maes.raiz.visible = true; maes.colocar(-1.7, 1.0, 150).pose(P, 'maestro-manos-atras'); esc.orbita({ centro: [-0.5, 0.8, 0.5], distancia: 13, azimut: 30, elevacion: 5, fov: 30 }); }
+  else if (s === 1) { pri.raiz.visible = true; pri.entrar(1); esc.orbita({ centro: [0, 1.8, -4], distancia: 22, azimut: 0, elevacion: 5, fov: 32 }); }
+  else if (s === 2) { ins.raiz.visible = nor.raiz.visible = true; ins.entrar(1); nor.entrar(1); esc.orbita({ centro: [0, 2.6, -4], distancia: 36, azimut: 0, elevacion: 5, fov: 32 }); }
+  else if (s === 3) { maes.raiz.visible = true; maes.colocar(0, 0, 0).pose(P, 'maestro-pie-escribiendo', { escribir: 1 }); per.raiz.visible = true; per.colocar(0, 2.6, 0.7).abrir(1); esc.orbita({ centro: [0, 1.5, 0], distancia: 11, azimut: 0, elevacion: 4, fov: 30 }); }
+  else if (s === 4) { emb.raiz.visible = true; emb.dibujar(1); kata.raiz.visible = true; kata.colocar(-1.2, 1.7, 0).aplicarPose(P['zenkutsu-dachi']); esc.orbita({ centro: [0, 0, 0.3], distancia: 15, azimut: 0, elevacion: 58, fov: 30 }); }
+  else { rot.raiz.visible = true; rot.colocar(0, 1.8, 0).girar(1); esc.orbita({ centro: [0, 1.0, 0], distancia: 9, azimut: 0, elevacion: 3, fov: 30 }); }
+  esc.dibujar(ctx);
+};
+</script></body></html>

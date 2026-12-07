@@ -1,0 +1,67 @@
+{
+ "nombre": "cierra-chaqueta",
+ "descripcion": "Cerrando el karategi, de pie con la mirada baja: la mano izquierda lleva la solapa izquierda por encima de la derecha (la mano izquierda está arriba, sobre el pecho derecho, la tapa cruza al lado contrario); la mano derecha sujeta la otra solapa un poco más abajo. Izquierda sobre derecha. Sin tela animada: el cruce de la chaqueta ya está modelado. Cabeza inclinada 14°.",
+ "cadera": {},
+ "tronco": {
+  "inclina": 3
+ },
+ "cabeza": {
+  "inclina": 14
+ },
+ "brazoI": {
+  "adelante": 22.8,
+  "abre": 4.5,
+  "gira": -61.4
+ },
+ "brazoD": {
+  "adelante": 13.2,
+  "abre": 18.1,
+  "gira": -58.4
+ },
+ "codoI": 119.3,
+ "codoD": 111.6,
+ "manoI": 0.5,
+ "manoD": 0.5,
+ "medidas": {
+  "tobillo_I": [
+   0.092,
+   0.075,
+   0
+  ],
+  "tobillo_D": [
+   -0.092,
+   0.075,
+   0
+  ],
+  "codo_I": [
+   0.179,
+   1.069,
+   0.108
+  ],
+  "codo_D": [
+   -0.242,
+   1.07,
+   0.062
+  ],
+  "mano_I": [
+   -0.057,
+   1.23,
+   0.181
+  ],
+  "mano_D": [
+   0.014,
+   1.126,
+   0.198
+  ],
+  "punta_D": [
+   -0.092,
+   0,
+   0.185
+  ],
+  "cabeza": [
+   0,
+   1.6,
+   0.078
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 8 · 600-675 (75 f). Pergamino fijo en primer plano; detrás el aula; golpe al unísono en f635 (local 35).
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses } from '../../../../animacion/3d/karateka3d.js';
+import * as I from './itosu.js';
+import { tarjeta } from './comun-c.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' });
+const P = cargarPoses(); I.fondoPapel(esc);
+const nin = I.crearNinos(esc, { origen: [0, 0] });
+const maes = I.crearMaestroSilueta(esc);
+const per = I.crearPergamino10(); esc.escena.add(per.raiz);
+window.DURACION = 75 / 30;
+maes.colocar(-1.7, 1.0, 150).pose(P, 'maestro-manos-atras');
+per.colocar(1.5, 4.5, 1.5, 50); per.raiz.scale.setScalar(0.9);
+window.render = (t) => {
+  const f = t * 30, g = f < 35 ? 0 : f < 43 ? U.prog(f, 35, 43) : 1 - U.prog(f, 46, 56);
+  nin.pose(P, g).destello(g);
+  esc.orbita({ centro: [-0.2, 2.2, 0.3], distancia: 15.5 - 0.7 * (t / 2.5), azimut: 50, elevacion: 5, fov: 30 });
+  esc.dibujar(ctx);
+  tarjeta(ctx, t, 'Defendía el karate escolar', 0.1, { y: 270, size: 76 });
+};
+</script></body></html>

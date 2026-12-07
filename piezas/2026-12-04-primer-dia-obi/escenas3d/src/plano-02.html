@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 2 · chaqueta al revés</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, cargarPoses, overlay, THREE, povCam, alumno3D, crearCinta, solapaInvertida, ROJO, cl } from './tramo-a.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const k = alumno3D(esc), cinta = crearCinta(esc);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+window.DURACION = 2.0;
+window.render = (t) => {
+  k.aplicarPose(P['atar-cinturon']); solapaInvertida(k, true); k.raiz.updateMatrixWorld(true);
+  for (const n of ['cinturon', 'nudo', 'lazo', 'colaI', 'colaD']) k.partes[n].visible = false;
+  const mI = k.punto('manoI'), mD = k.punto('manoD'), sw = Math.sin(t * 6) * 0.006;
+  // cinturón sujeto por los dos puños, pasado por delante de la cintura
+  cinta.poner([mI.clone().add(V(-0.08, 0, 0)), mI, V(-0.09, 0.97, 0.3 + sw), V(0, 0.94, 0.33), V(0.09, 0.97, 0.3 - sw), mD, mD.clone().add(V(0.08, 0, 0))], { rayita: true });
+  povCam(esc, k, { t, baja: 0.1, temblor: 0.6, pos: [0, 1.7, 0.55], mirar: [0, 0.95, 0.12] });
+  esc.dibujar(ctx);
+  overlay.tarjeta(ctx, t, { lineas: 'Chaqueta al revés.', t0: -1, size: 84, y: 280 });
+  // tachado rojo 2D sobre el escote, 0,4 s (t 0,6-1,0 dentro del plano)
+  const p = cl((t - 0.6) / 0.4);
+  if (p > 0) { const c = esc.proyectar(k.punto('pecho').add(V(0, 0.1, 0.02))); const x = c.x, y = c.y;
+    ctx.strokeStyle = ROJO; ctx.lineWidth = 26; ctx.lineCap = 'round';
+    const a = cl(p * 2), b = cl(p * 2 - 1), r = 120;
+    ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x - r + 2 * r * a, y - r + 2 * r * a); ctx.stroke();
+    if (b > 0) { ctx.beginPath(); ctx.moveTo(x + r, y - r); ctx.lineTo(x + r - 2 * r * b, y - r + 2 * r * b); ctx.stroke(); } }
+};
+</script></body></html>

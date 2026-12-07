@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { iniciar, I, U, mezclar, pop, conAsentir, bump } from './comun-b.js';
+const { esc, P, ctx } = iniciar();
+const nin = I.crearNinos(esc, { origen: [0, 0] }).colocar(0, 0, 0);
+const mae = I.crearMaestroSilueta(esc); mae.pincel.raiz.visible = false;
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  const g = f < 45 ? 0 : f < 53 ? (f - 45) / 8 : U.clamp(1 - (f - 53) / 10, 0, 1);
+  nin.pose(P, g).destello(g);
+  const as = f < 50 ? 0 : Math.sin(Math.PI * U.clamp((f - 50) / 14, 0, 1));
+  mae.colocar(1.35, 1.2, 210).pose(P, conAsentir(P, 'maestro-manos-atras', as));
+  esc.orbita({ centro: [0.3, 0.8, 0.5], distancia: 14.6 - 1.0 * f / 90, azimut: -34, elevacion: 5, fov: 30 });
+  esc.dibujar(ctx);
+  pop(ctx, f, 0, { lineas: 'Karate en las aulas', y: 330, size: 92, fijo: true });
+};
+</script></body></html>

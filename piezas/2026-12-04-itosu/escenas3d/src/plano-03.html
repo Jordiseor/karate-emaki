@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { iniciar, I, U, pop } from './comun-b.js';
+const { esc, P, ctx } = iniciar();
+const pri = I.crearEdificio('primaria').colocar(0, -4); esc.escena.add(pri.raiz);
+const mae = I.crearMaestroSilueta(esc); mae.pincel.raiz.visible = false;
+const nin = I.crearNinos(esc, { origen: [0, 0] });
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  if (f < 45) { // frontal de la primaria; el maestro llega a la puerta y entra
+    const w = U.easeInOut(U.clamp(f / 38, 0, 1));
+    nin.visible(false);
+    mae.raiz.visible = f < 40;
+    mae.colocar(-4.2 + 4.2 * w, -0.4 - 2.0 * w, 90 - 90 * w * 0.45).pose(P, 'maestro-manos-atras');
+    esc.orbita({ centro: [0, 1.5, -4], distancia: 27 - 2 * f / 45, azimut: 0, elevacion: 5, fov: 32 });
+  } else { // corte: patio, los niños salen por la puerta
+    const q = U.easeInOut(U.clamp((f - 45) / 28, 0, 1));
+    nin.visible(true); nin.colocar(0, -2.3 + 3.3 * q, 0).pose(P, 0).destello(0);
+    mae.raiz.visible = true; mae.colocar(1.8, 1.0, 205).pose(P, 'maestro-manos-atras');
+    esc.orbita({ centro: [0.5, 0.9, -1.0], distancia: 16.5 - 1.0 * (f - 45) / 45, azimut: -4, elevacion: 5, fov: 30 });
+  }
+  esc.dibujar(ctx);
+  pop(ctx, f, 10, { lineas: ['[r]1901[/r]: escuela', 'primaria de Shuri'], y: 1300, size: 84 });
+};
+</script></body></html>

@@ -14,7 +14,7 @@ window.render = (t) => {
   k.colocar(0, 0, 0); k.aplicarPose(C.kiba(P, f));
   const ups = U.prog(t, 0.8, 1.2);
   k.cara({ cejas: -0.35 * ups, ojos: 0.3 * ups, parpadeo: U.parpadeo(t, [2.2]), mirada: [0, 0] });
-  C.camara(esc, C.CAM.frontal);
+  C.camara(esc, { ...C.CAM.frontal, distancia: 7.8 });
   esc.dibujar(ctx, { vineta: true });
   const a = U.prog(t, 1.0, 1.6);
   for (const n of ['rodillaI', 'rodillaD']) {
@@ -22,6 +22,6 @@ window.render = (t) => {
     C.flecha2D(ctx, r.x + s * 130, r.y, r.x + s * 45, r.y, { grosor: 22, prog: U.easeOut(a) });
   }
   C.tarjeta(ctx, t, ['¿Se te cierran', 'las rodillas?']);
-  if (t > 0.45) C.pequeno(ctx, 'kiba-dachi: postura del jinete', { alfa: U.prog(t, 0.45, 0.7) * (1 - U.prog(t, 2.6, 3.0)) });
+  if (t > 0.45) C.pequeno(ctx, 'kiba-dachi: postura del jinete', { size: 56, margen: 0, alfa: U.prog(t, 0.45, 0.7) * (1 - U.prog(t, 2.6, 3.0)) });
 };
 </script></body></html>

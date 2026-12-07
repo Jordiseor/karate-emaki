@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 7 (f 435-510): gyaku-zuki jodan a 2 cm -> kamae (0,6 s) mirando al rival; ojo rojo con rayos; marcador 0.
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearPareja, crearAreaWKF } from '../../../../animacion/3d/kumite3d.js';
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import * as Q from './punto.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, suelo: 'tatami' }); esc.escena.fog.near = 16; esc.escena.fog.far = 60;
+const P = cargarPoses(), par = crearPareja(esc, { distancia: 1.6 }); crearAreaWKF(esc);
+const { aka, ao } = par;
+window.DURACION = 2.5;
+const FPS = 30, eio = U.easeInOut, pr = (f, a, b) => Math.min(1, Math.max(0, (f - a) / (b - a)));
+par.colocar(1.6); aka.cinturon('rojo'); ao.cabeza?.(0);
+// golpe a 2 cm (alinear mueve a ao) y se anota la posición de ao; después ao vuelve a su sitio de kamae al final no (aka vuelve a kamae, ao se queda)
+const ao0 = { x: ao.base.x, z: ao.base.z, r: ao.base.rumbo };
+aka.aplicarPose(P['gyaku-zuki-jodan']); ao.aplicarPose(P.kamae); window.__d = par.alinear('gyaku-zuki-jodan', { hueco: 0.02 });
+const ao1 = { x: ao.base.x, z: ao.base.z, r: ao.base.rumbo };   // posición a 2 cm; ao retrocede a su sitio de kamae (1,6 m) tras el golpe para enlazar con el plano 8
+const base0 = { x: aka.base.x, z: aka.base.z, r: aka.base.rumbo };
+window.render = (t) => {
+  const f = Math.round(t * FPS);
+  // f0-12: kamae->golpe en 2 cm ya hecho (arranca puesto); f 14-32 vuelve a kamae (0,6 s) ; f32+ guardia quieta
+  const k = eio(pr(f, 14, 32));
+  aka.colocar(base0.x, base0.z, base0.r); aka.aplicarPose(mezclar(P['gyaku-zuki-jodan'], P.kamae, k));
+  { const u = eio(pr(f, 22, 56)); ao.colocar(ao1.x + (ao0.x - ao1.x) * u, ao1.z + (ao0.z - ao1.z) * u, ao0.r); }
+  ao.aplicarPose(P.kamae);
+  // la cabeza de aka sigue mirando a ao: la pose kamae gira la cabeza; se mantiene el rumbo del cuerpo
+  const [x, z] = par.centro(); esc.sombraEn(x, z);
+    esc.orbita({ centro: [0, 1.15, z], distancia: 4.6 + 4.9 * eio(pr(f, 14, 62)), azimut: -90, elevacion: 2, fov: 26 });
+  esc.dibujar(ctx);
+  const h = esc.proyectar(aka.punto('cabeza'));
+  const pO = pr(f, 25, 35);   // f 460 global = local 25
+  Q.ojo(ctx, h.x, Math.max(560, h.y - 230), { tam: 190, p: pO, mirada: [1, 0], rayos: pr(f, 32, 44) });
+  Q.marcador(ctx, { valor: '0', y: 340, p: 1 });
+  overlay.tarjeta(ctx, f / FPS, { lineas: 'Conciencia del rival', t0: 0.05, t1: 99, size: 84, abajo: true });
+};
+</script></body></html>

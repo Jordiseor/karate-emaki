@@ -14,9 +14,9 @@ window.render = (t) => {
   const gesto = { ...base, brazoD: { adelante: 25 * g, abre: 22 * g, gira: 0 }, codoD: 70 * g, manoD: g };
   k.colocar(0, 0, 0); k.aplicarPose(gesto);
   k.cara({ cejas: 0.6 * g, parpadeo: U.parpadeo(t, [2.6]), mirada: [0, -0.2 * g] });
-  C.camara(esc, { ...C.CAM.frontal, distancia: 6.3, centro: [0, 1.15, 0] }, { ...C.CAM.frontal, distancia: 5.9, centro: [0, 1.15, 0] }, U.prog(t, 0, 3.5));
+  C.camara(esc, { ...C.CAM.frontal, distancia: 8.0, centro: [0, 0.9, 0] }, { ...C.CAM.frontal, distancia: 7.6, centro: [0, 0.9, 0] }, U.prog(t, 0, 3.5));
   esc.dibujar(ctx, { vineta: true });
   C.tarjeta(ctx, t, ['Si te molesta,', 'baja menos'], { size: 84 });
-  C.pequeno(ctx, 'Consulta a tu profesor', { alfa: U.prog(t, 0.8, 1.2) });
+  C.pequeno(ctx, 'Consulta a tu profesor', { size: 56, margen: 0, alfa: U.prog(t, 0.8, 1.2) });
 };
 </script></body></html>

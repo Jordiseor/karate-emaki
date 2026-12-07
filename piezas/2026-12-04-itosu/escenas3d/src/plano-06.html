@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { iniciar, I, U, mezclar, pop, maestroColor } from './comun-b.js';
+const { esc, P, ctx } = iniciar();
+const aula = I.crearEdificio('primaria').colocar(5.4, -8); esc.escena.add(aula.raiz);
+const prot = I.crearMaestroSilueta(esc); prot.pincel.raiz.visible = false;
+const otros = ['#2C3140', '#3C3024', '#26382F'].map((col) => { const m = maestroColor(esc, col); m.pincel.raiz.visible = false; return m; });
+const destino = [[-1.7, -0.1], [1.6, -0.3], [0.9, -1.5]], desde = [-7, 7, 4];
+const pt = [0.0, 1.5];
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  const ind = U.easeInOut(U.clamp((f - 28) / 12, 0, 1));
+  const ps = mezclar(P['maestro-manos-atras'], P['sensei-indica'], ind);
+  otros.forEach((m, i) => { const w = U.easeInOut(U.clamp((f - i * 4) / 22, 0, 1)); m.colocar(desde[i] + (destino[i][0] - desde[i]) * w, destino[i][1], 55 + 20 * (1 - w) * (i === 0 ? 1 : -1)).pose(P, ps); });
+  prot.colocar(pt[0], pt[1], 55).pose(P, ps);
+  esc.orbita({ centro: [0.0, 1.0, -0.3], distancia: 19 - 1.0 * f / 75, azimut: 0, elevacion: 4, fov: 30 });
+  esc.dibujar(ctx);
+  pop(ctx, f, 6, { lineas: 'No estaba solo', y: 1300, size: 92 });
+};
+</script></body></html>

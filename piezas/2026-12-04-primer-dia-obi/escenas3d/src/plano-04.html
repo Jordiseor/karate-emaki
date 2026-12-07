@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 4 · llega el sempai</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, cargarPoses, mezclar, overlay, THREE, alumno3D, obiAlumno, crearSempai, solapaInvertida, ROJO, cl } from './tramo-a.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const al = alumno3D(esc), obi = obiAlumno(al, esc), se = crearSempai(esc, { x: 1.6, z: -0.1, rumbo: -25 });
+al.colocar(-0.62, 0.1, 25);
+const suave = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+window.DURACION = 2.0;
+window.render = (t) => {
+  // alumno: neutra, ojos siguen al sempai (cabeza girada hacia su derecha de pantalla)
+  const pa = Object.assign({}, P.neutra, { cabeza: { giro: -18 * suave(t / 0.6), inclina: 0 } });
+  al.aplicarPose(pa); solapaInvertida(al, true); obi.poner(0.45, { t }); al.cara({ sonrisa: 0 });
+  // sempai: entra de x +1,6 a +0,62 (0-0,6 s) y cierra la chaqueta (mezcla 0,4-1,0 s)
+  const e = suave(t / 0.6), f = suave((t - 0.4) / 0.6);
+  se.colocar(1.6 - 0.98 * e, -0.1, -25);
+  se.aplicarPose(mezclar(P.neutra, P['cierra-chaqueta'], f)); se.cara({ sonrisa: 0.4 });
+  esc.orbita({ centro: [0, 1.0, 0], distancia: 7.6, azimut: 0, elevacion: 3, fov: 28 });
+  esc.dibujar(ctx);
+  overlay.tarjeta(ctx, t, { lineas: 'Sempai: el veterano.', t0: -1, size: 84, y: 280 });
+  // flecha roja corta sobre la mano izquierda del sempai (la que cubre la derecha)
+  const a = suave((t - 0.9) / 0.3);
+  if (a > 0) { const p = esc.proyectar(se.punto('manoI')), x = p.x + 150 + 12 * Math.sin(t * 8), y = p.y;
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = ROJO; ctx.fillStyle = ROJO; ctx.lineWidth = 14; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x + 40, y); ctx.lineTo(x - 50, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 100, y); ctx.lineTo(x - 48, y - 34); ctx.lineTo(x - 48, y + 34); ctx.closePath(); ctx.fill(); ctx.restore(); }
+};
+</script></body></html>
