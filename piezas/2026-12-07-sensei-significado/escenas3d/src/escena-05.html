@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import * as S from './sensei.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' }); const P = cargarPoses(); S.fondoPapel(esc);
+const sen = S.crearSensei(esc); const F = (t) => t * 30; const cl = U.prog;
+const CAM = { centro: [0.1, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 };
+// Plano 5 (f234-315, 81 f): 先生 se une y se reduce arriba; sensei asiente
+window.DURACION = 81 / 30;
+window.render = (t) => {
+  const f = F(t); sen.colocar(-2.2, 0, 0);
+  const a = f >= 21 && f <= 36 ? Math.sin((f - 21) / 15 * Math.PI) : 0; // asentir f255-270
+  sen.aplicarPose(mezclar(P.neutra, P.asentir, a)); esc.orbita({ ...CAM, centro: [-1.75, 0.95, 0] }); esc.dibujar(ctx);
+  const q = U.easeInOut ? U.easeInOut(cl(f, 4, 40)) : cl(f, 4, 40), sep = 400 + (300 - 400) * q;
+  const ss = 300 + (130 - 300) * U.prog(f, 16, 52), yy = 800 + (400 - 800) * U.prog(f, 16, 52);
+  const sp = ss / 300; S.palabra(ctx, '先生', 700, yy, ss, { sep: sep * sp, alfa1: 0.35 + 0.65 * q, alfa2: 0.35 + 0.65 * q });
+  overlay.tarjeta(ctx, t, { lineas: 'Hoy: quien enseña', t0: 6 / 30, y: 1250, size: 84, align: 'center', x: 540 });
+};
+</script></body></html>

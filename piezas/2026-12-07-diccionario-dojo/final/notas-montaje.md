@@ -1,0 +1,7 @@
+# Notas de montaje: diccionario-dojo (8 dic 2026)
+- Vídeo: plano-01..11 en corte seco (60+45*7+60+90+105 = 630 f, 21,00 s), 1080x1920, 30 fps, H.264 -preset veryfast, AAC. Comprobados con ffprobe los fotogramas de cada plano (todos coinciden con el plan; no hubo re-render). Miradas inicio, mitad y final: textos legibles. Sin subtítulos añadidos (el texto ya va en los planos). El plano 11 enlaza con el 1 (misma composición de dúo con bocadillos).
+- Voz: Kokoro em_santa (sid 53), 1,3x (f01 a 1,5x para que f02 entrara a tiempo). Wavs en `voz/f01-f11.wav`; texto de voz en `final/locucion-voz.txt`. Locución íntegra, sin recortes de datos. Acaba en 20,51 s; desfase máx. +0,06 s.
+- Audio: fondo propio sintetizado con numpy (`voz/fondo.wav`, cama suave + tic en cada tarjeta), sin música con derechos. -16,3 LUFS, pico real -1,3 dBFS, voz ~17 dB sobre el fondo con voz.
+- Portada: fotograma 0 del plano 1 con caja papel «Diccionario del dōjō» (Poppins Bold 120 px, «dōjō» en rojo) en y 1230-1590; la caja tapa los pies de los personajes.
+- Palabras a vigilar de oído (no puedo escucharlas), grafía fonética en la 3.ª columna de locucion-voz.txt: «Jayime» (hajime; debe sonar ja-yi-me), «Mauate» (mawatte), «Yame» (ia-me), «Yoi» (debe sonar yoi, no «yoy» cortado), «rei» (rrei), «dojo» (doxo, a la española). f01 a 1,5x puede sonar rápida. Si alguna suena mal, solo se regenera ese wav y se remezcla.
+- Fondo/voz sin música de `animacion/musica/` (no se ha usado).

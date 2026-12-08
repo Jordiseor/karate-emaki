@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { Karateka3D, cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import * as A from './alcance.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' }); A.fondoPapel(esc);
+const P = cargarPoses(), k = new Karateka3D({ cinturon: 'naranja' }); A.silueta(k); esc.escena.add(k.raiz);
+const reg = A.crearRegla(esc), pt = A.crearPuntoHombro(esc, k, { lado: 'D', radio: 0.03 });
+const traz = A.crearTrazo(esc);
+window.DURACION = 3;
+// t 0: plano 1 (cenital amplio, hanmi), t 1: plano 4-5 (cerca, tronco girado 30 + trazo + regla), t 2: plano 9 (rotado 14)
+window.render = (t) => {
+  const s = Math.floor(t); k.colocar(0, 0, 90);
+  const base = P['gyaku-zuki-hanmi'];
+  const deg = [0, 30, 14][s];
+  k.aplicarPose(A.girarTorso(base, deg, { cadera: 0.5 }));
+  const h0 = k.punto('hombroD');
+  reg.colocar(h0.x, h0.z - 0.0).mostrar(1).iluminar(s === 1 ? 0.10 : null);
+  pt.actualizar(0, 1);
+  const f = (q) => { k.aplicarPose(A.girarTorso(base, 30 * q, { cadera: 0.5 })); return k.punto('hombroD').clone(); };
+  const fin = deg; if (s === 1) traz.dibujar(f, 1); else traz.dibujar(f, 0);
+  k.aplicarPose(A.girarTorso(base, deg, { cadera: 0.5 }));
+  A.cenital(esc, s === 0 ? { centro: [0.1, 0], altura: 5.2, fov: 26 } : { centro: [h0.x + 0.15, h0.z], altura: 2.6, fov: 26 });
+  esc.dibujar(ctx);
+  A.rotuloModelo(ctx, 1);
+  if (s === 1) { const q = esc.proyectar(reg.punto(0.10)); A.cifra(ctx, q.x, q.y + 120, '30° ≈ 10 cm', 84);
+    const c = esc.proyectar(new esc.THREE.Vector3(h0.x, 0, h0.z)); A.arco2D(ctx, { cx: c.x, cy: c.y, r: 160, desde: 0, hasta: -30, p: 1, texto: '30°', tx: c.x + 220, ty: c.y - 90 }); }
+};
+</script></body></html>

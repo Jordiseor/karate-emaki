@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import * as S from './sensei.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' }); const P = cargarPoses(); S.fondoPapel(esc);
+const sen = S.crearSensei(esc); const F = (t) => t * 30; const cl = U.prog;
+const CAM = { centro: [0.1, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 };
+// Plano 7 (f390-465, 75 f): 先輩 / 先生 unidos por trazo rojo
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = F(t); sen.raiz.visible = false; esc.orbita(CAM); esc.dibujar(ctx);
+  S.sempai(ctx, 540, 640, 260, cl(f, 5, 35));
+  S.palabra(ctx, '先生', 540, 1000, 200, { p: cl(f, 18, 40) });
+  S.trazoRojo(ctx, [540 - 130, 745], [540 - 100, 920], cl(f, 40, 65), { curva: -170, grosor: 16 });
+  overlay.tarjeta(ctx, t, { lineas: 'Sempai: llegó antes', t0: 14 / 30, y: 1250, size: 84, align: 'center', x: 540 });
+};
+</script></body></html>

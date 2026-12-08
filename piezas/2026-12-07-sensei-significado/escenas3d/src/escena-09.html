@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { overlay } from "../../../../animacion/3d/overlay2d.js";
+import * as S from "./sensei.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5, fondo: "degradado" }); const P = cargarPoses(); S.fondoPapel(esc);
+const T = (t, a, b) => U.prog(t, a, b);
+const al = S.crearAlumnos(esc, { cinturones: ["verde","blanco","naranja","amarillo"], origen: [1.7, 0] }); al.fila(3); al.todos(P["pies-juntos"]);
+window.DURACION = 2.0;
+window.render = (t) => {
+  const u = U.easeInOut(T(t, 0, 1.0)), x = -3.4 + (-0.6 + 3.4) * u;
+  const k = mezclar(P.kamae, P["pies-juntos"], U.easeInOut(T(t, 0.7, 1.1)));
+  al.colocar(2, x, 0, 90); al.pose(2, k, { ancla: undefined });
+  al.pose(0, P["pies-juntos"]); al.pose(1, P["pies-juntos"]);
+  esc.orbita({ centro: [0.6, 0.95, 0], distancia: 12, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  const a = esc.proyectar(al.k[2].punto("pecho")), b = esc.proyectar(al.k[1].punto("pecho"));
+  S.flechaRoja(ctx, [a.x + 90, a.y - 60], [b.x - 40, b.y - 60], T(t, 0.95, 1.65));
+  overlay.tarjeta(ctx, t, { lineas: ["Depende de", "quién entró"], t0: 0.2, t1: 99, abajo: true });
+};
+</script></body></html>

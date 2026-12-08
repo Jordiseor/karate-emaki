@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { montar, A, tarjeta, flechaArco, mezclar, ease, cl } from './tramo-a.js';
+const { ctx, esc, P, k } = montar();
+window.DURACION = 2.5; // 75 fotogramas
+const H = P['gyaku-zuki-hanmi'], T = P['tiron-cadera'], J = P['gyaku-zuki-jodan'];
+const pose = (f) => {
+  const a = ease((f - 0) / 24), b = ease((f - 34) / 26);
+  const m1 = mezclar(H, T, { piernas: 0, brazos: a, tronco: a, cabeza: a });
+  const m = mezclar(m1, J, { piernas: 0, brazos: b, tronco: b, cabeza: b });
+  m.cadera = Object.assign({}, m.cadera, { giro: 45 * (1 - a) }); m.piernasFijas = true; return m;
+};
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  k.colocar(0, 0, 90); k.aplicarPose(pose(f));
+  A.cenital(esc, { centro: [0.1, 0], altura: 5.2, fov: 26 });
+  esc.dibujar(ctx); A.rotuloModelo(ctx, 1);
+  const c = esc.proyectar(k.punto('cadera'));
+  flechaArco(ctx, c.x, c.y, 200, 200, 20, cl((f - 6) / 24) * (f < 60 ? 1 : 1));
+  tarjeta(ctx, f, 0, ['Gyaku-zuki:', 'brazo contrario'], 1400, 88);
+};
+</script></body></html>

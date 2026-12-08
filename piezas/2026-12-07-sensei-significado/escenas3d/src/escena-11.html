@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { overlay } from "../../../../animacion/3d/overlay2d.js";
+import * as S from "./sensei.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5, fondo: "degradado" }); const P = cargarPoses(); S.fondoPapel(esc);
+const T = (t, a, b) => U.prog(t, a, b);
+const sen = S.crearSensei(esc); sen.colocar(0, 0, 0);
+window.DURACION = 2.5;
+window.render = (t) => {
+  const s = t - 0.2, f = s < 0 || s > 0.35 ? 0 : Math.sin(Math.PI * s / 0.35);
+  sen.aplicarPose(mezclar(P.neutra, P.asentir, f)); sen.cara({ sonrisa: 0.6 * T(t, 0, 0.4), parpadeo: U.parpadeo(t, [1.4], 0.3) });
+  esc.orbita({ centro: [0, 1.2, 0], distancia: 4.2, azimut: 0, elevacion: 2, fov: 26 });
+  esc.dibujar(ctx);
+  overlay.tarjeta(ctx, t, { lineas: ["¿Quién fue tu", "primer sempai?"], t0: 0.5, t1: 99, abajo: true });
+};
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { montar, A, tarjeta, ease, cl } from './tramo-a.js';
+const { ctx, esc, P, k } = montar();
+window.DURACION = 2.5; // 75 fotogramas
+const base = P['tiron-cadera'];
+const reg = A.crearRegla(esc), pt = A.crearPuntoHombro(esc, k, { lado: 'D', radio: 0.02 }), traz = A.crearTrazo(esc, { n: 36, grosor: 0.03 });
+const poseG = (g) => A.girarTorso(base, g, { cadera: 0.5 });
+k.colocar(0, 0, 90); k.aplicarPose(poseG(0)); const h0 = k.punto('hombroD').clone();
+reg.colocar(h0.x, h0.z).mostrar(1);
+const fT = (s) => { k.colocar(0, 0, 90); k.aplicarPose(poseG(30 * s)); return k.punto('hombroD').clone(); };
+window.render = (t) => {
+  const f = Math.round(t * 30), q = ease((f - 8) / 52);
+  k.colocar(0, 0, 90); k.aplicarPose(poseG(30 * q));
+  traz.dibujar(fT, q); k.colocar(0, 0, 90); k.aplicarPose(poseG(30 * q));
+  pt.actualizar((f - 62) / 12, 1);
+  const z = ease(f / 60), alt = 5.2 + (3.0 - 5.2) * z, cx = 0.1 + (h0.x + 0.12 - 0.1) * z, cz = h0.z * z;
+  A.cenital(esc, { centro: [cx, cz], altura: alt, fov: 26 });
+  esc.dibujar(ctx); A.rotuloModelo(ctx, 1);
+  tarjeta(ctx, f, 0, ['Hombros 40 cm', '(modelo)'], 1400, 88);
+};
+</script></body></html>

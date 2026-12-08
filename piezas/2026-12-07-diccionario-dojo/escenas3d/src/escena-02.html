@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 2</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { crearFila } from "../../../../animacion/3d/historia3d.js";
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from "./diccionario.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const s = crearSensei(esc, { rumbo: 20 }), a = crearAlumnoBlanco(esc);
+window.DURACION = 1.5; // 45 fotogramas
+window.render = (t) => {
+  const f = t * 30 + 60;
+  s.aplicarPose(P.yoi); a.aplicarPose(P.neutra);
+  s.cara({ sonrisa: 0.35, cejas: 0.1, parpadeo: U.parpadeo(t, [0.9]) });
+  esc.orbita({ ...CAM.sensei, centro: [-0.9, 1.2, 0] }); esc.dibujar(ctx);
+  bocadillo(ctx, U.prog(f, 62, 71), { cx: 540, cy: 485, w: 520, h: 110, colaX: 520, colaY: 560, vacio: 1 });
+  tarjetaDic(ctx, U.prog(f, 62, 71), { modo: "sensei", orden: "Yoi", traduccion: "preparados", y: 330 });
+};
+</script></body></html>

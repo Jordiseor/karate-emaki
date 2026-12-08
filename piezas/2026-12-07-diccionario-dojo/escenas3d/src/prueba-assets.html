@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba assets diccionario</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearFila } from '../../../../animacion/3d/historia3d.js';
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from './diccionario.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const s = crearSensei(esc), a = crearAlumnoBlanco(esc);
+window.DURACION = 1;
+// t = 0 plano 1 (dúo) · 1 plano 2 (sensei + tarjeta) · 2 plano 3 (alumno ¿yo?) · 3 plano 11 (cierre)
+window.render = (t) => {
+  const i = Math.round(t);
+  s.aplicarPose(i === 0 ? P['sensei-indica'] : P.yoi); a.aplicarPose(i === 2 ? mezclar(P.neutra, P['encoge-hombros'], 1) : P.neutra);
+  if (i === 2) a.cara({ cejas: 0.5, sonrisa: 0.15, torcida: 0.4 });
+  esc.orbita(i === 0 || i === 3 ? CAM.duo : i === 1 ? CAM.sensei : CAM.alumno); esc.dibujar(ctx);
+  if (i === 0) { bocadillo(ctx, 1, { cx: 300, cy: 600, w: 400, h: 150, colaX: 330, colaY: 720, vacio: 1 }); bocadillo(ctx, 1, { cx: 780, cy: 600, w: 400, h: 150, colaX: 750, colaY: 720, vacio: 1 }); tarjetaDic(ctx, 1, { lineas: ['Sensei dice…', 'tú oyes…'], y: 380 }); }
+  if (i === 1) { bocadillo(ctx, 1, { cx: 540, cy: 500, w: 520, h: 140, colaX: 540, colaY: 560, vacio: 1 }); tarjetaDic(ctx, 1, { modo: 'sensei', orden: 'Yoi', traduccion: 'preparados', y: 330 }); }
+  if (i === 2) tarjetaDic(ctx, 1, { modo: 'tu', oyes: '¿yo?', y: 380 });
+  if (i === 3) tarjetaDic(ctx, 1, { lineas: ['Cada dōjō', 'lo dice distinto'], y: 380 });
+};
+</script></body></html>

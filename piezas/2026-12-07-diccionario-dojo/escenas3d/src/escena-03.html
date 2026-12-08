@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { crearFila } from "../../../../animacion/3d/historia3d.js";
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from "./diccionario.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const a = crearAlumnoBlanco(esc), s = crearSensei(esc);
+window.DURACION = 1.5; // 45 fotogramas
+window.render = (t) => {
+  const f = t * 30 + 105;
+  s.aplicarPose(P.yoi);
+  const m = U.easeBack(U.prog(f, 108, 120)) * (1 - U.prog(f, 140, 150) * 0.0);
+  const pose = mezclar(P.neutra, P["encoge-hombros"], U.clamp(m, 0, 1));
+  const giro = 25 * Math.sin(U.prog(f, 112, 142) * Math.PI * 2);
+  a.aplicarPose({ ...pose, cabeza: { ...(pose.cabeza || {}), giro } });
+  a.cara({ cejas: 0.5, sonrisa: 0.15, torcida: 0.4, parpadeo: U.parpadeo(t, [1.1]) });
+  esc.orbita(CAM.alumno); esc.dibujar(ctx);
+  tarjetaDic(ctx, U.prog(f, 108, 117), { modo: "tu", oyes: "¿yo?", y: 380 });
+};
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Diccionario - plano 07</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearFila } from '../../../../animacion/3d/historia3d.js';
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from './diccionario.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+esc.escena.fog.near = 12; esc.escena.fog.far = 45;
+const F = (t) => Math.round(t * 30); // fotograma local del plano
+window.DURACION = 1.5; // 45 fotogramas
+const s = crearSensei(esc), a = crearAlumnoBlanco(esc);
+window.render = (t) => {
+  const f = F(t);
+  s.aplicarPose(P.yoi);
+  const e = U.easeOut(U.prog(f, 8, 14)) * 0.5, vuelta = U.easeInOut(U.prog(f, 34, 45)) * 0.15;
+  a.aplicarPose(mezclar(P.yoi, P['tropiezo-atras'], Math.max(0, e - vuelta)));
+  a.cara({ sonrisa: 0.5, cejas: 0.6, parpadeo: U.parpadeo(t, [1.2]) });
+  esc.orbita(CAM.alumno); esc.dibujar(ctx);
+  tarjetaDic(ctx, U.prog(t, 3 / 30, 3 / 30 + 0.3), { modo: 'tu', oyes: '¡un último!', y: 380 });
+};
+</script></body></html>

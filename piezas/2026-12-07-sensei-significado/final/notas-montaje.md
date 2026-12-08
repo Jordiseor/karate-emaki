@@ -1,0 +1,8 @@
+# Notas de montaje: sensei-significado (8 dic 2026)
+- Vídeo: planos 01-11 en corte seco (60+66+54+54+81+75+75+75+60+75+75 = 750 fotogramas, 25,0 s), comprobados con ffprobe (cuadran con plan.md, sin re-render), 1080x1920, 30 fps, H.264 CRF 18 -preset veryfast, yuv420p, faststart. Texto ya en los planos; sin subtítulos quemados. Vistos inicio, mitad (12,5 s) y 24,6 s: se leen.
+- Voz: Kokoro em_santa (sid 53), sherpa-onnx, velocidades 1,1-1,45 (f05 1,4; f02 1,2; f01/f09 1,3; f07/f08 1,3; f06/f10 1,25; resto 1,1-1,15). Entradas = inicio del plano + 0,06 s. Voz acaba en 24,14 s. Sin frases ni datos recortados. Wavs en `voz/f01-f11.wav`; grafía para la voz: «kojai» por kōhai (la h española es muda).
+- Audio propio sintetizado (`voz/fondo.wav`, numpy, sin derechos, sin `animacion/musica/`): cama suave que se apaga a 24 s, ticks al separar/unir/enlazar y en la fila, soplo de pincel en los kanji. Ducking sidechain de voz.py (fondo -9,5 dB en tramos con voz; voz 11 dB sobre el fondo: algo justo, bajar el fondo si Jorge lo nota).
+- Nivel: -16,0 LUFS integrados, pico real -1,4 dBFS, AAC 192 kbps 48 kHz.
+- Portada: fotograma 0 (plano 1, interrogación roja) con banda de papel y título «SENSEI / ¿Nacido antes?» (130 y 112 px, Inter ExtraBold, tinta) dentro de la zona segura (y 1310-1570). El borde de la banda se nota un poco.
+- Palabras a vigilar de oído (no puedo escuchar): «sensei» (sen-sei), «sempai», «kojai» (debe sonar kō-hai, con h aspirada suave), «Sen:» / «Sei:» sueltas, «Literalmente», ritmo rápido en f05 (1,4x).
+- Crédito de voz: Kokoro-82M + sherpa-onnx, Apache 2.0, sin atribución obligatoria. Extra: `final/reel-sin-voz.mp4` (solo fondo).

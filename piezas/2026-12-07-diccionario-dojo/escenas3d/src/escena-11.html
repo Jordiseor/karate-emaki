@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 11</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearSensei, crearAlumnoBlanco, bocadillo, tarjetaDic } from './diccionario.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const s = crearSensei(esc), a = crearAlumnoBlanco(esc);
+const cam = { centro: [0, 1.3, 0], distancia: 6.9, azimut: 0, elevacion: 3, fov: 42 }; // mismo reencuadre de duo que el plano 1
+window.DURACION = 3.5; // 105 fotogramas (plano 11: f525-630)
+// Cierre: de frente y sonrientes; en los últimos fotogramas vuelven a la pose y tarjeta del f0 del plano 1 (bucle)
+window.render = (t) => {
+  const f = t * 30;
+  const vuelta = U.easeInOut(U.prog(f, 72, 92));
+  s.aplicarPose(mezclar(P['pies-juntos'], P['sensei-indica'], vuelta)); a.aplicarPose(P.neutra);
+  s.cara({ sonrisa: 0.55 - 0.25 * vuelta, cejas: 0.2 - 0.1 * vuelta, parpadeo: U.parpadeo(t, [1.0, 2.6]) });
+  a.cara({ sonrisa: 0.5 - 0.3 * vuelta, parpadeo: U.parpadeo(t, [0.6, 2.9]) });
+  esc.orbita(cam); esc.dibujar(ctx);
+  const hs = esc.proyectar(s.punto('cabeza')), ha = esc.proyectar(a.punto('cabeza'));
+  const pb = U.prog(f, 14, 23);
+  bocadillo(ctx, pb, { cx: Math.max(190, hs.x - 20), cy: 650, w: 340, h: 120, colaX: hs.x, colaY: hs.y - 110, vacio: 1 });
+  bocadillo(ctx, U.prog(f, 18, 27), { cx: Math.min(890, ha.x + 20), cy: 650, w: 340, h: 120, colaX: ha.x, colaY: ha.y - 110, vacio: 1 });
+  if (f < 96) tarjetaDic(ctx, U.prog(f, 3, 12), { lineas: ['Cada dōjō', 'lo dice distinto'], y: 380 });
+  else tarjetaDic(ctx, 1, { lineas: ['Sensei dice…', 'tú oyes…'], y: 380 });
+};
+</script></body></html>

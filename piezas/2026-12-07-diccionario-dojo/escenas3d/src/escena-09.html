@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 9</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar, espejo } from '../../../../animacion/3d/karateka3d.js';
+import { crearFila } from '../../../../animacion/3d/historia3d.js';
+import { CARAS } from '../../../../animacion/3d/logo3d.js';
+import { crearAlumnoBlanco, CAM, tarjetaDic } from './diccionario.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+esc.escena.fog.near = 12; esc.escena.fog.far = 45;
+const fila = crearFila(esc, { n: 4, columnas: 2, separacion: [1.5, 1.5], origen: [-0.3, -1.9], rumbo: 90, sombrasHasta: 1 });
+const a = crearAlumnoBlanco(esc, { x: 0.9, z: 0, rumbo: -90 });
+const SIGNO = Number(new URLSearchParams(location.search).get('s') || 1);
+const base = fila.miembros.map((k) => ({ x: k.base.x, z: k.base.z }));
+window.DURACION = 2; // 60 fotogramas
+// t local en s; el plano 9 empieza en f375
+window.render = (t) => {
+  const f = t * 30;
+  const g = U.easeInOut(U.prog(f, 4, 34));            // la fila gira 180 grados (mawatte): kamae -> kata-giro -> kamae
+  const m = Math.sin(Math.PI * g);
+  fila.miembros.forEach((k, i) => { const q = base[i]; k.colocar(q.x, q.z, 90 + 180 * U.easeInOut(U.prog(f, 4 + i, 34 + i)));
+    k.aplicarPose(mezclar(P.kamae, P['kata-giro'], U.clamp(m * (1 - 0.05 * i)))); });
+  // alumno: espejo de la pose de la fila, de cara a la pared, mira de reojo a cámara
+  const pa = espejo(P.kamae);
+  const dudar = U.easeOut(U.prog(f, 22, 40));
+  a.aplicarPose({ ...pa, cabeza: { giro: SIGNO * 55 * dudar, inclina: 0, ladeo: 0 } });
+  a.cara({ ...CARAS.deReojo, parpadeo: U.parpadeo(t, [1.3]), cejas: 0.4 * dudar - 0.3 * (1 - dudar), sonrisa: 0.15 });
+  esc.orbita(CAM.fila); esc.dibujar(ctx);
+  tarjetaDic(ctx, U.prog(f, 3, 12), { modo: 'tu', oyes: '¿hacia dónde?', y: 380 });
+};
+</script></body></html>

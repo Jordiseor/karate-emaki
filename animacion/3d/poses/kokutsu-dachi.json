@@ -1,0 +1,117 @@
+{
+ "nombre": "kokutsu-dachi",
+ "descripcion": "Hidari kokutsu-dachi (pie izquierdo delante): pie delantero al frente, pie trasero (derecho) a 90° y plano, en línea, separación ≈ 0,8 m entre tobillos; peso sobre todo atrás (pierna trasera muy flexionada con la rodilla sobre los dedos del pie, algo abierta; pierna delantera ligeramente flexionada, rodilla algo rodada hacia fuera); cadera a 45°, tronco vertical (giro +20° respecto a la cadera), puños en hikite. Vista de perfil: k.colocar(0,0,90). Mezclable con kokutsu-dachi-rodilla-cerrada.",
+ "cadera": {
+  "giro": -45
+ },
+ "tronco": {
+  "giro": 20
+ },
+ "cabeza": {
+  "giro": -10
+ },
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": 94
+ },
+ "munecaD": {
+  "gira": 94
+ },
+ "piernaI": {
+  "adelante": 28.4,
+  "abre": 28.3,
+  "gira": 50.7
+ },
+ "rodillaI": 5.1,
+ "tobilloI": {
+  "flex": -35.4,
+  "ladeo": 6.3,
+  "gira": -10.7
+ },
+ "piernaD": {
+  "adelante": -0.7,
+  "abre": 44.2,
+  "gira": 73.7
+ },
+ "rodillaD": 65.3,
+ "tobilloD": {
+  "flex": 22.4,
+  "ladeo": -12,
+  "gira": -33.2
+ },
+ "brazoI": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "brazoD": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "codoD": 115,
+ "codoI": 115,
+ "medidas": {
+  "tobillo_I": [
+   0.089,
+   0.083,
+   0.554
+  ],
+  "tobillo_D": [
+   -0.091,
+   0.075,
+   -0.25
+  ],
+  "rodilla_I": [
+   0.081,
+   0.422,
+   0.324
+  ],
+  "rodilla_D": [
+   -0.265,
+   0.446,
+   -0.27
+  ],
+  "punta_I": [
+   0.089,
+   0.003,
+   0.737
+  ],
+  "talon_I": [
+   0.089,
+   0.01,
+   0.494
+  ],
+  "punta_D": [
+   -0.276,
+   0,
+   -0.25
+  ],
+  "talon_D": [
+   -0.033,
+   0,
+   -0.25
+  ],
+  "cadera": [
+   0,
+   0.8,
+   0
+  ],
+  "cdm": [
+   -0.009,
+   0.852,
+   0.006
+  ],
+  "cabeza": [
+   0,
+   1.454,
+   0
+  ],
+  "base": 0.9871363820330408,
+  "espinillaI": 34.21723207056197,
+  "espinillaD": 25.269208409354352,
+  "troncoVertical": 0,
+  "alturaCadera": 0.7997017785757027
+ }
+}

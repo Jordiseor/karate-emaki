@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { overlay } from '../../../../animacion/3d/overlay2d.js';
+import * as H2 from '../../../../animacion/3d/historia2d.js';
+import * as S from './sensei.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' }); const P = cargarPoses(); S.fondoPapel(esc);
+const sen = S.crearSensei(esc);
+const F = 30, cam = (d = 7) => esc.orbita({ centro: [0.1, 0.95, 0], distancia: d, azimut: 0, elevacion: 3, fov: 26 });
+window.DURACION = 60/F;
+window.render = (t) => {
+  const f = t*F;
+  sen.colocar(0, 0, 25).aplicarPose(mezclar(P.neutra, P['sensei-indica'], U.easeOut(U.prog(f, 0, 6))));
+  cam(7 - 0.6 * U.easeInOut(U.prog(f, 0, 60)));
+  esc.dibujar(ctx);
+  S.interrogacion(ctx, t, 540, 420, 260);
+  overlay.tarjeta(ctx, t, { lineas: ['¿Qué significa', 'sensei?'], size: 84, abajo: true, t0: -1 });
+};
+</script></body></html>

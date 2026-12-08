@@ -5,3 +5,5 @@
 - Audio: fondo propio sintetizado con numpy (`voz/fondo.wav`, cama suave + ticks + «zas» de tela a 7,5 s), sin música con derechos. -16,1 LUFS, pico real -1,3 dBFS, voz ~26 dB sobre el fondo en tramos con voz.
 - Portada: fotograma 0 (gancho «POV: primer día con cinturón.»), 1080x1920.
 - Palabras a vigilar de oído (no puedo escucharlas): «sempai» (debe sonar sem-pai), «cinturón» en f01 a 1,4x, ritmo rápido de f01/última; f07 entra 0,5 s tarde (13,07 s en vez de 12,5). «obi» y «POV» no se pronuncian (POV solo en tarjeta).
+- Portada v2: plano 5 (alumno entero, cinturón visible, cara de asombro) a 1080x1920 sin reescalar, con caja papel y «POV: primer día con cinturón» (Poppins Bold 108 px, «primer día» en rojo) en y 1170-1550. reel.mp4 intacto.
+- La anterior (fotograma 0 cenital) queda como `portada-v1.png`.

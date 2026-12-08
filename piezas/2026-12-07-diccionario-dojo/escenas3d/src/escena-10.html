@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 10</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearSensei, crearAlumnoBlanco, CAM, tarjetaDic } from './diccionario.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const s = crearSensei(esc, { x: -0.6, rumbo: 0 }), a = crearAlumnoBlanco(esc, { x: 0.6, rumbo: 0 });
+window.DURACION = 3; // 90 fotogramas (plano 10: f435-525)
+// local: saludo f15-30, pausa f30-60 (medio segundo inclinados), vuelta f60-75
+const inc = (f, d = 0) => U.easeInOut(U.prog(f - d, 15, 30)) * (1 - U.easeInOut(U.prog(f - d, 60, 75)));
+window.render = (t) => {
+  const f = t * 30;
+  s.aplicarPose(mezclar(P['pies-juntos'], P.rei, inc(f)));
+  a.aplicarPose(mezclar(P['pies-juntos'], P.rei, inc(f, 3)));
+  const fin = U.prog(f, 70, 80);
+  s.cara({ sonrisa: 0.35 + 0.35 * fin, cejas: 0.1 + 0.3 * fin, parpadeo: U.parpadeo(t, [0.4, 2.4]) });
+  a.cara({ sonrisa: 0.3 + 0.2 * fin, parpadeo: U.parpadeo(t, [0.9, 2.6]) });
+  esc.orbita(CAM.pareja); esc.dibujar(ctx);
+  tarjetaDic(ctx, U.prog(f, 3, 12), { modo: 'sensei', orden: 'Rei', traduccion: 'saludo. ¡Bien!', y: 380 });
+};
+</script></body></html>

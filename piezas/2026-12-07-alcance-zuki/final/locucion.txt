@@ -1,0 +1,12 @@
+0.0 | ¿Cuánto avanza tu hombro? | ¿Cuánto avanza tu hombro al girar la cadera?
+3.0 | Oi-zuki: mismo lado, con paso | Oi-suki: paso, y brazo del mismo lado.
+5.5 | Gyaku-zuki: brazo contrario | Guiaku-suki: brazo contrario, y la cadera gira.
+8.0 | Hombros 40 cm (modelo) | Al girar, el hombro se adelanta.
+10.5 | 30° ≈ 10 cm | Hombros de cuarenta: a treinta grados, diez centímetros.
+13.5 | 45° ≈ 14 cm | A cuarenta y cinco, catorce.
+15.5 | 60° ≈ 17 cm | A sesenta, diecisiete.
+17.5 | Modelo simplificado, no medición | Ojo: es un cálculo orientativo, no una medición.
+20.0 | Sin cadera: ~14° | Sin cadera, el cuerpo gira unos catorce grados.
+23.0 | Con cadera: 65–75° | Con cadera, de sesenta y cinco a setenta y cinco.
+25.5 | Mídelo con tu compañero | Tu alcance real depende de ti. Mídelo, con control.
+28.5 | ¿Cuál te llega más? | ¿Cuál te llega más?

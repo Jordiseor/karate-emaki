@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { overlay } from "../../../../animacion/3d/overlay2d.js";
+import * as S from "./sensei.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5, fondo: "degradado" }); const P = cargarPoses(); S.fondoPapel(esc);
+const T = (t, a, b) => U.prog(t, a, b);
+const al = S.crearAlumnos(esc, { cinturones: ["verde","blanco","naranja","amarillo"], origen: [1.7, 0] }); al.fila(2); al.todos(P["pies-juntos"]);
+window.DURACION = 2.5;
+window.render = (t) => {
+  const g = U.easeInOut(T(t, 0.3, 0.9)); al.colocar(1, 0.55, 0, 90 - 60 * g); al.pose(1, P["pies-juntos"]); al.k[1].cara({ mirada: [-0.6 * g, 0], sonrisa: 0.3 * g });
+  al.pose(0, P["pies-juntos"]);
+  esc.orbita({ centro: [1.1, 0.95, 0], distancia: 10, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  const h = esc.proyectar(al.k[1].punto("cabeza"));
+  S.kohai(ctx, h.x, Math.max(h.y - 330, 440), 220, T(t, 0.5, 1.7));
+  overlay.tarjeta(ctx, t, { lineas: ["Kōhai:", "llegó después"], t0: 0.25, t1: 99, abajo: true });
+};
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 4</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { crearFila } from "../../../../animacion/3d/historia3d.js";
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from "./diccionario.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const s = crearSensei(esc, { x: -1.75, z: 0.2, rumbo: 90 });
+const fila = crearFila(esc, { n: 4, columnas: 4, separacion: [0.9, 1.1], origen: [0, -2.4], cinturon: "blanco", sombrasHasta: 1 });
+esc.escena.fog.near = 12; esc.escena.fog.far = 45;
+window.DURACION = 1.5; // 45 fotogramas
+window.render = (t) => {
+  const f = t * 30 + 150;
+  s.aplicarPose(mezclar(P.yoi, P["sensei-indica"], U.easeOut(U.prog(f, 150, 162))));
+  s.cara({ sonrisa: 0.35, cejas: 0.1, parpadeo: U.parpadeo(t, [1.0]) });
+  fila.pose(P, (i) => mezclar(P.yoi, P.kamae, U.easeOut(U.prog(f, 150 + i * 2, 162 + i * 2))));
+  esc.orbita({ centro: [-0.35, 1.0, -1.5], distancia: 16, azimut: 0, elevacion: 5, fov: 30 }); esc.dibujar(ctx);
+  tarjetaDic(ctx, U.prog(f, 152, 161), { modo: "sensei", orden: "Hajime", traduccion: "empezad", y: 360 });
+};
+</script></body></html>

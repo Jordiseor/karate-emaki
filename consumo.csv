@@ -332,3 +332,27 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-07,editor,2026-12-04-primer-dia-obi (montaje),sonnet,35343,11,3.2
 2026-12-07,sensei,producción 7 dic (buzón + reparto + 6 hojas + revisión final + métricas + oficina + cierre),opus,160000,75,125.0
 2026-12-07,marketing,copys punto-zanshin + itosu + kiba-dachi,haiku,47983,10,1.1
+2026-12-08,guionista,2026-12-07-campeonato-1957 (storyboard),sonnet,43869,13,1.2
+2026-12-08,guionista,2026-12-07-kokutsu-dachi (storyboard),sonnet,35520,11,1.0
+2026-12-08,guionista,2026-12-07-primer-entreno-ano (storyboard),sonnet,33678,11,1.0
+2026-12-08,animador,2026-12-07-alcance-zuki (jefe),sonnet,70520,15,2.5
+2026-12-08,animador,2026-12-07-sensei-significado (jefe),sonnet,65632,14,2.0
+2026-12-08,animador,2026-12-07-diccionario-dojo (jefe),sonnet,67346,15,1.7
+2026-12-08,editor,2026-12-04-primer-dia-obi (portada nueva),sonnet,23709,6,0.4
+2026-12-08,animador,2026-12-07-alcance-zuki (tramo A planos 1-4),sonnet,76150,34,8.9
+2026-12-08,animador,2026-12-07-alcance-zuki (tramo B planos 5-8),sonnet,57096,18,6.3
+2026-12-08,animador,2026-12-07-alcance-zuki (tramo C planos 9-12),sonnet,60674,21,5.5
+2026-12-08,modelador-3d,poses kokutsu-dachi (2),sonnet,73501,12,2.9
+2026-12-08,animador,2026-12-07-sensei-significado (tramo A planos 1-4),sonnet,52709,21,4.0
+2026-12-08,animador,2026-12-07-sensei-significado (tramo B planos 5-7),sonnet,51839,23,4.1
+2026-12-08,animador,2026-12-07-sensei-significado (tramo C planos 8-11),sonnet,54085,18,4.5
+2026-12-08,animador,2026-12-07-diccionario-dojo (tramo A planos 1-4),sonnet,63936,20,2.6
+2026-12-08,animador,2026-12-07-diccionario-dojo (tramo B planos 5-8),sonnet,52888,16,2.3
+2026-12-08,animador,2026-12-07-diccionario-dojo (tramo C planos 9-11),sonnet,64908,33,4.5
+2026-12-08,animador,2026-12-07-alcance-zuki (retoque cenital planos 1-8),sonnet,52025,20,5.6
+2026-12-08,animador,2026-12-07-alcance-zuki (retoque cenital planos 9-11),sonnet,31384,10,3.2
+2026-12-08,animador,2026-12-07-alcance-zuki (retoque plano 12),sonnet,23483,9,0.9
+2026-12-08,editor,2026-12-07-sensei-significado (montaje),sonnet,46977,22,4.8
+2026-12-08,editor,2026-12-07-diccionario-dojo (montaje),sonnet,39106,12,2.6
+2026-12-08,editor,2026-12-07-alcance-zuki (montaje),sonnet,49210,13,2.9
+2026-12-08,sensei,producción 8 dic (buzón + Metricool + reparto + 5 hojas + revisión + métricas + oficina + cierre),opus,140000,45,70.0

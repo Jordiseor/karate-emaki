@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { overlay } from "../../../../animacion/3d/overlay2d.js";
+import * as S from "./sensei.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5, fondo: "degradado" }); const P = cargarPoses(); S.fondoPapel(esc);
+const T = (t, a, b) => U.prog(t, a, b);
+const al = S.crearAlumnos(esc, { cinturones: ["verde","blanco","naranja","amarillo"], origen: [0, 0], rumbo: 0 });
+al.k.forEach((m, i) => m.colocar(-1.275 + i * 0.85, 0, 0));
+window.DURACION = 2.5;
+const onda = (t, i) => { const s = t - (1.333 + 0.07 * i); return s < 0 ? 0 : s < 0.33 ? U.easeInOut(s / 0.33) : s < 0.47 ? 1 : s < 0.8 ? 1 - U.easeInOut((s - 0.47) / 0.33) : 0; };
+window.render = (t) => {
+  al.k.forEach((m, i) => m.aplicarPose(mezclar(P["pies-juntos"], P.rei, onda(t, i))));
+  esc.orbita({ centro: [0, 0.95, 0], distancia: 14, azimut: 0, elevacion: 3, fov: 28 });
+  esc.dibujar(ctx);
+  const pts = al.k.map((m) => { const p = esc.proyectar(m.punto("pecho")); return [p.x, p.y]; });
+  S.cadena(ctx, pts, T(t, 0.33, 1.33));
+  overlay.tarjeta(ctx, t, { lineas: ["Sempai de uno,", "kōhai de otro"], t0: 0.2, t1: 99, abajo: true });
+};
+</script></body></html>

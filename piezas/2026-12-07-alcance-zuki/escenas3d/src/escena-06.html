@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 6 de «Alcance zuki» (tramo B). Giros ABSOLUTOS desde cara al frente: tiron-cadera con giro 0 = hombros perpendiculares a +X.
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { Karateka3D, cargarPoses } from '../../../../animacion/3d/karateka3d.js';
+import * as A from './alcance.js';
+const N = 6;
+// [inicio f. global, fotogramas, giro desde, giro hasta, f.ini giro, f.fin giro, marca ruler, cifra, tam. cifra, f. cifra]
+const CFG = { 5: [315, 90, 0, 30, 15, 60, 0.10, '30° ≈ 10 cm', 96, 56],
+              6: [405, 60, 30, 45, 3, 27, 0.14, '45° ≈ 14 cm', 132, 25],
+              7: [465, 60, 45, 60, 3, 27, 0.17, '60° ≈ 17 cm', 120, 25],
+              8: [525, 75, 60, 60, 0, 0, 0.17, '60° ≈ 17 cm', 120, -99] }[N];
+const [F0, NF, G0, G1, R0, R1, MARCA, TXT, SZ, FC] = CFG;
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' }); A.fondoPapel(esc);
+const P = cargarPoses(), k = new Karateka3D({ cinturon: 'naranja' }); k.j.cabezaMalla.scale.multiplyScalar(0.7); k.verRostro?.(true); esc.luces.hemi.intensity = 1.6; esc.luces.relleno.intensity = 1.2; esc.escena.add(k.raiz);
+const reg = A.crearRegla(esc, { largo: 0.30, marcas: [0.10, 0.14, 0.17] }), pt = A.crearPuntoHombro(esc, k, { lado: 'D', radio: 0.025 }), traz = A.crearTrazo(esc, { n: 30, grosor: 0.007 });
+const base = P['tiron-cadera'], pose = (d) => A.girarTorso(base, d, { cadera: 0.5 });
+// Escala de la regla: la figura tiene hombros de 31,6 cm (no 40), así que el hombro avanza 0,5*31,6*sin(a); la regla del modelo (hombros 40 cm) se comprime por 0,79 para que 10/14/17 casen con 30/45/60.
+const KR = 0.158 / 0.2;
+k.colocar(0, 0, 90); k.aplicarPose(pose(0)); const H0 = k.punto('hombroD').clone();
+const aScr = () => { const d = esc.proyectar(k.punto('hombroD')), i = esc.proyectar(k.punto('hombroI')); return { d, i, ang: Math.atan2(d.y - i.y, d.x - i.x) * 180 / Math.PI, c: { x: (d.x + i.x) / 2, y: (d.y + i.y) / 2 } }; };
+let ANG0 = null;
+window.DURACION = NF / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30), g = F0 + f;
+  const e = U.easeInOut(U.prog(f, R0, R1)), deg = G0 + (G1 - G0) * (R1 > R0 ? e : 1);
+  const zoom = 3.5 - 0.1 * (f / NF);
+  A.cenital(esc, { centro: [H0.x + 0.12, 0.10], altura: zoom, fov: 26 });
+  if (ANG0 === null) { k.aplicarPose(pose(0)); ANG0 = aScr().ang; }
+  k.colocar(0, 0, 90); k.aplicarPose(pose(deg));
+  const rp = N === 5 ? U.prog(f, 0, 10) : 1;
+  reg.colocar(H0.x, H0.z).mostrar(rp); reg.raiz.scale.x = Math.max(0.001, KR * U.easeOut(rp));
+  const listo = f >= FC - 2 || N === 8;
+  reg.iluminar(N === 5 ? (listo ? 0.10 : null) : N === 6 ? (f < FC - 1 ? 0.10 : 0.14) : N === 7 ? (f < FC - 1 ? 0.14 : 0.17) : 0.17);
+  const pulso = N === 8 ? 0 : U.prog(f, R1, R1 + 10);
+  pt.actualizar(pulso, 1);
+  const fT = (s) => { k.aplicarPose(pose(60 * s)); return k.punto('hombroD').clone(); };
+  traz.dibujar(fT, deg / 60, 1); k.aplicarPose(pose(deg));
+  esc.dibujar(ctx);
+  const a = aScr();
+  // guía roja punteada del hombro a la regla (distancia medida sobre el eje del golpe)
+  const mq = esc.proyectar(reg.punto(MARCA * KR)), ry = esc.proyectar(reg.punto(0)).y;
+  ctx.save(); ctx.strokeStyle = '#C8102E'; ctx.lineWidth = 6; ctx.setLineDash([14, 12]); ctx.globalAlpha = N === 8 ? 0.5 : 1; ctx.beginPath(); ctx.moveTo(a.d.x, a.d.y); ctx.lineTo(a.d.x, ry); ctx.stroke(); ctx.restore();
+  if (N === 8) { ctx.save(); ctx.globalAlpha = 0.5 * U.prog(f, 0, 8); ctx.fillStyle = '#F4EFE6'; ctx.fillRect(0, 0, 1080, 1920); ctx.restore(); }
+  if (deg > 0.5) A.arco2D(ctx, { cx: a.c.x, cy: a.c.y, r: 210, desde: ANG0, hasta: a.ang, p: 1, grosor: 12 });
+  // cifra: pop 8 f (escala con rebote), pegada a la marca de la regla
+  const pop = U.prog(f, FC, FC + 8), al = N === 8 ? 0.35 * (1 - U.prog(f, 0, 12)) + 0.35 : 1;
+  if (pop > 0) { const s = 0.75 + 0.25 * U.easeBack(pop), cx = Math.min(Math.max(mq.x, 540 - 40 + (N === 6 ? 0 : 0)), 540 + 0) ; 
+    ctx.save(); ctx.globalAlpha = al * Math.min(1, pop * 3); ctx.translate(540, ry + 190); ctx.scale(s, s); A.cifra(ctx, 0, 0, TXT, SZ); ctx.restore(); }
+  A.rotuloModelo(ctx, 1);
+  if (N === 8) A.sello(ctx, U.prog(f, 10, 22), { y: 1330 });
+};
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import * as S from './sensei.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5, fondo: 'degradado' }); const P = cargarPoses(); S.fondoPapel(esc);
+const sen = S.crearSensei(esc); const al = S.crearAlumnos(esc, { cinturones: ['verde','blanco','naranja','amarillo'], origen: [1.7, 0] });
+window.DURACION = 8;
+// 0 sensei-indica + ? | 1 先生 | 2 先 rojo y 生 | 3 先輩 + trazo | 4 fila lateral + 後輩 | 5 siluetas | 6 fila frontal rei
+window.render = (t) => {
+  const s = Math.floor(t); sen.raiz.visible = s <= 1 || s === 6 && false; al.k.forEach(m => m.raiz.visible = s === 4 || s === 6);
+  if (s === 0) { sen.colocar(0, 0, 0).aplicarPose(P['sensei-indica']); esc.orbita({ centro: [0.1, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }); }
+  else if (s === 4) { al.fila(); al.todos(P['pies-juntos']); esc.orbita({ centro: [-0.2, 0.95, 0], distancia: 10, azimut: 0, elevacion: 3, fov: 26 }); }
+  else if (s === 6) { al.k.forEach((m,i)=>m.colocar(-2.4+i*1.6,0,0)); al.todos(P.rei); esc.orbita({ centro: [0, 0.95, 0], distancia: 11, azimut: 0, elevacion: 3, fov: 28 }); }
+  else { sen.colocar(-2.2, 0, 0).aplicarPose(P.neutra); esc.orbita({ centro: [0.1, 0.95, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }); }
+  esc.dibujar(ctx);
+  if (s === 0) S.interrogacion(ctx, 0.6, 540, 420, 260);
+  if (s === 1) S.palabra(ctx, '先生', 700, 900, 300);
+  if (s === 2) { S.palabra(ctx, '先生', 540, 800, 300, { sep: 420, dy1: -200, alfa2: 0.35 }); }
+  if (s === 3) { S.sempai(ctx, 540, 700, 260); S.palabra(ctx, '先生', 540, 1100, 200); S.trazoRojo(ctx, [470, 800], [470, 1000], 1, { curva: -120 }); }
+  if (s === 4) S.kohai(ctx, 700, 500, 220);
+  if (s === 5) { S.silueta2D(ctx, 'medico', 300, 1400, 600); S.silueta2D(ctx, 'profesor', 650, 1400, 600); }
+  if (s === 6) S.cadena(ctx, [[200,1250],[500,1250],[800,1250]], 1);
+};
+</script></body></html>

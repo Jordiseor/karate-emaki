@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from "../../../../animacion/3d/escenario.js";
+import { cargarPoses, mezclar } from "../../../../animacion/3d/karateka3d.js";
+import { crearFila } from "../../../../animacion/3d/historia3d.js";
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from "./diccionario.js";
+const ctx = document.getElementById("c").getContext("2d");
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+const s = crearSensei(esc), a = crearAlumnoBlanco(esc);
+const cam = { centro: [0, 1.3, 0], distancia: 6.9, azimut: 0, elevacion: 3, fov: 42 }; // reencuadre de duo
+window.DURACION = 2; // 60 fotogramas
+window.render = (t) => {
+  const f = t * 30;
+  s.aplicarPose(P["sensei-indica"]); a.aplicarPose(P.neutra);
+  s.cara({ sonrisa: 0.3, cejas: 0.1, parpadeo: U.parpadeo(t, [1.2]) }); a.cara({ sonrisa: 0.2, parpadeo: U.parpadeo(t, [0.7]) });
+  esc.orbita(cam); esc.dibujar(ctx);
+  const hs = esc.proyectar(s.punto("cabeza")), ha = esc.proyectar(a.punto("cabeza"));
+  const p = f < 10 ? 1 : 1 + 0.06 * Math.sin(U.clamp((f - 10) / 8) * Math.PI);
+  bocadillo(ctx, 1, { cx: Math.max(190, hs.x - 20), cy: 650, w: 340, h: 120, colaX: hs.x, colaY: hs.y - 110, vacio: 1 });
+  bocadillo(ctx, 1, { cx: Math.min(890, ha.x + 20), cy: 650, w: 340, h: 120, colaX: ha.x, colaY: ha.y - 110, vacio: 1 });
+  tarjetaDic(ctx, 1, { lineas: ["Sensei dice…", "tú oyes…"], y: 380 });
+};
+</script></body></html>

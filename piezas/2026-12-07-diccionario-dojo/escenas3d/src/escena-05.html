@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Diccionario - plano 05</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { crearEscenario, util as U } from '../../../../animacion/3d/escenario.js';
+import { cargarPoses, mezclar } from '../../../../animacion/3d/karateka3d.js';
+import { crearFila } from '../../../../animacion/3d/historia3d.js';
+import { crearSensei, crearAlumnoBlanco, CAM, bocadillo, tarjetaDic } from './diccionario.js';
+const ctx = document.getElementById('c').getContext('2d');
+const esc = crearEscenario({ escala: 0.5 }), P = cargarPoses();
+esc.escena.fog.near = 12; esc.escena.fog.far = 45;
+const F = (t) => Math.round(t * 30); // fotograma local del plano
+window.DURACION = 1.5; // 45 fotogramas
+const s = crearSensei(esc), a = crearAlumnoBlanco(esc);
+const fila = crearFila(esc, { n: 4, columnas: 4, separacion: [0.9, 1.1], origen: [0, -2.4], cinturon: 'amarillo', sombrasHasta: 1 });
+window.render = (t) => {
+  const f = F(t);
+  s.aplicarPose(P.yoi);
+  a.aplicarPose(P.yoi);
+  const mira = 25 * Math.sin(f / 45 * 2 * Math.PI * 1.0); // izquierda-derecha
+  a.aplicarPose(P.yoi); a.cabeza && 0;
+  const pa = JSON.parse(JSON.stringify(P.yoi)); pa.cabeza = Object.assign({}, pa.cabeza, { giro: mira });
+  a.aplicarPose(pa);
+  a.cara({ cejas: 0.5, sonrisa: 0.15, torcida: 0.3, parpadeo: U.parpadeo(t, [0.9]) });
+  fila.pose(P, (i) => mezclar(P.kamae, P.neutra, 0.06 + 0.06 * Math.sin(f * 0.35 + i * 1.3)));
+  esc.orbita(CAM.alumno); esc.dibujar(ctx);
+  tarjetaDic(ctx, U.prog(t, 3 / 30, 3 / 30 + 0.3), { modo: 'tu', oyes: '¿empiezo… yo?', y: 380 });
+};
+</script></body></html>

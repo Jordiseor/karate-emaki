@@ -1,0 +1,117 @@
+{
+ "nombre": "kokutsu-dachi-rodilla-cerrada",
+ "descripcion": "ERROR: mismas piernas, pies, cadera, tronco y brazos que kokutsu-dachi, pero la rodilla trasera colapsa hacia dentro (hacia el pie delantero) y deja de seguir la dirección del pie. Mezclable con kokutsu-dachi con mezclar(). Perfil: k.colocar(0,0,90).",
+ "cadera": {
+  "giro": -45
+ },
+ "tronco": {
+  "giro": 20
+ },
+ "cabeza": {
+  "giro": -10
+ },
+ "manoI": 0,
+ "manoD": 0,
+ "munecaI": {
+  "gira": 94
+ },
+ "munecaD": {
+  "gira": 94
+ },
+ "piernaI": {
+  "adelante": 28.4,
+  "abre": 28.3,
+  "gira": 50.7
+ },
+ "rodillaI": 5.1,
+ "tobilloI": {
+  "flex": -35.4,
+  "ladeo": 6.3,
+  "gira": -10.7
+ },
+ "piernaD": {
+  "adelante": 23,
+  "abre": 12.2,
+  "gira": -4
+ },
+ "rodillaD": 64.2,
+ "tobilloD": {
+  "flex": 29.4,
+  "ladeo": 0.1,
+  "gira": 42.5
+ },
+ "brazoI": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "brazoD": {
+  "adelante": -59,
+  "abre": 5.6,
+  "gira": -0.4
+ },
+ "codoD": 115,
+ "codoI": 115,
+ "medidas": {
+  "tobillo_I": [
+   0.089,
+   0.094,
+   0.554
+  ],
+  "tobillo_D": [
+   -0.089,
+   0.082,
+   -0.253
+  ],
+  "rodilla_I": [
+   0.081,
+   0.433,
+   0.324
+  ],
+  "rodilla_D": [
+   -0.237,
+   0.382,
+   -0.016
+  ],
+  "punta_I": [
+   0.089,
+   0.013,
+   0.737
+  ],
+  "talon_I": [
+   0.089,
+   0.021,
+   0.494
+  ],
+  "punta_D": [
+   -0.274,
+   0.011,
+   -0.275
+  ],
+  "talon_D": [
+   -0.031,
+   0.011,
+   -0.276
+  ],
+  "cadera": [
+   0,
+   0.81,
+   0
+  ],
+  "cdm": [
+   -0.007,
+   0.857,
+   0.023
+  ],
+  "cabeza": [
+   0,
+   1.464,
+   0
+  ],
+  "base": 1.0128838646412572,
+  "espinillaI": 34.21723207056197,
+  "espinillaD": 43.08901496350709,
+  "troncoVertical": 0,
+  "alturaCadera": 0.8103979721359755
+ }
+}

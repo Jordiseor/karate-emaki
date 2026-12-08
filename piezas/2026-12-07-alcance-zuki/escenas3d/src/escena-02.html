@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import { montar, A, tarjeta, mezclar, ease, cl } from './tramo-a.js';
+const { ctx, esc, P, k } = montar();
+window.DURACION = 2.5; // 75 fotogramas
+const A0 = P['zenkutsu-dachi'], A1 = P['oi-zuki-migi'];
+k.aplicarPose(A0); const anc = k.punto('tobilloI'); const ancla = { pie: 'I', x: anc.x, z: anc.z };
+const pose = (q) => mezclar(A0, A1, { piernas: ease(q), brazos: ease(q * 1.1), tronco: ease(q), cabeza: ease(q) });
+const apl = (q) => { k.colocar(0, 0, 90); k.aplicarPose(pose(q), { ancla }); };
+const mano = (q) => { apl(q); return k.punto('manoD').clone(); };
+const estela = A.crearTrazo(esc, { n: 24, color: A.TINTA, grosor: 0.012 });
+window.render = (t) => {
+  const f = Math.round(t * 30), q = cl((f - 12) / 40);
+  estela.dibujar(mano, q, 0.4);
+  apl(q);
+  A.cenital(esc, { centro: [0.1 + 0.6 * ease(q), 0], altura: 5.4 - 0.4 * ease(f / 75), fov: 26 });
+  esc.dibujar(ctx); A.rotuloModelo(ctx, 1);
+  tarjeta(ctx, f, 0, ['Oi-zuki: mismo lado,', 'con paso'], 1400, 80);
+};
+</script></body></html>
