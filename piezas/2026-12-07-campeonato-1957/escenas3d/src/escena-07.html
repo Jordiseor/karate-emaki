@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './campeonato.js';
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+const pub = C.crearPublico(esc, 24, { columnas: 6, sep: [0.85, 1.0], origen: [0, 1.5] });
+// luz cálida: siluetas en ocre/madera (no masa negra) + cinturones visibles
+pub.miembros.forEach((k, i) => C.tenir(k.raiz, ['#8A5A3A', '#A8744A', '#6E4630'][i % 3]));
+const L = new C.THREE.PointLight('#FFC98A', 2.2, 40); L.position.set(0, 6, 8); esc.escena.add(L);
+window.DURACION = 51 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30), g = f / 51;
+  pub.pose(P, 'rei', 0.12, C.cl((f - 6) / 30) * 1.6);
+  esc.orbita({ centro: [0, 1.1, 0], distancia: 18.5 - 2 * g, azimut: 0, elevacion: 28 - 3 * g, fov: 34 });
+  esc.dibujar(ctx);
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; const gr = ctx.createRadialGradient(540, 1000, 100, 540, 1000, 900); gr.addColorStop(0, 'rgba(255,200,120,0.55)'); gr.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, 1080, 1920); ctx.restore();
+  C.tarjeta(ctx, f, 0, { lineas: 'Gimnasio lleno', y: 340, size: 84 });
+};
+</script></body></html>

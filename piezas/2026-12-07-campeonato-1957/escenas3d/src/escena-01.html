@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./campeonato.js";
+const { esc, P, ctx } = C.iniciar({ modo: 'tatami' });
+const mae = C.crearSilueta(esc);
+window.DURACION = 72 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  mae.colocar(0, 0, 180).pose(P, P['maestro-manos-atras']);
+  esc.orbita({ centro: [0, 1, 0], distancia: 7 - 0.5 * f / 72, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  C.fechaRoja(ctx, f, -8, '1957', 540, 1500, 240);
+  C.tarjeta(ctx, f, -8, { lineas: 'Murió 6 meses antes', y: 360, size: 84, fijo: true });
+};
+</script></body></html>

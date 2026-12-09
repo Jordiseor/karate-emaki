@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 8 (tramo B) · fotogramas 444-510 · T global = 444/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 444 / 30; window.DURACION = 66 / 30;
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  const M = P['manos-rodillas']; k.aplicarPose(M, { ...(M.aplicar || {}) }); k.cara(E.CARAS.jadea);
+  esc.orbita({ ...E.CAMS.entero, azimut: 60 }); esc.dibujar(ctx);
+  E.charco(ctx, 540, 1270, 0.8 * U.easeOut(Math.min(1, t / 0.8))); E.sudor(ctx, esc, k, T, 3);
+  E.contador(ctx, T, { tam: 1.4, girando: 1, x: 1010, y: 340 }); E.tarjeta(ctx, q, 'El contador no para.', { y: 1380 });
+};
+</script></body></html>

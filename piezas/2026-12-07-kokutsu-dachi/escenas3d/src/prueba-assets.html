@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kokutsu · prueba de assets</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 6.0;
+// ?v=1 gancho (barra oscilando) · v=2 barra asentada · v=3 rodilla cerrada con cruce. Por defecto se elige por t: 0-2 gancho, 2-4 barra, 4-6 error.
+window.render = (t) => {
+  const err = U.prog(t, 4.0, 5.0);
+  k.colocar(0, 0, err > 0 ? 35 : 90); k.aplicarPose(C.kokutsu(P, err));
+  k.cara({ cejas: t < 2 ? 0.4 : 0, parpadeo: 0, mirada: [0.3, 0] });
+  if (t < 4) C.camara(esc, C.PERFIL, { ...C.PERFIL, distancia: 5.5 }, t < 2 ? 0 : U.easeOut(U.prog(t, 2, 3)));
+  else C.camara(esc, C.FRONTAL34);
+  esc.dibujar(ctx, { vineta: true });
+  if (t < 2) { C.barraPeso(ctx, C.oscila(t)); C.tarjeta(ctx, t, ['¿Cuánto peso', 'va atrás?']); }
+  else if (t < 4) { C.barraPeso(ctx, 0.7 + 0.03 * Math.sin((t - 2) * 6) * (1 - U.prog(t, 2, 3.5))); C.tarjeta(ctx, t - 2, ['Suele enseñarse', '70/30'], {}); C.selloGuia(ctx, U.easeOut(U.prog(t, 3, 3.3))); }
+  else { const o = C.flechasRodilla(ctx, esc, k, err); C.cruce(ctx, o.r.x, o.r.y, 60, U.prog(t, 4.6, 5)); C.cuadro(ctx, 0); C.tarjeta(ctx, t - 4, ['Error: rodilla', 'trasera cerrada']); }
+};
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 7 (tramo B) · fotogramas 372-444 · T global = 372/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P, sensei } = E.crearToma({ sensei: true }); const { U, mezclar } = E; const F0 = 372 / 30; window.DURACION = 72 / 30;
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  sensei.raiz.visible = true; k.colocar(-0.35, 1.0, 180); sensei.colocar(0.3, -3.4, 0);
+  k.aplicarPose(P['encoge-hombros'], { suelo: true }); sensei.aplicarPose(P.neutra, { suelo: true }); sensei.cara({ sonrisa: 0.15 });
+  esc.orbita({ centro: [0, 1.15, -0.6], distancia: 7.5, azimut: 0, elevacion: 3, fov: 28 }); esc.dibujar(ctx); E.tarjeta(ctx, q, 'Un poquito más.', { y: 1380 });
+};
+</script></body></html>

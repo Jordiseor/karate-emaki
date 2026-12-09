@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 3 (tramo A) · fotogramas 144-204 · T global = 144/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 144 / 30; window.DURACION = 60 / 30;
+const cam = (a, b, p) => ({ ...a, ...Object.fromEntries(Object.keys(b).map(n => [n, a[n] + (b[n] - a[n]) * p])) });
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  E.trote(k, P, T, p); k.cara({ ...E.CARAS.seguro, sonrisa: 0.9 });
+  esc.orbita(E.CAMS.entero); esc.dibujar(ctx); E.sudor(ctx, esc, k, T, 1);
+  E.contador(ctx, T, { alfa: Math.min(1, t * 8) }); E.tarjeta(ctx, q, ['Junbi undō =', 'calentamiento.'], { y: 1300 });
+};
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 6 (tramo B) · fotogramas 318-372 · T global = 318/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 318 / 30; window.DURACION = 54 / 30;
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  E.sentadilla(k, P, T, 0.8); k.cara(E.mezclarCara(E.mezclarCara(E.CARAS.aguanta, E.CARAS.tiembla, 0.5), E.CARAS.tiembla, Math.min(1, t / 0.3)));
+  esc.orbita(E.CAMS.perfil); esc.dibujar(ctx); E.sudor(ctx, esc, k, T, 2); E.contador(ctx, T);
+  // inserto de cara frontal (esquina superior izquierda, fuera de la silueta de perfil)
+  const h = k.punto('cabeza'); ctx.save(); ctx.beginPath(); ctx.roundRect(50, 290, 340, 340, 40); ctx.clip();
+  ctx.fillStyle = '#F4EFE6'; ctx.fillRect(50, 290, 340, 340);
+  esc.orbita({ centro: [h.x + 0.386, h.y - 0.6, 0], distancia: 5, azimut: 0, elevacion: 2, fov: 26 });
+  esc.dibujar(ctx, { vineta: false, grano: false }); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(50, 290, 340, 340, 40); ctx.lineWidth = 8; ctx.strokeStyle = '#1A1A1A'; ctx.stroke(); ctx.restore();
+  E.tarjeta(ctx, q, 'Y unas más.', { y: 1380 });
+};
+</script></body></html>

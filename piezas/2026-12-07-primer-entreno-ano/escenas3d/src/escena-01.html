@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 1 (tramo A) · fotogramas 0-84 · T global = 0/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 0 / 30; window.DURACION = 84 / 30;
+const cam = (a, b, p) => ({ ...a, ...Object.fromEntries(Object.keys(b).map(n => [n, a[n] + (b[n] - a[n]) * p])) });
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  k.aplicarPose(P.neutra, { suelo: true }); k.cara({ ...E.CARAS.seguro, });
+  const g = Math.max(0, Math.min(1, (t * 30 - 66) / 7)) * (t * 30 < 80 ? 1 : Math.max(0, 1 - (t * 30 - 80) / 4)); k.cara({ ...E.CARAS.seguro, guino: g });
+  esc.orbita(cam(E.CAMS.medio, { distancia: 3.45 }, p)); esc.dibujar(ctx); E.tarjeta(ctx, 5, 'POV: calentamos un poco.', { y: 1380 });
+};
+</script></body></html>

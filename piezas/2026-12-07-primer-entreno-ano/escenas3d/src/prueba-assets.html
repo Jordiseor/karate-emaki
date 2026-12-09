@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// t = índice de prueba: 0 gancho (plano 1, f0 con tarjeta) · 1 contador+trote+gotas (plano 3/4) · 2 cansancio (plano 8) · 3 portada · 4 turrones (plano 2) · 5 sensei (plano 7)
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const toma = E.crearToma({ sensei: true }), { esc, k, P } = toma; window.DURACION = 1;
+window.render = (t) => {
+  const i = Math.round(t); toma.sensei.raiz.visible = i === 5; window.EMAKI.fondoPapel(ctx);
+  if (i === 0 || i === 3) { k.aplicarPose(P.neutra, { suelo: true }); k.cara({ ...E.CARAS.seguro, guino: 0 }); esc.orbita(E.CAMS.medio); esc.dibujar(ctx);
+    if (i === 0) E.tarjeta(ctx, 5, 'POV: calentamos un poco.', { y: 1380 }); else E.titularPortada(ctx); }
+  if (i === 1) { E.trote(k, P, 6.2, 1); k.cara(E.CARAS.aguanta); esc.orbita(E.CAMS.entero); esc.dibujar(ctx); E.sudor(ctx, esc, k, 6.2, 1); E.contador(ctx, 6.2); E.tarjeta(ctx, 5, 'Primero, trotecito.', { y: 1380 }); }
+  if (i === 2) { k.aplicarPose(P['manos-rodillas'], { ...(P['manos-rodillas'].aplicar||{}) }); k.cara(E.CARAS.jadea); esc.orbita({ ...E.CAMS.entero, azimut: 60 }); esc.dibujar(ctx);
+    E.charco(ctx, 540, 1500, 0.8); E.sudor(ctx, esc, k, 15.5, 3); E.contador(ctx, 15.5, { tam: 1.4, girando: 1, x: 1010, y: 340 }); E.tarjeta(ctx, 5, 'El contador no para.', { y: 1380 }); }
+  if (i === 4) { k.aplicarPose(P.neutra, { suelo: true }); k.cara({ sonrisa: 1, cejas: 1 }); esc.orbita(E.CAMS.cerca); esc.dibujar(ctx); E.nubeTurrones(ctx, 540, 400, 1, { size: 1.1 }); E.tarjeta(ctx, 5, 'Diez días de turrón.', { y: 1380 }); }
+  if (i === 5) { k.colocar(0, 0.6, 180); k.aplicarPose(P['encoge-hombros'], { suelo: true }); esc.orbita(E.CAMS.sensei); esc.dibujar(ctx); E.tarjeta(ctx, 5, 'Un poquito más.', { y: 1380 }); }
+};
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './campeonato.js';
+const modo = window.MODO || 'gancho';
+const { esc, P, ctx } = C.iniciar({ modo: modo === 'fecha' || modo === 'gancho' ? 'tatami' : 'papel' });
+const mae = C.crearSilueta(esc);
+const gim = C.crearGimnasio().colocar(0, -1, 0); esc.escena.add(gim.raiz);
+const pub = C.crearPublico(esc, 12, { origen: [0, 2.5] });
+mae.raiz.visible = mae.pincel.raiz.visible = (modo === 'gancho');
+gim.raiz.visible = (modo === 'gimnasio'); pub.miembros.forEach((k) => { k.raiz.visible = (modo === 'publico'); });
+window.DURACION = 3;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  if (modo === 'gancho') { mae.colocar(0, 0, 180).pose(P, P['maestro-manos-atras']); esc.orbita({ centro: [0, 1, 0], distancia: 7, azimut: 0, elevacion: 3, fov: 26 }); }
+  else if (modo === 'publico') { pub.pose(P, 'rei', 0.15, (f % 90) / 45); esc.orbita({ centro: [0, 0.9, 2], distancia: 9, elevacion: 22, fov: 34 }); }
+  else if (modo === 'gimnasio') esc.orbita({ centro: [0, 1.4, -1], distancia: 16, elevacion: 8, fov: 30 });
+  else esc.orbita({ centro: [0, 1, 0], distancia: 7, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  if (modo === 'gancho') { C.fechaRoja(ctx, f, -8, '1957', 540, 1500, 240); C.tarjeta(ctx, f, -8, { lineas: 'Murió 6 meses antes', y: 360, size: 84, fijo: true }); }
+  if (modo === 'fecha') { C.lineaTiempo(ctx, 1, [{ x: 0.1, q: 0, label: '1948', rojo: true }, { x: 0.55, q: 0.3, label: 'Abr 1957', size: 80 }, { x: 0.9, q: 0.6, label: '20 oct', sub: '1957', rojo: true }], { y: 700, size: 90 }); C.tarjeta(ctx, f, -8, { lineas: '20 oct 1957: Tokio, All Japan', y: 360, size: 72, fijo: true }); C.iconosPruebas(ctx, 4, 540, 1250); C.siluetaNakayama2D(ctx, 540, 1560, 360); C.caminos(ctx, 1, 1500); C.rotuloJKA(ctx, 1, 540, 1000); }
+  if (modo === 'publico' || modo === 'gimnasio') C.tarjeta(ctx, f, -8, { lineas: 'Gimnasio lleno', y: 330, size: 84, fijo: true });
+};
+</script></body></html>

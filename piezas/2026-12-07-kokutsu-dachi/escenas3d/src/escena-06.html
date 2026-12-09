@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>plano 6</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 35 });
+window.DURACION = 3.0;
+const CAM6 = { ...C.FRONTAL34, centro: [0, 0.9, 0], distancia: 7.2 };
+// posición de pantalla de la rodilla correcta (f=0) y de la cerrada (f=1), por si hay que ver el sentido
+const g = (n) => { const p = k.punto(n); return { x: p.x, z: p.z }; };
+const rodilla = (f) => { k.colocar(0, 0, 35); k.aplicarPose(C.kokutsu(P, f)); return C.pxP(esc, k, 'rodillaD'); };
+function cuadroP(ok) {
+  const x = 540, y = 1475, w = 540, h = 90;
+  ctx.save(); ctx.fillStyle = 'rgba(244,239,230,0.96)'; ctx.fillRect(x - w / 2, y, w, h); ctx.strokeStyle = C.TINTA; ctx.lineWidth = 6; ctx.strokeRect(x - w / 2, y, w, h);
+  ctx.fillStyle = C.TINTA; ctx.font = '700 56px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(ok ? 'Alineado' : 'No alineado', x + 40, y + 63);
+  ctx.strokeStyle = C.ROJO; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); const cx = x - w / 2 + 62, cy = y + h / 2;
+  if (ok) { ctx.moveTo(cx - 24, cy + 2); ctx.lineTo(cx - 6, cy + 22); ctx.lineTo(cx + 26, cy - 22); } else { ctx.moveTo(cx - 22, cy - 22); ctx.lineTo(cx + 22, cy + 22); ctx.moveTo(cx + 22, cy - 22); ctx.lineTo(cx - 22, cy + 22); }
+  ctx.stroke(); ctx.restore();
+}
+window.render = (t) => {
+  C.camara(esc, CAM6); const R0 = rodilla(0), K0 = g('rodillaD'), R1 = rodilla(1), K1 = g('rodillaD');
+  // f: 0 a 1 en 30 f (1 s), mantiene, vuelve a 0 en los últimos 24 f (0,8 s)
+  const f = U.easeInOut ? U.easeInOut(U.prog(t, 0, 1.0)) * (1 - U.easeInOut(U.prog(t, 2.2, 3.0))) : U.prog(t, 0, 1) * (1 - U.prog(t, 2.2, 3));
+  k.colocar(0, 0, 35); k.aplicarPose(C.kokutsu(P, f));
+  k.cara({ cejas: 0.3 * f, parpadeo: 0, mirada: [0.3, 0] });
+  C.camara(esc, CAM6);
+  esc.dibujar(ctx, { vineta: true });
+  const ok = U.prog(t, 2.2, 3.0) > 0.5;
+  // Todo sobre el suelo (y=0.03). Pie trasero: del tobillo a la punta. Rodilla: de su sitio correcto a donde cae (hacia dentro, hacia la pierna delantera).
+  const G = (p, y = 0.03) => C.proy(esc, k, p.x, y, p.z);
+  const ext = (a, b, m) => { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; return { x: a.x + dx / l * m, z: a.z + dz / l * m }; };
+  const ap = U.easeOut(U.prog(t, 0.2, 0.7));
+  const T = g('tobilloD'), Pn = g('puntaD');
+  const pf = G(Pn), pf2 = G(ext(T, Pn, 0.42 + Math.hypot(Pn.x - T.x, Pn.z - T.z)));
+  C.flecha2D(ctx, pf.x, pf.y, pf2.x, pf2.y, { grosor: 16, prog: ap });
+  const fuera = U.prog(t, 2.2, 3.0);
+  const R = C.pxP(esc, k, 'rodillaD');
+  
+  // Rodilla en pantalla: al cerrarse apunta hacia dentro (derecha, hacia el cuerpo), contra el pie que mira hacia fuera (izquierda). Al corregir, se abre hacia fuera (izquierda), sobre la línea del pie.
+  if (fuera < 0.01) C.flecha2D(ctx, R.x - 250, R.y + 10, R.x - 75, R.y + 10, { grosor: 22, alfa: Math.min(1, f * 3) });
+  else C.flecha2D(ctx, R0.x - 70, R0.y + 10, R0.x - 245, R0.y + 10, { grosor: 22, alfa: 1 });
+  if (f > 0.05) C.fantasmaRodilla(ctx, R0.x, R0.y, 50, Math.min(1, f * 2));
+  C.cruce(ctx, R.x, R.y, 50, U.prog(t, 1.0, 1.4) * (1 - U.prog(t, 2.2, 2.5)));
+  cuadroP(ok);
+  C.tarjeta(ctx, t, ['Error: rodilla', 'trasera cerrada'], { y: 268 });
+};
+</script></body></html>

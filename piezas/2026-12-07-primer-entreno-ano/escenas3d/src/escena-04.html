@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 4 (tramo A) · fotogramas 204-258 · T global = 204/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 204 / 30; window.DURACION = 54 / 30;
+const cam = (a, b, p) => ({ ...a, ...Object.fromEntries(Object.keys(b).map(n => [n, a[n] + (b[n] - a[n]) * p])) });
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  E.trote(k, P, T, 1); k.cara(E.CARAS.aguanta);
+  esc.orbita(cam(E.CAMS.tres4, { azimut: 55 }, p)); esc.dibujar(ctx); E.sudor(ctx, esc, k, T, 2);
+  E.contador(ctx, T); E.tarjeta(ctx, q, 'Primero, trotecito.', { y: 1380 });
+};
+</script></body></html>

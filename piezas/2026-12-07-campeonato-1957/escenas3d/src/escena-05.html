@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./campeonato.js";
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+const mae = C.crearSilueta(esc); mae.colocar(0, 0, 180).pose(P, P['maestro-manos-atras']);
+window.DURACION = 54 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30), g = f / 54, p = 0.35 + 0.25 * C.ease(f / 40);
+  C.tenir(mae.raiz, '#'+[0x1A,0x1A,0x1A].map((a,i)=>Math.round(a+([0x8A,0x84,0x7A][i]-a)*C.ease((f-6)/30)).toString(16).padStart(2,'0')).join(''));
+  esc.orbita({ centro: [0, 0.9, 0], distancia: 10.4 - 0.6 * g, azimut: 14, elevacion: 5, fov: 26 });
+  esc.dibujar(ctx);
+  C.lineaTiempo(ctx, p, [{ x: 0.1, q: 0, label: '1948', rojo: true, size: 90 }, { x: 0.5, q: 0.3, label: 'Abr 1957', size: 80 }], { y: 1400, size: 90 });
+  C.tarjeta(ctx, f, 0, { lineas: ['Abril de 1957:', 'muere'], y: 340, size: 84 });
+};
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 10 (tramo B) · fotogramas 558-600 · T global = 558/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 558 / 30; window.DURACION = 42 / 30;
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  const m = Math.min(1, t / 0.5); k.aplicarPose(P.neutra, { suelo: true });
+  k.cara({ ...E.mezclarCara(E.CARAS.resignada, E.CARAS.seguro, m), guino: 0 });
+  esc.orbita(E.CAMS.medio); esc.dibujar(ctx);
+  E.tarjeta(ctx, t, 'Calentamos un poco.', { y: 1380, t0: 0.05, t1: 1.0 });
+  E.tarjeta(ctx, t - 1.0, 'POV: calentamos un poco.', { y: 1380 });
+};
+</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+import { Diagrama3D } from "../../../../animacion/3d/diagrama3d.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+const d = new Diagrama3D(esc, k);
+window.DURACION = 2.5;
+const D2R = Math.PI / 180;
+// Arco horizontal de 90° sobre el suelo, centrado en el talón del pie trasero, entre la dirección del pie delantero y la del trasero.
+function arcoPie(ctx, prog) {
+  const V = (n) => k.punto(n), c = V('talonD'), pD = V('puntaD'), tI = V('talonI'), pI = V('puntaI');
+  const dB = pD.clone().sub(c).setY(0).normalize(), dF = pI.clone().sub(tI).setY(0).normalize();
+  const R = 0.34, P = (v, r) => C.proy(esc, k, c.x + v.x * r, 0.02, c.z + v.z * r);
+  const a = P(dF, 0), pts = [];
+  for (let i = 0; i <= 24; i++) { const f = i / 24 * prog, v = dF.clone().multiplyScalar(Math.cos(f * Math.PI / 2)).addScaledVector(dB, Math.sin(f * Math.PI / 2)); pts.push(P(v, R)); }
+  ctx.save(); ctx.strokeStyle = C.ROJO; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.setLineDash([22, 16]); ctx.lineWidth = 9; const e = P(dF, R * 1.7); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(e.x, e.y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.lineWidth = 16; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+  const m = P(dB, R * 1.7); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(U.lerp(a.x, m.x, Math.min(1, prog * 1.5)), U.lerp(a.y, m.y, Math.min(1, prog * 1.5))); ctx.stroke();
+  ctx.restore(); return pts[Math.floor(pts.length / 2)];
+}
+window.render = (t) => {
+  k.colocar(0, 0, 90); k.aplicarPose(C.kokutsu(P, 0));
+  k.cara({ cejas: 0, parpadeo: 0, sonrisa: 0.25, mirada: [0.3, -0.3] });
+  const u = U.easeInOut ? U.easeInOut(U.prog(t, 0.1, 1.2)) : U.easeOut(U.prog(t, 0.1, 1.2));
+  C.camara(esc, { ...C.PERFIL, distancia: 7.0, centro: [0.1, 0.87, 0] }, { ...C.CENITAL, elevacion: 70, distancia: 7.4, centro: [0.1, 0.25, 0] }, u);
+  esc.dibujar(ctx, { vineta: true });
+  const pr = U.easeOut(U.prog(t, 1.2, 1.9));
+  if (pr > 0) { const m = arcoPie(ctx, pr); if (pr > 0.95) C.overlay.cifra(ctx, m.x + 130, m.y + 90, '90°', { size: 84 }); }
+  C.tarjeta(ctx, t, ['Pie trasero', 'a 90°'], { y: 262 });
+};
+</script></body></html>

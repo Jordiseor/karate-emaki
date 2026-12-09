@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>plano N</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+const { U } = C;
+
+import { barraPeso2 } from "./tramoB.js";
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3.0;
+window.render = (t) => {
+  k.colocar(0, 0, 90); k.aplicarPose(P['kokutsu-dachi'], { inclinar: 0.35 * Math.sin(t * 2.1) });   // respirar
+  k.cara({ sonrisa: 0.8, cejas: 0.2, parpadeo: Math.max(0, 1 - Math.abs(t - 1.5) * 14), mirada: [0.9, 0] });
+  C.camara(esc, { ...C.PERFIL, centro: [0.1, 1.2, 0], distancia: 7.4 });
+  esc.dibujar(ctx, { vineta: true });
+  barraPeso2(ctx, 0.7, { y: 1530, w: 760, alfa: 0.85 });
+  C.tarjeta(ctx, t, ['¿Cuánto peso', 'pones tú?'], { y: 268 });
+  // visto rojo discreto
+  const v = U.easeOut(U.prog(t, 0.3, 0.8)); if (v > 0) { ctx.save(); ctx.globalAlpha = v; ctx.strokeStyle = C.ROJO; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(975, 1500); ctx.lineTo(1000, 1528); ctx.lineTo(1050, 1468); ctx.stroke(); ctx.restore(); }
+};
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./campeonato.js";
+const { esc, ctx } = C.iniciar({ modo: 'papel' });
+const T = C.TINTA;
+// casa-dojo 2D en papel (dibujada aqui; sustituye a crearGimnasio)
+function casa(cx, base, p) {
+  const e = C.ease(p); if (e <= 0) return; const w = 460, h = 260 * e;
+  ctx.save(); ctx.strokeStyle = T; ctx.fillStyle = '#FFF9EE'; ctx.lineWidth = 10; ctx.lineJoin = 'round';
+  ctx.fillRect(cx - w / 2, base - h, w, h); ctx.strokeRect(cx - w / 2, base - h, w, h);
+  ctx.globalAlpha = e; ctx.fillStyle = T; ctx.beginPath(); ctx.moveTo(cx - w / 2 - 50, base - h + 6); ctx.lineTo(cx, base - h - 120 * e); ctx.lineTo(cx + w / 2 + 50, base - h + 6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#FFF9EE'; ctx.fillRect(cx - 40, base - 150 * e, 80, 150 * e); ctx.strokeRect(cx - 40, base - 150 * e, 80, 150 * e);
+  ctx.restore();
+}
+window.DURACION = 60 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  esc.orbita({ centro: [0, 1, 0], distancia: 7, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  C.lineaTiempo(ctx, C.cl(f / 24), [{ x: 0.5, q: 0.25, label: '1948', rojo: true }], { y: 1250, size: 110 });
+  casa(540, 1120, (f - 21) / 14);
+  C.tarjeta(ctx, f, 6, { lineas: '1948: nace la JKA', y: 420, size: 80 });
+};
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./campeonato.js";
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+window.DURACION = 78 / 30;
+const ease = C.ease, cl = C.cl;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  esc.orbita({ centro: [0, 1, 0], distancia: 7, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, f, 0, { lineas: ['Nakayama adapta', 'kata y kumite'], y: 340, size: 76 });
+  // silueta Nakayama 2D plana, entra desde la derecha
+  const sx = 770 - 120 * (1 - ease(f / 14));
+  C.siluetaNakayama2D(ctx, sx, 1480, 700, ease(f / 10));
+  // rollo con dos rótulos que se funden en la casilla «competición»
+  const y = 800, a1 = ease((f - 12) / 8), a2 = ease((f - 24) / 8), m = ease((f - 44) / 18);
+  const xk = 300 + (540 - 300) * m, xu = 300 + (540 - 300) * m;
+  const rect = (x, yy, w, h, al) => { ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = 'rgba(244,239,230,0.92)'; ctx.strokeStyle = C.TINTA; ctx.lineWidth = 8; ctx.fillRect(x - w / 2, yy - h / 2, w, h); ctx.strokeRect(x - w / 2, yy - h / 2, w, h); ctx.restore(); };
+  if (m < 1) {
+    rect(250, y, 380, 130, a1 * (1 - m)); C.texto(ctx, 'kata', 250, y, 80, { alpha: a1 * (1 - m) });
+    rect(250, y + 190, 380, 130, a2 * (1 - m)); C.texto(ctx, 'kumite', 250, y + 190, 80, { alpha: a2 * (1 - m) });
+  }
+  // flechas al converger
+  if (m > 0) { ctx.save(); ctx.globalAlpha = m; ctx.fillStyle = C.TINTA; ctx.beginPath(); ctx.moveTo(90, 590); ctx.lineTo(160, 620); ctx.lineTo(90, 650); ctx.fill(); ctx.restore(); }
+  const ac = ease((f - 40) / 12);
+  if (ac > 0) { rect(540, 620, 700, 150, ac); C.texto(ctx, 'competición', 540, 620, 76, { alpha: ac }); }
+};
+</script></body></html>

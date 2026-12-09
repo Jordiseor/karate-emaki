@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./campeonato.js";
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+const mae = C.crearSilueta(esc);
+window.DURACION = 66 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  mae.colocar(0, 0, 180 + 25).pose(P, P['maestro-manos-atras']);
+  esc.orbita({ centro: [0, 1, 0], distancia: 6.6, azimut: 20, elevacion: 8, fov: 26 });
+  esc.dibujar(ctx);
+  C.lineaTiempo(ctx, 1, [{ x: 0.5, q: 0, label: '1948', rojo: true }], { y: 1400, size: 100 });
+  C.tarjeta(ctx, f, 0, { lineas: 'Funakoshi,', y: 290, size: 80 });
+  C.tarjeta(ctx, f, 16, { lineas: 'maestro supremo', y: 395, size: 80 });
+};
+</script></body></html>

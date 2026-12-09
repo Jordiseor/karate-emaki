@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './campeonato.js';
+import { crearPareja } from '../../../../animacion/3d/kumite3d.js';
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+const kata = C.crearKarateka(esc); kata.colocar(-1.25, 0, 270);
+const par = crearPareja(esc, { distancia: 1.5 }); par.colocar(1.1, 1.2, 0, 90);
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30), g = f / 90;
+  kata.aplicarPose(C.mezclar(P.yoi, P['zenkutsu-dachi'], C.ease((f - 12) / 40)));
+  par.aka.aplicarPose(P.kamae); par.ao.aplicarPose(P.kamae);
+  esc.orbita({ centro: [0, 0.3, 0], distancia: 21 - 2 * g, azimut: 0, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  ctx.save(); ctx.strokeStyle = C.CENIZA; ctx.lineWidth = 6; ctx.setLineDash([2, 18]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(540, 620); ctx.lineTo(540, 1050); ctx.stroke(); ctx.restore();
+  C.tarjeta(ctx, f, 0, { lineas: ['4 pruebas:', 'kata y kumite'], y: 340, size: 84 });
+  C.iconosPruebas(ctx, C.cl((f - 20) / 60) * 4, 540, 1330);
+};
+</script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>plano N</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+const { U } = C;
+
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 20 });
+window.DURACION = 3.5;
+const { cargarPoses } = await import('../../../../animacion/3d/karateka3d.js'); Object.assign(P, cargarPoses(['neutra']));
+const CAM8 = { centro: [0, 1.02, 0], distancia: 7.0, azimut: 0, elevacion: 3, fov: 26 };
+window.render = (t) => {
+  const s = U.easeInOut ? U.easeInOut(U.prog(t, 0.2, 1.4)) : U.prog(t, 0.2, 1.4);
+  const base = C.mezclar(P['kokutsu-dachi'], P.neutra, 0.3 * s);
+  const a = U.prog(t, 0.3, 1.5);
+  const p = { ...base, tronco: { ...(base.tronco || {}), adelante: 22 * a }, brazoD: { adelante: -59 + 70 * a, abre: 5.6 + 8 * a, gira: 0 }, codoD: 115 - 105 * a, manoD: 0 };
+  k.colocar(0, 0, 20); k.aplicarPose(p);
+  k.cara({ cejas: 0.5, sonrisa: 0.1, parpadeo: 0, mirada: [0, -0.2] });
+  C.camara(esc, CAM8);
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Si te molesta,', 'no fuerces'], { y: 268 });
+  // aviso de seguridad (suave), ≥2 s
+  const q = U.prog(t, 0.9, 1.2);
+  if (q > 0) { ctx.save(); ctx.globalAlpha = q; const x = 540, y = 1380, w = 800, h = 110;
+    ctx.fillStyle = 'rgba(244,239,230,0.96)'; ctx.fillRect(x - w / 2, y, w, h); ctx.strokeStyle = C.TINTA; ctx.lineWidth = 6; ctx.strokeRect(x - w / 2, y, w, h);
+    ctx.fillStyle = C.TINTA; ctx.font = '700 62px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Consulta a tu profesor', x, y + 77); ctx.restore(); }
+};
+</script></body></html>

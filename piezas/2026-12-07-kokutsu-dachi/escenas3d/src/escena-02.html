@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+import { Diagrama3D } from "../../../../animacion/3d/diagrama3d.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+const d = new Diagrama3D(esc, k);
+
+window.DURACION = 3.0;
+const p0 = C.oscila(2.5);   // continuidad con el final del plano 1
+window.render = (t) => {
+  k.colocar(0, 0, 90); k.aplicarPose(C.kokutsu(P, 0));
+  k.cara({ cejas: 0.15, parpadeo: 0, mirada: [0.3, 0] });
+  C.camara(esc, { ...C.PERFIL, distancia: 7.9, centro: [0.1, 0.8, 0] }, { ...C.PERFIL, distancia: 7.25, centro: [0.1, 0.89, 0] }, U.easeOut(U.prog(t, 0, 2.2)));
+  d.limpiar(); d.cdm({ alfa: U.prog(t, 0.9, 1.2) });
+  esc.dibujar(ctx, { vineta: true });
+  const s = Math.max(0, t - 0.15);
+  C.barraPeso2(ctx, 0.7 + (p0 - 0.7) * Math.exp(-4.5 * s) * Math.cos(9 * s), { y: 1530, grosor: 44 });
+  C.tarjeta(ctx, t, ['Suele enseñarse', '70/30'], { y: 262 });
+};
+</script></body></html>

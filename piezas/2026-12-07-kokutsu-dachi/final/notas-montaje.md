@@ -1,0 +1,8 @@
+# Notas de montaje: kokutsu-dachi (9 dic 2026)
+- Vídeo: planos 01-09 en corte seco (75+90+75+75+75+90+75+105+90 = 750 fotogramas, 25,0 s), comprobados con ffprobe (cuadran con plan.md, sin re-render), 1080x1920, 30 fps, H.264 CRF 18 -preset veryfast, yuv420p, faststart. Texto ya en los planos; sin subtítulos quemados. Vistos inicio, 12,5 s y 24,6 s: se leen.
+- Voz: Kokoro em_santa (sid 53), sherpa-onnx, `herramientas/voz-kokoro.py` con `voz/locucion-voz.txt`; velocidades 1,2/1,3/1,2/1,1/1,1/1,2/1,1/1,2/1,1. Entradas = inicio del plano + 0,06 s (f01 +0,12, f03 +0,14). Voz acaba en 23,47 s. Texto íntegro, sin recortes. Wavs en `voz/f01-f09.wav`. Grafía de voz: «kokutsu-dachi», «Shotokan», «setenta por ciento», «noventa grados».
+- Audio propio sintetizado (`voz/fondo.wav`, numpy, sin derechos, sin `animacion/musica/`): cama suave de acorde que se apaga a 24,5 s, tap (0,05), ticks al asentar la barra (3,0), whoosh (8,0), tick de rodilla (11,0), golpe de error (13,6), ding al alinear (15,2), clic de visto (22,4). Ducking sidechain de voz.py: fondo -9,8 dB con voz; voz 22 dB sobre el fondo (fondo muy discreto; subir `--fondo-db` si Jorge lo quiere más presente).
+- Nivel: -16,0 LUFS integrados, pico real -1,4 dBFS, AAC 192 kbps 48 kHz.
+- Portada: fotograma 0 con banda de papel y «KOKUTSU-DACHI» (100 px) / «¿Cuánto peso atrás?» (56 px, rojo), Inter ExtraBold, dentro de la zona segura (y 1350-1570). Conserva el titular del plano 1 arriba.
+- Palabras a vigilar de oído (no puedo escuchar): «kokutsu-dachi» (ko-kut-su da-chi), «Shotokan», «setenta por ciento», «dachi» (ch), ritmo rápido en f02/f06 (1,2-1,3x).
+- Crédito de voz: Kokoro-82M + sherpa-onnx, Apache 2.0, sin atribución obligatoria. Extra: `final/reel-sin-voz.mp4` (solo fondo).

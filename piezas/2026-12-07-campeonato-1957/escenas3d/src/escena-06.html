@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './campeonato.js';
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+const gim = C.crearPabellon().colocar(0, -1, 0); gim.raiz.scale.setScalar(0.55); esc.escena.add(gim.raiz);
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30), g = f / 75;
+  gim.alzar(C.cl((f - 16) / 30));
+  esc.orbita({ centro: [0, 0.8, -1], distancia: 24 - 2 * g, azimut: 22 - 8 * g, elevacion: 9, fov: 30 });
+  esc.dibujar(ctx);
+  C.lineaTiempo(ctx, C.cl(f / 20), [{ x: 0.7, q: 0.1, label: '20 oct', sub: '1957', rojo: true }], { y: 1330, size: 96 });
+  C.tarjeta(ctx, f, 0, { lineas: ['20 oct 1957:', 'Tokio, All Japan'], y: 340, size: 72 });
+  C.texto(ctx, 'Tokio', 540, 600, 96, { alpha: C.ease((f - 40) / 10) });
+};
+</script></body></html>

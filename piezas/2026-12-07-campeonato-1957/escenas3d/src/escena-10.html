@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./campeonato.js";
+const { esc, P, ctx } = C.iniciar({ modo: 'papel' });
+const k = C.crearKarateka(esc); k.colocar(0, 0, 0);
+window.DURACION = 102 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  const g = C.ease((f - 6) / 30);
+  k.aplicarPose(C.mezclar(P['pies-juntos'], P.rei, g));
+  if (f < 54) esc.orbita({ centro: [0, 1, 0], distancia: 7, elevacion: 3, fov: 26 });
+  else esc.orbita({ centro: [0, 1.5, 0], distancia: 3.2, elevacion: 3, fov: 26 });
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, f, 0, { lineas: ['Según la JKA:', 'el primero'], y: 340, size: 84 });
+};
+</script></body></html>

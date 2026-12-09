@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 2 (tramo A) · fotogramas 84-144 · T global = 84/30 + t
+import * as E from './entreno.js';
+const ctx = document.getElementById('c').getContext('2d');
+const { esc, k, P } = E.crearToma({ sensei: false }); const { U, mezclar } = E; const F0 = 84 / 30; window.DURACION = 60 / 30;
+const cam = (a, b, p) => ({ ...a, ...Object.fromEntries(Object.keys(b).map(n => [n, a[n] + (b[n] - a[n]) * p])) });
+window.render = (t) => { const T = F0 + t, p = Math.min(1, t / window.DURACION), q = t + 0.4; window.EMAKI.fondoPapel(ctx);
+  const e = Math.sin(Math.min(1, t / 1.0) * Math.PI);
+  k.aplicarPose(mezclar(P.neutra, P['encoge-hombros'], 0.55 * e), { suelo: true }); k.cara({ ...E.CARAS.seguro });
+  esc.orbita(cam(E.CAMS.cerca, { distancia: 2.8 }, p)); esc.dibujar(ctx);
+  E.nubeTurrones(ctx, 540, 400, Math.max(0, Math.min(1, (t * 30 - 6) / 15)), { size: 1.1 }); E.tarjeta(ctx, q, 'Diez días de turrón.', { y: 1380 });
+};
+</script></body></html>

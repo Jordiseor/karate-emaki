@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kokutsu.js";
+import { Diagrama3D } from "../../../../animacion/3d/diagrama3d.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+const d = new Diagrama3D(esc, k);
+window.DURACION = 2.5;
+window.render = (t) => {
+  k.colocar(0, 0, 35); k.aplicarPose(C.kokutsu(P, 0));
+  k.cara({ cejas: 0.2, parpadeo: 0, sonrisa: 0.2, mirada: [0, 0] });
+  C.camara(esc, { ...C.FRONTAL34, distancia: 7.2, centro: [0, 0.9, 0] });
+  esc.dibujar(ctx, { vineta: true });
+  const r = C.pxP(esc, k, 'rodillaD'), s = C.pxP(esc, k, 'rodillaD', 0.02), pu = C.pxP(esc, k, 'puntaD', 0.02);
+  const a = U.easeOut(U.prog(t, 0.5, 1.2));
+  C.punteada(ctx, r.x, r.y + 30, U.lerp(r.x, s.x, a), U.lerp(r.y + 30, s.y, a), { grosor: 9, color: C.TINTA });
+  const m = U.easeOut(U.prog(t, 1.2, 1.6));
+  if (m > 0) { ctx.save(); ctx.globalAlpha = m; ctx.fillStyle = C.ROJO; ctx.strokeStyle = C.PAPEL; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(pu.x, pu.y, 22, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  C.tarjeta(ctx, t, ['Rodilla sobre', 'los dedos'], { y: 262 });
+};
+</script></body></html>
