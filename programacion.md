@@ -38,7 +38,17 @@ Cuando Jorge aprueba una pieza y Marketing tiene `final/copy.md`, el Sensei la p
 - Vídeo y portada desde el repositorio público: `https://raw.githubusercontent.com/Jordiseor/karate-emaki/main/piezas/<id>/final/reel.mp4` y `portada.png` (haz push antes de programar).
 - Texto: sección «Instagram Reels» + hashtags, sin crédito de la voz (Jorge no lo quiere en el texto: el crédito CC BY va en `CREDITOS.md`, enlazado desde el perfil). Primer comentario: «Comentario fijado».
 - Apunta el id y el `plannerUrl` de Metricool en `piezas/<id>/final/publicacion.md` y pon la pieza en `programada`. Comprueba con `getScheduledPosts` que sigue pendiente.
-- Tras la fecha, pásala a `publicada`. TikTok y YouTube, cuando Jorge los conecte.
+- Tras la fecha, pásala a `publicada`.
+
+### TikTok y YouTube Shorts (pedido por Jorge el 9 dic 2026)
+
+Jorge quiere publicar también en TikTok y YouTube Shorts. El 9 dic solo estaba conectado Instagram en Metricool; conectar las cuentas lo hace Jorge (es tocar el perfil). Mientras tanto, y en cada producción:
+- Mira `getBrandSettings` → `networksData`. En cuanto aparezcan TikTok o YouTube, avisa a Jorge en el buzón y aplica esto sin esperar a nadie más.
+- Cada reel aprobado se programa en las tres redes en la misma publicación de Metricool (mismo vídeo, misma fecha y hora del calendario). Las piezas ya programadas y aún pendientes se actualizan con `updateScheduledPost` para añadir las dos redes (conservando todo lo demás).
+- **TikTok:** `tiktokData` con `privacyOption: PUBLIC_TO_EVERYONE`, `isAigc: true` (voz sintética), `autoAddMusic: false`, comentarios, dúos y stitch activados; texto = sección «TikTok» de `final/copy.md` (si no existe, el de Instagram recortado por Marketing, con 3–5 hashtags).
+- **YouTube:** `youtubeData` con `type: short`, `privacy: public`, `madeForKids: false`, `category: EDUCATION`, `isAiGeneratedContent: false` (animación no realista), `title` ≤ 100 caracteres de la sección «YouTube» de `final/copy.md` (Marketing la escribe: título con gancho + descripción corta con fuentes). Los carruseles no van a YouTube; a TikTok sí, como carrusel de fotos.
+- Marketing añade a cada `copy.md` las secciones «TikTok» y «YouTube» desde ahora, también en las piezas ya aprobadas y pendientes de salir.
+- Métricas: cuando haya datos de TikTok y YouTube en Metricool, una fila por pieza y red en `metricas.csv`.
 
 ## Métricas desde Metricool (desde el 17 nov 2026)
 
