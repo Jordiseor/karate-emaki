@@ -29,21 +29,22 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Vie 4 dic | 12:20 | Carrusel: Dōjō kun y niju kun (`2026-11-30-dojo-kun`) | Historia | Publicado 4 dic (https://www.instagram.com/p/DghlbkziF2A/) |
 | Sáb 5 dic | 19:30 | Se te suelta el obi en pleno examen (`2026-12-01-obi-suelto`) | Anécdotas y humor | Publicada 5 dic (https://www.instagram.com/reel/Dgk7by8Pj7R/) |
 | Lun 7 dic | 19:30 | Age-uke no es un muro: es un desvío (`2026-12-01-age-uke`) | Ciencia | Publicada 7 dic (https://www.instagram.com/reel/DgqGVSwKh_2/) |
-| Mié 9 dic | 19:30 | Osu: la palabra que lo dice todo (`2026-12-01-osu`) | Curiosidades | Programada (453914075), aprobada 4 dic |
+| Mié 9 dic | 19:30 | Osu: la palabra que lo dice todo (`2026-12-01-osu`) | Curiosidades | Publicada 9 dic (https://www.instagram.com/reel/DgvOliehKti/) |
 | Sáb 12 dic | 19:30 | Por qué te quitan el punto aunque llegue (`2026-12-04-punto-zanshin`) | Competición | Programada (457492460), aprobada 7 dic |
 | Lun 14 dic | 19:30 | Itosu y el karate que entró en las aulas (`2026-12-04-itosu`) | Historia | Programada (457492497), aprobada 7 dic |
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Programada (457492514), aprobada 7 dic |
 | Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Programado (453914099), aprobado 4 dic |
-| Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Aprobación de Jorge (portada rehecha 8 dic) |
-| Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Aprobación de Jorge (9 dic) |
-| Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Aprobación de Jorge (9 dic) |
-| Sáb 26 dic | 19:30 | Diccionario del dōjō (`2026-12-07-diccionario-dojo`) | Anécdotas y humor | Aprobación de Jorge (9 dic) |
-| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Montada (9 dic), revisión |
-| Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Montada (9 dic), revisión |
-| Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Montada (9 dic), revisión |
-| Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Aprobación de Jorge (8 dic); propuesto jue 31 dic 19:30 |
+| Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Programada (462093711), aprobada 9 dic |
+| Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Programada (462094273), aprobada 9 dic |
+| Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Programada (462094300), aprobada 9 dic |
+| Sáb 26 dic | 19:30 | Diccionario del dōjō (`2026-12-07-diccionario-dojo`) | Anécdotas y humor | Programada (462094316), aprobada 9 dic |
+| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Aprobación de Jorge (10 dic) |
+| Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Aprobación de Jorge (10 dic) |
+| Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Aprobación de Jorge (10 dic) |
+| Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Programado jue 31 dic 19:30 (462094340), aprobado 9 dic |
 
 Notas:
+- 10 dic (producción, Sensei): osu publicada. Jorge aprobó el 9 dic primer día con el obi, alcance, sensei, diccionario y tres uke: programados (sáb 19, lun 21, mié 23, sáb 26, jue 31). Campeonato 1957, kokutsu-dachi y primer entreno revisados y a aprobación. Sin huecos en 2 semanas; faltan reels desde el lun 4 ene.
 - 9 dic (producción, Sensei): alcance del hombro, sensei y diccionario del dōjō revisados y a aprobación de Jorge. Campeonato 1957, kokutsu-dachi y primer entreno animados y montados. Osu sale hoy 19:30. Sin huecos en 2 semanas.
 - 8 dic (producción, Sensei): age-uke publicada. Primer día con el obi (portada nueva) y carrusel tres uke a aprobación de Jorge. Alcance, sensei y diccionario animados y montados; campeonato 1957, kokutsu-dachi y primer entreno con storyboard. Sin huecos en 2 semanas.
 - 7 dic (producción, Sensei): obi suelto publicado (sáb 5). Punto y zanshin (sáb 12), Itosu (lun 14) y kiba-dachi (mié 16) montados y a aprobación de Jorge; primer día con el obi montado (portada a rehacer). Sin huecos en 2 semanas. Jorge aprueba los tres: programados en Metricool (sáb 12, lun 14, mié 16).
