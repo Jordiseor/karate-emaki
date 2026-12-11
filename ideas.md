@@ -1,19 +1,6 @@
 # Banco de ideas
 
-Última poda: 4 dic 2026 (semana 49). Lo movido está íntegro en `archivo/ideas-2026-11.md` (noviembre) y `archivo/ideas-2026-12.md` (elegidas de diciembre).
-
-## Recomendaciones de métricas vigentes
-
-Fuente: `informes/2026-11.md` (11 reels, 14–28 nov; muestra pequeña, orientativo).
-
-1. Hecha en producción: Técnica con gancho de pregunta, como hikite. Ya la tienen age-uke (1 dic) y tres-uke (4 dic); medir al publicar.
-2. Vigente: los bucles se miden aparte. Tatami helado (retención 0,90 por el bucle, 3 dic) y obi suelto (bucle de 12 s). Marcarlos en `metricas.csv` y no compararlos con el resto.
-3. Vigente: la próxima Curiosidades es osu (mié 9 dic), con primer plano de gesto en t=0. Comparar el salto a 3 s con el 41,5 % del pilar.
-
-## Reunión del 7 dic 2026: puntuación (gancho + encaje + viabilidad + valor)
-
-Propuestas íntegras en `archivo/propuestas-2026-12-07.md`; tendencias en `informes/tendencias-2026-12-07.md`.
-Elegidas: alcance del hombro 19, diccionario del dōjō 19, sensei 18, kokutsu-dachi 18 (reserva), POV primer entreno 18, campeonato 1957 17 (Historia, por peso del pilar). A candidatas: kiai 18, tipos de alumnos 18, kagami biraki 17, dónde miras 17, dōjō templo 17, propósitos 17. Quedan en el archivo: expectativa vs realidad 17, «otra vez» 17, yoko-geri 17, empate senshu/hantei 17 (para el sáb 9 ene si se confirma Tbilisi), cinturón y error 17, ¿dato o leyenda? 17, 1922 Tokio 15 (solapa con la línea temporal), Chintō 15, giro de kata 16, compañero de las katas 16, POV del turrón (= POV primer entreno).
+Última poda: 11 dic 2026 (semana 50). Lo movido está íntegro en `archivo/ideas-2026-12.md` (sección «Movido desde ideas.md el 11 dic 2026»: recomendaciones de métricas, reunión del 7 dic, notas de la reserva).
 
 ## Elegidas (tienen pieza en `piezas/`)
 
@@ -56,7 +43,8 @@ Elegidas: alcance del hombro 19, diccionario del dōjō 19, sensei 18, kokutsu-d
 
 ## Reserva (candidatas vigentes, 7 dic)
 
-Kokutsu-dachi pasa a elegida. Se suben a la oficina 6 nuevas de la reunión del 7 dic (fichas en `archivo/propuestas-2026-12-07.md`). Quién trajo el karate a España sigue bloqueada.
+Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
+
 
 | Candidata | Pilar | Puntos | Nota |
 | --- | --- | --- | --- |
@@ -74,8 +62,6 @@ Kokutsu-dachi pasa a elegida. Se suben a la oficina 6 nuevas de la reunión del 
 | Dōjō: de la sala del templo a tu gimnasio | Curiosidades | 17 | 7 dic |
 | Propósitos de año nuevo del karateka | Anécdotas y humor | 17 | 7 dic; alternativa al POV del 2 ene |
 
-POV cinturón (17) se convirtió en 2026-12-04-primer-dia-obi; su ficha está en `archivo/ideas-2026-11.md`.
-Descartadas (fichas y motivo en `archivo/ideas-2026-11.md`): corrige al karateka, gyaku-zuki y hombro, tiempo de contacto, kata sin puntos WKF, kangeiko, makiwara.
 
 ### Fichas de la reserva
 
