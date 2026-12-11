@@ -44,6 +44,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Programado jue 31 dic 19:30 (462094340), aprobado 9 dic |
 
 Notas:
+- 11 dic (producción, Sensei): sin cambios; campeonato 1957, kokutsu-dachi y primer entreno siguen en aprobación. Sin huecos en 2 semanas; faltan reels desde el lun 4 ene (reunión del lun 14).
 - 10 dic (producción, Sensei): osu publicada. Jorge aprobó el 9 dic primer día con el obi, alcance, sensei, diccionario y tres uke: programados (sáb 19, lun 21, mié 23, sáb 26, jue 31). Campeonato 1957, kokutsu-dachi y primer entreno revisados y a aprobación. Sin huecos en 2 semanas; faltan reels desde el lun 4 ene.
 - 9 dic (producción, Sensei): alcance del hombro, sensei y diccionario del dōjō revisados y a aprobación de Jorge. Campeonato 1957, kokutsu-dachi y primer entreno animados y montados. Osu sale hoy 19:30. Sin huecos en 2 semanas.
 - 8 dic (producción, Sensei): age-uke publicada. Primer día con el obi (portada nueva) y carrusel tres uke a aprobación de Jorge. Alcance, sensei y diccionario animados y montados; campeonato 1957, kokutsu-dachi y primer entreno con storyboard. Sin huecos en 2 semanas.
