@@ -37,11 +37,15 @@
 | 2026-12-07-alcance-zuki · ¿Cuánto avanza tu hombro al girar la cadera? | Ciencia | investigacion (dosier 7 dic) | lun 21 dic |
 | 2026-12-07-sensei-significado · Sensei: literalmente, «nacido antes» | Curiosidades | investigacion (dosier 7 dic) | mié 23 dic |
 | 2026-12-07-diccionario-dojo · Diccionario del dōjō: lo que dice el sensei y lo que oyes | Anécdotas y humor | investigacion (dosier 7 dic) | sáb 26 dic |
-| 2026-12-07-campeonato-1957 · El primer campeonato de Japón (1957) y el año que murió Funakoshi | Historia | elegida | lun 28 dic |
-| 2026-12-07-kokutsu-dachi · Kokutsu-dachi: ¿dónde está tu peso de verdad? | Técnica | elegida (de la reserva) | mié 30 dic |
-| 2026-12-07-primer-entreno-ano · POV: el primer entrenamiento del año | Anécdotas y humor | elegida | sáb 2 ene |
+| 2026-12-07-campeonato-1957 · El primer campeonato de Japón (1957) y el año que murió Funakoshi | Historia | aprobada 11 dic; programada | lun 28 dic |
+| 2026-12-07-kokutsu-dachi · Kokutsu-dachi: ¿dónde está tu peso de verdad? | Técnica | aprobada 11 dic; programada | mié 30 dic |
+| 2026-12-07-primer-entreno-ano · POV: el primer entrenamiento del año | Anécdotas y humor | aprobada 11 dic; programada | sáb 2 ene |
+| 2026-12-14-mawashi-pie-apoyo · Mawashi-geri: el fallo del pie de apoyo | Técnica | investigacion (dosier 14 dic, parcial) | lun 4 ene |
+| 2026-12-14-carta-reyes · Carta a los Reyes de un karateka | Anécdotas y humor | investigacion (dosier 14 dic) | mié 6 ene |
+| 2026-12-14-kiai-fuerza · ¿Sirve de algo el kiai? | Ciencia | investigacion (dosier 14 dic) | sáb 9 ene |
+| 2026-12-14-kagami-biraki · Kagami biraki: el espejo que se rompe | Curiosidades (carrusel) | investigacion (dosier 14 dic) | quincena 11–24 ene (lun 11 ene) |
 
-## Reserva (candidatas vigentes, 7 dic)
+## Reserva (candidatas vigentes, 14 dic)
 
 Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 
@@ -49,18 +53,24 @@ Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 | Candidata | Pilar | Puntos | Nota |
 | --- | --- | --- | --- |
 | Estas katas se llamaban de otra forma (interactivo) | Curiosidades | 17 | ficha abajo |
-| ¿Dato o leyenda? (interactivo) | — | 17 | sin ficha; sin mención desde el 23 nov: confirmar con el Sensei |
+| ¿Dato o leyenda? Cinco historias del karate (carrusel) | Curiosidades | 17 | ficha en `archivo/propuestas-2026-12-14.md` (14 dic) |
 | ¿Quién trajo el karate a España? | Historia | — | bloqueada: sin fuente ni dosier previo |
 | Regalos de Navidad | Anécdotas y humor (carrusel) | 18 | ficha en `archivo/propuestas-2026-11-30.md` |
-| Mawashi-geri y el pie de apoyo | Técnica | 17 | ídem |
 | Romper ladrillos | Curiosidades | 17 | ídem; el 30 nov se apuntó como no elegida (riesgo de seguridad): confirmar |
 | Contar en japonés | Anécdotas y humor | 17 | ídem |
-| ¿Por qué gritas al golpear? El kiai | Ciencia | 18 | 7 dic; fisiología del kiai, sin exagerar el efecto |
 | Tipos de alumnos en el dōjō | Anécdotas y humor (carrusel) | 18 | 7 dic; para etiquetar al compañero |
-| Kagami biraki: el espejo que se rompe | Curiosidades (carrusel) | 17 | 7 dic; para el lun 11 ene, costumbre de algunos dōjōs |
 | ¿Dónde miras cuando haces kata? | Técnica | 17 | 7 dic; metsuke |
 | Dōjō: de la sala del templo a tu gimnasio | Curiosidades | 17 | 7 dic |
 | Propósitos de año nuevo del karateka | Anécdotas y humor | 17 | 7 dic; alternativa al POV del 2 ene |
+| Zenkutsu-dachi: ¿vía de tren o cuerda floja? | Técnica | 17 | 14 dic; solapa algo con zenkutsu de nov (base lateral) |
+| Kata por equipos: ¿puntúa el bunkai? | Competición | 16 | 14 dic; reglamento WKF de kata; 3 karatekas + rival |
+| Tu kata en la cabeza vs en el espejo | Anécdotas y humor | 17 | 14 dic |
+| Etiqueta a tu pareja de entreno | Anécdotas y humor (carrusel) | 17 | 14 dic; para compartir |
+| El boxeador contra el maestro: ¿pasó de verdad? | Historia | 16 | 14 dic; Motobu, contado como leyenda |
+| «Una última vez»: la cuenta que nunca llega | Anécdotas y humor | 16 | 14 dic; verificar «mō ichido» |
+| El día que el judo invitó al karate (1922) | Historia | 15 | 14 dic; solapa con la línea temporal |
+| Carrusel gyaku-zuki: 5 fallos | Técnica (carrusel) | 15 | 14 dic; muchas poses; solapa con alcance |
+| El «primer sensei» de Madrid | Historia | — | 14 dic; Shitō-ryū; solo con fuente (ver la bloqueada) |
 
 
 ### Fichas de la reserva

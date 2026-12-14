@@ -1,4 +1,4 @@
-# Calendario KARATE EMAKI: 14 de noviembre al 10 de enero de 2027
+# Calendario KARATE EMAKI: 14 de noviembre al 24 de enero de 2027
 
 Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miércoles y sábado a las 19:30. Un interactivo cada 2 semanas. Nunca dos piezas de humor seguidas.
 
@@ -38,12 +38,17 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Programada (462094273), aprobada 9 dic |
 | Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Programada (462094300), aprobada 9 dic |
 | Sáb 26 dic | 19:30 | Diccionario del dōjō (`2026-12-07-diccionario-dojo`) | Anécdotas y humor | Programada (462094316), aprobada 9 dic |
-| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Aprobación de Jorge (10 dic) |
-| Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Aprobación de Jorge (10 dic) |
-| Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Aprobación de Jorge (10 dic) |
+| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Programada (467230174), aprobada 11 dic |
+| Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Programada (467230197), aprobada 11 dic |
+| Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Programada (467230219), aprobada 11 dic |
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Programado jue 31 dic 19:30 (462094340), aprobado 9 dic |
+| Lun 4 ene | 19:30 | Mawashi-geri: el fallo del pie de apoyo (`2026-12-14-mawashi-pie-apoyo`) | Técnica | Investigación (14 dic) |
+| Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Investigación (14 dic) |
+| Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Investigación (14 dic) |
+| Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Investigación (14 dic) |
 
 Notas:
+- 14 dic (reunión de ideas, Sensei): Jorge aprobó el 11 dic campeonato 1957, kokutsu-dachi y primer entreno: programados (lun 28, mié 30, sáb 2). Semana del 4 ene cubierta: mawashi-geri (lun 4), carta a los Reyes (mié 6), kiai (sáb 9); carrusel kagami biraki el lun 11 ene. Faltan reels desde el lun 11 ene.
 - 11 dic (producción, Sensei): sin cambios; campeonato 1957, kokutsu-dachi y primer entreno siguen en aprobación. Sin huecos en 2 semanas; faltan reels desde el lun 4 ene (reunión del lun 14).
 - 10 dic (producción, Sensei): osu publicada. Jorge aprobó el 9 dic primer día con el obi, alcance, sensei, diccionario y tres uke: programados (sáb 19, lun 21, mié 23, sáb 26, jue 31). Campeonato 1957, kokutsu-dachi y primer entreno revisados y a aprobación. Sin huecos en 2 semanas; faltan reels desde el lun 4 ene.
 - 9 dic (producción, Sensei): alcance del hombro, sensei y diccionario del dōjō revisados y a aprobación de Jorge. Campeonato 1957, kokutsu-dachi y primer entreno animados y montados. Osu sale hoy 19:30. Sin huecos en 2 semanas.
