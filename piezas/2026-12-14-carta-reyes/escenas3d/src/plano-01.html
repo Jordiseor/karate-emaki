@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>carta-reyes plano 01</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./carta.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 3;
+const mak = C.crearMakiwara(); esc.escena.add(mak.raiz);
+const A = C.CAM.medio, B = { ...A, distancia: 5.6 };
+window.render = (t) => {
+  const F = t * 30;
+  k.colocar(0, 0, 0); k.aplicarPose(P['osu-puno-pecho']); k.cara({ cejas: 0.8, ojos: 1, sonrisa: 0.6 });
+  C.camara(esc, A, B, U.prog(F, 0, 90));
+  // makiwara quieto entra con rebote en f50
+  const q = U.prog(F, 50, 66); mak.raiz.visible = F >= 50;
+  const y = q >= 1 ? 0 : 1.2 * (1 - U.easeIn ? 1 - q * q : 1 - q) * Math.max(0, 1 - q);
+  const rb = q >= 1 ? 0 : Math.abs(Math.cos(q * 5.5)) * 0.35 * (1 - q) * (1 - q);
+  mak.poner({ x: 0.62, y: Math.max(0, rb), z: -0.1, rotY: -20 });
+  esc.dibujar(ctx, { vineta: true });
+  C.carta(ctx, { abre: U.prog(F, 0, 18), foco: 0, escribe: [1, U.prog(F, 6, 40), 0, 0], sellos: [0, U.prog(F, 45, 65)] });
+  C.cartel(ctx, 'makiwara = poste de golpeo', { y: 715, p: U.prog(F, 56, 66) });
+  C.tarjeta(ctx, t, ['Solo pido', 'un makiwara'], { y: 1420 });
+};
+</script></body></html>

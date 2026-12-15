@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U, THREE } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3;
+const saco = C.crearSaco(esc, { pos: [0.75, 0], dir: 90 });
+window.render = (t) => {
+  C.camara(esc, { ...C.CAM.perfil, distancia: 8.6, centro: [0.25, 1.5, 0] });
+  const f = C.cicloGolpe(t, 0.1, 1.0), tt = (t - 0.1) % 1.0;
+  k.colocar(0, 0, 90); k.aplicarPose(C.golpe(P, 'gyaku', f));
+  k.cara(C.mezclarCara(C.NEUTRA, C.CARAS.kiai, f > 0.9 ? 1 : 0));
+  saco.vaiven(t, 0.22 + Math.floor((t - 0.1) / 1.0) * 1.0 - ((t - 0.1) % 1.0 < 0.12 ? 1.0 : 0), 1);
+  esc.dibujar(ctx, { vineta: true });
+  const c = esc.proyectar(k.punto('cabeza'));
+  if (f > 0.95 || (tt > 0.12 && tt < 0.3)) C.ondaGrito(ctx, c.x + 140, c.y + 40, U.clamp((tt - 0.12) / 0.3, 0.05, 1), t, {});
+  const q = U.easeOut(U.clamp((t - 0.7) / 0.5, 0, 1));
+  const gris = t > 1.4;
+  if (q > 0) { C.marcador(ctx, 0.42, 0.52, { y: 470, w: 520, h: 300, gris: gris, alfa: q * (gris ? 0.8 : 1) }); }
+  if (gris) C.interrogacion(ctx, 540, 590, 170, { alfa: U.easeOut(U.clamp((t - 1.4) / 0.4, 0, 1)), color: C.TINTA });
+  C.tarjeta(ctx, 1, ['¿Y en el golpe', 'de karate?'], { y: 250 });
+  if (q > 0) C.selloIlustracion(ctx);
+};
+</script></body></html>

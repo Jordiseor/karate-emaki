@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiai · plano 3</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U } = C;
+const { ctx, esc, k } = C.iniciar({ rumbo: 90 });
+k.raiz.visible = false;      // fondo dōjō sin figuras: el marcador no tapa la cabeza de nadie
+window.DURACION = 3;
+window.render = (t) => {
+  C.camara(esc, C.CAM.perfil);
+  esc.dibujar(ctx, { vineta: true });
+  const e = U.easeOut(U.prog(t, 0.2, 1.7));
+  const a = 0.42 * e, b = (0.42 + 0.10 * U.easeOut(U.prog(t, 0.9, 2.0))) * e;   // b un pelín más que a
+  C.marcador(ctx, a, b, { y: 560, alfa: U.prog(t, 0, 0.2) });
+  C.selloIlustracion(ctx);
+  C.tarjeta(ctx, 1, ['Gritar ayuda…', 'un poco']);
+};
+</script></body></html>

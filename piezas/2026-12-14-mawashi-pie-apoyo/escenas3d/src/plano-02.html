@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mawashi plano 02</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./mawashi.js";
+const { U } = C;
+const S = C.iniciar({ escala: 0.5 }); const { ctx, esc, P, naranja, blanco } = S;
+const CEN = { ...C.CAM.cenital, centro: [0.22, 0.2, 0.1] };
+window.DURACION = 2.5;
+const anB = C.anillo(esc);
+window.render = (t) => {
+  const f = t / 2.5, u = U.easeInOut(U.clamp(f * 1.1, 0, 1)) * 0.9;
+  const sac = 0.012 * Math.sin(t * 40) * U.prog(t, 1.0, 1.6) * (1 - U.prog(t, 1.6, 2.4));
+  C.poner(naranja, C.patada(P, 0), -0.5, 0);
+  C.poner(blanco, C.patada(P, u, { h: u * 0.45 + sac * 4, p: 0 }), 0.5, 0);
+  C.bajoApoyo(anB, blanco, { escala: C.latido(t) });
+  C.camara(esc, CEN); esc.dibujar(ctx, { vineta: true });
+  const a = C.pto(esc, blanco, 'cadera', 0.05);
+  C.flechaRota(ctx, a.x - 130, a.y + 40, a.x + 130, a.y - 60, U.prog(t, 0.3, 1.2), { alfa: U.prog(t, 0.2, 0.6) });
+  C.tarjeta(ctx, t, ['El pie se queda clavado']);
+};
+</script></body></html>

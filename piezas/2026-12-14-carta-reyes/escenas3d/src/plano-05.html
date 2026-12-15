@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>carta-reyes · plano NN</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./carta.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2.5;
+const sen = C.crearSensei(esc);
+// bocadillo con la cola hacia ARRIBA (la de carta.js sale por abajo)
+function bocArriba(ctx, txt, x, y, cx, cy, p) { if (p <= 0) return; const e = U.easeBack(U.clamp(p)); ctx.save(); ctx.translate(x, y); ctx.scale(e, e); ctx.font = '900 64px Arial, Helvetica, sans-serif';
+  const w = ctx.measureText(txt).width + 80, h = 124; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = C.TINTA; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(20, -h / 2 + 3); ctx.lineTo(cx - x, cy - y); ctx.lineTo(70, -h / 2 + 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillRect(18, -h / 2 - 2, 54, 10); ctx.fillStyle = C.TINTA; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 3); ctx.restore(); }
+const ez = (t, a, b) => U.easeOut(U.prog(t, a, b));
+window.render = (t) => {
+  k.colocar(-0.55, 0, 25); k.aplicarPose(P.neutra); k.cara({ cejas: 0.5, sonrisa: 0.3, ojos: 1 });
+  sen.colocar(0.4, 0, -60); sen.aplicarPose(C.asentir(P, t, 1.6));
+  C.camara(esc, C.CAM.tres4, C.CAM.cuerpo, U.easeInOut ? U.easeInOut(U.prog(t, 0, 2.5)) * 0.4 : 0);
+  esc.dibujar(ctx, { vineta: true });
+  C.carta(ctx, { abre: 1, foco: 2, size: 46, escribe: [1, 1, 1, 1], sellos: [0, 1, 1, ez(t, 0.25, 0.65)] });
+  bocArriba(ctx, 'ya está', 560, 930, 700, 790, U.prog(t, 1.0, 1.35));
+  C.tarjeta(ctx, t, ['Un sensei que', 'diga «ya está»'], { y: 1420 });
+};
+</script></body></html>

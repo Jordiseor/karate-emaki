@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiai · plano 1</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+const saco = C.crearSaco(esc, { pos: [0.75, 0], dir: 90 });
+window.DURACION = 3;
+const T = 1.0, T0 = 0.2;           // impacto (0,12 s tras T0) ~ f6; f0 ya en movimiento (ciclo previo)
+window.render = (t) => {
+  const t0 = T0 - 0.12 - T;            // impactos en T0, T0+1, T0+2 (s)
+  const f = C.cicloGolpe(t, t0, T), n = Math.floor((t - T0 + 0.5) / T), imp = T0 + n * T;
+  k.colocar(0, 0, 90); k.aplicarPose(C.golpe(P, 'choku', f));
+  k.cara(C.mezclarCara(C.NEUTRA, C.CARAS.kiai, (t >= imp && t < imp + 0.3) ? 1 : 0));
+  saco.vaiven(t, imp, 1);
+  const corte = t >= 2.4;
+  C.camara(esc, C.CAM.cara, { ...C.CAM.perfil }, corte ? 1 : U.easeInOut(t / 2.4) * 0.8);
+  esc.dibujar(ctx, { vineta: true });
+  if (!corte) {
+    const h = k.punto('cabeza'), c = C.px(esc, h.x + 0.1, h.y - 0.06, h.z), c2 = C.px(esc, h.x + 0.1, h.y - 0.06 + 1, h.z), sc = Math.abs(c.y - c2.y) / 700;
+    const q = t - imp, w = U.clamp(sc, 0.35, 1);
+    C.ondaGrito(ctx, c.x, c.y, U.clamp(q / 0.5, 0, 1) * (q > 0 && q < 0.55 ? 1 : 0), t, { r0: 60 * w + 20, r1: 330 * w + 40, grosor: 16 * Math.max(w, 0.6) });
+  } else { const p = saco.punto(); C.interrogacion(ctx, p.x, p.y - 330, 380, { escala: 0.8 + 0.2 * U.easeOut(U.prog(t, 2.4, 2.6)) }); }
+  C.tarjeta(ctx, 1, ['¿Fuerza o', 'solo ruido?']);
+};
+</script></body></html>

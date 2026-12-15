@@ -31,7 +31,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Lun 7 dic | 19:30 | Age-uke no es un muro: es un desvío (`2026-12-01-age-uke`) | Ciencia | Publicada 7 dic (https://www.instagram.com/reel/DgqGVSwKh_2/) |
 | Mié 9 dic | 19:30 | Osu: la palabra que lo dice todo (`2026-12-01-osu`) | Curiosidades | Publicada 9 dic (https://www.instagram.com/reel/DgvOliehKti/) |
 | Sáb 12 dic | 19:30 | Por qué te quitan el punto aunque llegue (`2026-12-04-punto-zanshin`) | Competición | Publicada 12 dic (https://www.instagram.com/reel/Dg29CFJibe7/) |
-| Lun 14 dic | 19:30 | Itosu y el karate que entró en las aulas (`2026-12-04-itosu`) | Historia | Programada (457492497), aprobada 7 dic |
+| Lun 14 dic | 19:30 | Itosu y el karate que entró en las aulas (`2026-12-04-itosu`) | Historia | Publicada 14 dic (https://www.instagram.com/reel/Dg8Gv6eBUsq/) |
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Programada (457492514), aprobada 7 dic |
 | Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Programado (453914099), aprobado 4 dic |
 | Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Programada (462093711), aprobada 9 dic |
@@ -42,12 +42,13 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Programada (467230197), aprobada 11 dic |
 | Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Programada (467230219), aprobada 11 dic |
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Programado jue 31 dic 19:30 (462094340), aprobado 9 dic |
-| Lun 4 ene | 19:30 | Mawashi-geri: el fallo del pie de apoyo (`2026-12-14-mawashi-pie-apoyo`) | Técnica | Storyboard (14 dic) |
-| Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Storyboard (14 dic) |
-| Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Storyboard (14 dic) |
-| Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Storyboard (14 dic) |
+| Lun 4 ene | 19:30 | Mawashi-geri: el fallo del pie de apoyo (`2026-12-14-mawashi-pie-apoyo`) | Técnica | Animada, a montaje (15 dic) |
+| Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Animada, a montaje (15 dic) |
+| Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Animada, a montaje (15 dic) |
+| Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Carrusel hecho, a montaje (15 dic) |
 
 Notas:
+- 15 dic (producción, Sensei): Itosu publicada (lun 14). Mawashi-geri, carta a los Reyes y kiai animados; carrusel kagami biraki hecho: los cuatro a montaje. Sin huecos en 2 semanas; faltan reels desde el lun 11 ene.
 - 14 dic (producción, Sensei): punto y zanshin publicada (sáb 12). Mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki con storyboard. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 14 dic (reunión de ideas, Sensei): Jorge aprobó el 11 dic campeonato 1957, kokutsu-dachi y primer entreno: programados (lun 28, mié 30, sáb 2). Semana del 4 ene cubierta: mawashi-geri (lun 4), carta a los Reyes (mié 6), kiai (sáb 9); carrusel kagami biraki el lun 11 ene. Faltan reels desde el lun 11 ene.
 - 11 dic (producción, Sensei): sin cambios; campeonato 1957, kokutsu-dachi y primer entreno siguen en aprobación. Sin huecos en 2 semanas; faltan reels desde el lun 4 ene (reunión del lun 14).

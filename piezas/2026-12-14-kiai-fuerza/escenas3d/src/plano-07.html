@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U, THREE } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3;
+const ALT = 0.5;
+const alf = C.crearAlfombra(esc, { x: 20 }), pad = C.crearPad(esc, { x: 20.8 });
+window.render = (t) => {
+  C.camara(esc, { ...C.CAM.perfil, centro: [20.4, 1.25, 0], distancia: 9 });
+  k.colocar(20, 0, 90); k.cara(C.NEUTRA);
+  let et = null, aire = 0, imp = 0;
+  if (t < 1.0) { aire = C.salto(k, P, U.clamp(t / 0.9, 0, 1), ALT); et = 'Sin kiai'; }
+  else if (t < 1.9) { const s = U.clamp((t - 1.0) / 0.9, 0, 1); aire = C.salto(k, P, s, ALT); k.cara(s > 0.25 && s < 0.75 ? C.CARAS.kiai : C.NEUTRA); et = 'Con kiai'; }
+  else { const f = C.cicloGolpe(t, 2.0, 3.0); k.aplicarPose(C.golpe(P, 'choku', f)); k.cara(f > 0.9 ? C.CARAS.kiai : C.NEUTRA); pad.golpeado(f > 0.9 ? 1 : 0); }
+  esc.dibujar(ctx, { vineta: true });
+  if (t < 1.9) { const y = esc.proyectar(new THREE.Vector3(20, ALT, 0)).y; C.lineaAltura(ctx, y); }
+  if (t < 1.9) { ctx.save(); ctx.font = '800 64px Arial'; ctx.textAlign = 'center'; ctx.fillStyle = C.TINTA; ctx.fillText(et, 540, 1415); ctx.restore(); }
+  C.tarjeta(ctx, 1, ['Karatecas: saltos', 'y reacción, igual']);
+};
+</script></body></html>

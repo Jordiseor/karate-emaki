@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>carta-reyes plano 02</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./carta.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2;
+const caja = C.crearCaja(), calc = C.crearCalcetines(); esc.escena.add(caja.raiz); esc.escena.add(calc.raiz);
+window.render = (t) => {
+  const F = t * 30;
+  const q = U.easeOut(U.prog(F, 0, 14));
+  const rb = F >= 14 && F < 22 ? Math.abs(Math.sin((F - 14) / 8 * Math.PI)) * 0.06 : 0;
+  caja.poner({ x: 0, y: (1 - q) * 2.6 + rb, z: 0.75, abre: U.easeOut(U.prog(F, 30, 40)) });
+  const s = U.easeOut(U.prog(F, 34, 54));
+  calc.raiz.visible = F >= 34; calc.poner({ x: 0, y: 0.3 + s * 0.28, z: 0.75, rotY: s * 25, escala: 1.5 });
+  const h = U.easeOut(U.prog(F, 38, 56));
+  k.colocar(0, 0, 0); k.aplicarPose(mezclar2(P.neutra, P['encoge-hombros'], h));
+  // esperanza (cejas 0.8, sonrisa 0.6) -> resignacion (cejas -0.4, sonrisa 0.05)
+  k.cara({ cejas: U.lerp(0.8, -0.4, h), ojos: U.lerp(1, 0, h), sonrisa: U.lerp(0.6, 0.05, h) });
+  C.camara(esc, C.CAM.cuerpo);
+  esc.dibujar(ctx, { vineta: true });
+  // sello del makiwara tachado (solo sello + NO, a la derecha bajo la tarjeta)
+  C.sello(ctx, 850, 610, 80, 1); C.tacha(ctx, 850, 625, U.prog(F, 40, 52), 84);
+  C.tarjeta(ctx, t, ['Calcetines.']);
+};
+function mezclar2(a, b, f) { return C.mezclar(a, b, f); }
+</script></body></html>

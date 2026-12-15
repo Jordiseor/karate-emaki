@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mawashi · plano 07</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./mawashi.js";
+const { U } = C;
+const { ctx, esc, P, naranja, blanco } = C.iniciar({ escala: 0.5 });
+const an = C.anillo(esc), hu = C.huella(esc, { color: '#C8102E', alfa: 0.8 });
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t / 3, u = U.easeInOut(f);
+  C.poner(naranja, C.patada(P, 0), 9, 0);
+  C.poner(blanco, C.patada(P, u, { h: u * 0.3, p: Math.min(1, u * 2.2) }), 0.3, 0);
+  C.bajoApoyo(an, blanco, { escala: C.latido(t) * 1.1 });
+  C.camara(esc, { ...C.CAM.cenitalUno, centro: [0.72, 0.2, -0.25], distancia: 7.8 });
+  esc.dibujar(ctx, { vineta: true });
+  const a = C.pto(esc, blanco, 'tobilloI', 0.05), c = C.pto(esc, blanco, 'cadera', 0.05);
+  C.flechaGiro(ctx, a.x, a.y, 120, 3.6, 5.8, U.easeOut(U.prog(f, 0.05, 0.35)), { grosor: 14 });
+  C.flechaGiro(ctx, c.x, c.y, 190, 3.5, 5.6, U.easeOut(U.prog(f, 0.45, 0.8)), { alfa: U.prog(f, 0.45, 0.55) });
+  C.tarjeta(ctx, t, ['Pie primero: error']);
+  C.cartel(ctx, 'principiantes medidos', { y: 1480, alfa: U.prog(f, 0.5, 0.65) });
+};
+</script></body></html>

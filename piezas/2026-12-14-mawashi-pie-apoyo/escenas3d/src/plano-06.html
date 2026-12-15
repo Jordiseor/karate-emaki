@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mawashi · plano 06</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./mawashi.js";
+const { U } = C;
+const { ctx, esc, P, naranja, blanco } = C.iniciar({ escala: 0.5 });
+const an = C.anillo(esc), hu = C.huella(esc, { color: '#C8102E', alfa: 0.8 });
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t / 3, u = 0.4 + 0.6 * U.easeInOut(f);
+  C.poner(blanco, C.patada(P, 0), 9, 0);
+  const p = U.prog(u, 0.4, 0.75);
+  C.poner(naranja, C.patada(P, u, { h: u, p }), 0.3, 0);
+  C.bajoApoyo(an, naranja, { escala: C.latido(t) * 1.1 });
+  const q = naranja.punto('tobilloI'); hu.position.set(q.x, 0.03, q.z); hu.rotation.y = -C.GIRO_PIE * p * Math.PI / 180; hu.visible = true;
+  C.camara(esc, { ...C.CAM.cenitalUno, centro: [0.72, 0.2, -0.25], distancia: 7.8 });
+  esc.dibujar(ctx, { vineta: true });
+  const a = C.pto(esc, naranja, 'tobilloI', 0.05);
+  C.flechaGiro(ctx, a.x, a.y, 120, 3.6, 5.8, U.easeOut(U.prog(f, 0.05, 0.5)), { grosor: 14 });
+  C.tarjeta(ctx, t, ['Luego, el pie gira']);
+};
+</script></body></html>

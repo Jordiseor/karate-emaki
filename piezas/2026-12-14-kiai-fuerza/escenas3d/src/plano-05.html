@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U, THREE } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+window.DURACION = 3;
+const cols = ['#4A6FA5', '#6B8E5A', '#9A6B8A'];
+const muns = cols.map((c, i) => { const m = C.crearMunecoCalle(esc, { color: c });
+  const mo = m.raiz.children[m.raiz.children.length - 1]; mo.scale.set(0.26/0.34, 0.36/0.46, 0.14/0.18); mo.position.set(0, 1.2, -0.17);
+  m.colocar(-0.85 + i * 0.85, 0, 35); m.aplicarPose(P.yoi); m.cara({ sonrisa: 0.2 }); return m; });
+const dins = cols.map((c, i) => { const d = C.crearDinamometro(esc, { x: -0.85 + i * 0.85 + 0.2, y: 0.7, z: 0.45 }); d.raiz.scale.setScalar(0.8); return d; });
+k.colocar(0.4, -2.2, 35);
+window.render = (t) => {
+  const f = U.easeInOut(U.clamp(t / 2.2, 0, 1));
+  C.camara(esc, { ...C.CAM.mesa, centro: [0, 0.95, 0], distancia: 3.8 }, { ...C.CAM.fila, distancia: 11.5, centro: [0, 1.0, -0.5] }, f);
+  dins.forEach((d, i) => d.nivel(0.45 + 0.03 * i + 0.01 * Math.sin(t * 3 + i)));
+  // karateka azul al fondo: niega con la cabeza/hombros
+  const s = Math.sin(t * 5), q = U.clamp((t - 0.9) / 0.3, 0, 1);
+  k.aplicarPose(C.mezclar(P.yoi, P['encoge-hombros'], q * (0.5 + 0.5 * s)));
+  k.cara({ sonrisa: 0, cejas: 0.3 * q, parpadeo: 0 });
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, 1, ['Ojo: no eran', 'karatecas']);
+};
+</script></body></html>

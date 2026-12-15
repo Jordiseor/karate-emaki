@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiai · plano 8</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+const saco = C.crearSaco(esc, { pos: [0.75, 0], dir: 90 });
+window.DURACION = 2.5;
+const T = 0.8, T0 = 0.1;   // ciclo de golpe; impacto a T0 + n*T + 0,12
+window.render = (t) => {
+  const s = t - T0, n = s < 0 ? -1 : Math.floor(s / T), kiai = n >= 0 && n % 2 === 1;   // alterna: sin, con, sin, con
+  const f = C.cicloGolpe(t, T0, T);
+  k.colocar(0, 0, 90); k.aplicarPose(C.golpe(P, 'gyaku', f));
+  const nn = Math.max(n, 0), cic = nn % 2 === 1;
+  k.cara(f > 0.35 && cic && n >= 0 ? C.CARAS.kiai : C.NEUTRA);
+  // vaivén desde el último impacto
+  const ti = n >= 0 && s - n * T >= 0.12 ? T0 + n * T + 0.12 : (n > 0 ? T0 + (n - 1) * T + 0.12 : 99);
+  saco.vaiven(t, ti, 1);
+  C.camara(esc, { ...C.CAM.perfil, centro: [0.3, 1.1, 0], distancia: 9 });
+  esc.dibujar(ctx, { vineta: true });
+  if (f > 0.35 && cic && n >= 0) { const c = esc.proyectar(k.punto('cabeza')); C.ondaGrito(ctx, c.x + 140, c.y + 40, U.clamp((s - n * T - 0.12) / 0.4), t, {}); }
+  const [a, b] = C.barrasMixtas(t);
+  ctx.save(); ctx.translate(770, 500); ctx.scale(0.62, 0.62);
+  C.marcador(ctx, a, b, { x: 0, y: 0, w: 760, h: 400, nombres: ['', ''] });
+  ctx.fillStyle = C.TINTA; ctx.font = '800 78px Arial, sans-serif'; ctx.textAlign = 'center';   // 48 px en pantalla
+  ctx.fillText('Sin kiai', -190, 400 - 100 + 82); ctx.fillText('Con kiai', 190, 400 - 100 + 82); ctx.restore();
+  C.selloIlustracion(ctx, { y: 1480 });
+  C.tarjeta(ctx, t, ['En el golpe:', 'mixto o nulo'], { t0: -1 });
+};
+</script></body></html>

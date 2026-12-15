@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>carta-reyes plano 04</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./carta.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2.5;
+const caja = C.crearCaja(), buf = C.crearBufanda(); esc.escena.add(caja.raiz); esc.escena.add(buf.raiz);
+const DESDE = [0.75, 0.3, 0.9];
+window.render = (t) => {
+  const F = t * 30;
+  k.colocar(0, 0, 0); k.aplicarPose(P.neutra);
+  const bl = F < 28 ? 0 : (F % 90 > 62 && F % 90 < 68 ? 1 : 0);
+  k.cara({ cejas: 0, ojos: U.prog(F, 40, 55) * 0.7, sonrisa: 0.05, parpadeo: bl ? 1 : 0 });
+  C.camara(esc, C.CAM.cuerpo, C.CAM.cerca, U.easeInOut(U.prog(F, 15, 30)));
+  // caja nueva a la derecha, ya abierta (cae al inicio)
+  const q = U.easeOut(U.prog(F, 0, 8));
+  caja.poner({ x: 0.75, y: (1 - q) * 1.5, z: 0.9, rotY: -30, abre: U.easeOut(U.prog(F, 4, 10)) });
+  // bufanda: empieza con largo 0.4 (ya con arco) para no verse plana, sale con easeOut f10-50
+  buf.raiz.visible = F >= 8;
+  buf.poner(U.lerp(0.4, 1, U.easeOut(U.prog(F, 10, 50))), { desde: DESDE, k });
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Una bufanda.']);
+};
+</script></body></html>

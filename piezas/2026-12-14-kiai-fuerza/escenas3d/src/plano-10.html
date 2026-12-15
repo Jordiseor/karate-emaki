@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiai · plano 10</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+import { crearLogo, liberarCamara } from '../../../../animacion/3d/logo3d.js';
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+// Logo (cara de kiai) renderizado UNA vez en un lienzo aparte (disco rojo centrado en (540,960), r 450) y reducido en 2D.
+const off = document.createElement('canvas'); off.width = 1080; off.height = 1920; const octx = off.getContext('2d');
+let logoOK = false;
+try {
+  const logo = crearLogo(esc, k, { cy: 960 });
+  logo.personaje(P, C.CARAS.kiai); logo.actualizar(0); logo.dibujar(octx, 0);
+  logo.ocultar(); liberarCamara(esc); logoOK = true;
+} catch (e) { console.log('logo3d fallo', e); }
+window.DURACION = 3;   // f810-900: pregunta desde f840 (t=1,0); logo cae f840-870 (t 1,0-2,0 aquí: suave) y queda abajo
+window.render = (t) => {
+  k.colocar(0, 0, 90); k.aplicarPose(P.kamae); k.cara({ ...C.NEUTRA, sonrisa: 0.7 });
+  C.camara(esc, { ...C.CAM.perfil, centro: [0.1, 1.0, 0], distancia: 7.8 });
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Ni magia ni', 'solo ruido'], { t0: -1, t1: 0.95 });
+  C.tarjeta(ctx, t, ['¿Tú gritas', 'o no?'], { t0: 1.0 });
+  if (logoOK) {
+    const p = U.prog(t, 1.0, 1.35), q = U.easeBack ? U.easeBack(p) : p;
+    const r = 130, cx = 900, cy = U.lerp(150, 1355, U.easeIn(U.clamp(p * 1.0)));   // cae desde arriba
+    const rebote = p >= 1 ? Math.max(0, Math.sin(U.prog(t, 1.35, 1.8) * Math.PI)) * 0 : 0;
+    ctx.save(); ctx.globalAlpha = U.clamp(p * 4);
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip();
+    const s = r / 450; ctx.drawImage(off, 90, 510, 900, 900, cx - 450 * s, cy - 450 * s, 900 * s, 900 * s); ctx.restore();
+  }
+};
+</script></body></html>

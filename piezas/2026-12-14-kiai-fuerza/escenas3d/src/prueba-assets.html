@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiai · prueba de assets</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U, THREE } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 90 });
+const k2 = C.otro(esc); const saco = C.crearSaco(esc, { pos: [0.75, 0], dir: 90 }); const saco2 = C.crearSaco(esc, { pos: [3.0, 0], dir: 90 });
+const mesa = C.crearMesa(esc, { z: 0 }), din = C.crearDinamometro(esc, { y: 0.76, z: 0 }), mano = C.crearMano(esc, { x: 0, y: 1.05, z: 0.12 });
+const muns = [0, 1, 2].map((i) => C.crearMunecoCalle(esc, { color: ['#4A6FA5', '#6B8E5A', '#9A6B8A'][i] }));
+const alf = C.crearAlfombra(esc, { x: 20 }), pad = C.crearPad(esc, { x: 20.7 });
+[mesa, din.raiz, mano.raiz, alf, pad.raiz, ...muns.map((m) => m.raiz)].forEach((o) => { o.visible = false; });
+const vis = (arr, v) => arr.forEach((o) => { o.visible = v; });
+window.DURACION = 10;
+// t entero = vista: 0 cara+onda · 1 dos figuras · 2 marcador · 3 dinamómetro+tarjeta · 4 muñecos · 5 salto+pad · 6 abdomen+kanji · 7 saco con ?
+window.render = (t) => {
+  const v = Math.floor(t); const dc = [mesa, din.raiz, mano.raiz], dm = muns.map((m) => m.raiz);
+  vis(dc, false); vis(dm, false); k2.raiz.visible = false; k.raiz.visible = true; saco.visible(true); saco2.visible(false); alf.visible = false; pad.raiz.visible = false;
+  k.colocar(0, 0, 90); k.cara(C.NEUTRA); saco.mover(0);
+  if (v === 0) { k.aplicarPose(C.golpe(P, 'choku', 1)); k.cara(C.CARAS.kiai); saco.mover(0.6); C.camara(esc, C.CAM.cara); }
+  else if (v === 1) { k.colocar(-2.3, 0, 90); k.aplicarPose(C.golpe(P, 'gyaku', 0.9)); saco.raiz.position.x = -1.55; saco2.raiz.position.x = 1.25; saco2.visible(true); k2.raiz.visible = true; k2.colocar(0.5, 0, 90); k2.aplicarPose(C.golpe(P, 'gyaku', 0.9)); k2.cara(C.CARAS.kiai); C.camara(esc, { ...C.CAM.ancha, centro: [-0.55, 1.0, 0], distancia: 16 }); }
+  else if (v === 2) { k.raiz.visible = false; saco.visible(false); C.camara(esc, C.CAM.perfil); }
+  else if (v === 3) { k.raiz.visible = false; saco.visible(false); vis(dc, true); din.nivel(0.58); mano.apretar(0.8); mano.raiz.rotation.z = -Math.PI / 2; mano.raiz.position.set(0.3, 0.9, 0.12); C.camara(esc, { ...C.CAM.mesa, distancia: 2.7, elevacion: 10 }); }
+  else if (v === 4) { k.raiz.visible = false; saco.visible(false); vis(dm, true); muns.forEach((m, i) => { m.colocar(-0.85 + i * 0.85, 0, 35); m.aplicarPose(P.yoi); m.cara({ sonrisa: 0.2 }); }); k.raiz.visible = true; k.colocar(0.4, -2.2, 35); k.aplicarPose(P.yoi); C.camara(esc, C.CAM.fila); }
+  else if (v === 5) { saco.visible(false); alf.visible = true; pad.raiz.visible = true; k.colocar(20, 0, 90); C.salto(k, P, 0.5, 0.35); C.camara(esc, { ...C.CAM.perfil, centro: [20.3, 1.0, 0] }); }
+  else if (v === 6) { k.aplicarPose(P.yoi); k.cara(C.CARAS.kiai); C.camara(esc, { ...C.CAM.frontal, distancia: 7.5 }); k.colocar(0, 0, 0); saco.visible(false); }
+  else { k.aplicarPose(C.golpe(P, 'gyaku', 1)); saco.mover(0.5); C.camara(esc, C.CAM.perfil); }
+  esc.dibujar(ctx, { vineta: true });
+  if (v === 0) { const c = esc.proyectar(k.punto('cabeza')); C.ondaGrito(ctx, c.x + 140, c.y + 40, 0.6, t, {}); }
+  if (v === 1) C.tarjeta(ctx, 1, ['Sin kiai · Con kiai']);
+  if (v === 2) { C.marcador(ctx, 0.42, 0.52, { y: 560 }); C.selloIlustracion(ctx); C.tarjeta(ctx, 1, ['Gritar ayuda…', 'un poco']); }
+  if (v === 3) C.tarjetaAgarre(ctx, 1);
+  if (v === 4) C.tarjeta(ctx, 1, ['Ojo: no eran', 'karatecas']);
+  if (v === 5) C.lineaAltura(ctx, 900);
+  if (v === 6) { C.abdomen(ctx, esc, k, 1, t); C.kanjiKiai(ctx, 1, { y: 280, size: 250 }); C.tarjeta(ctx, 1, ['Espíritu, ímpetu,', 'sintonía'], { y: 1180 }); }
+  if (v === 7) { C.marcador(ctx, 0.42, 0.52, { y: 330, w: 560, h: 420, gris: true }); C.interrogacion(ctx, 540, 520, 300, {}); C.selloIlustracion(ctx); }
+};
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>carta-reyes · plano NN</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./carta.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 2.5;
+const caja = C.crearCaja({ color: '#9C6B2E' }), libro = C.crearLibro();
+esc.escena.add(caja.raiz); esc.escena.add(libro.raiz);
+const ez = (t, a, b) => U.easeOut(U.prog(t, a, b));
+window.render = (t) => {
+  // caja cae (0-0.4 s) y golpea el suelo; el karateka tropieza atrás (0.3-0.9) y vuelve (0.9-1.5)
+  const cae = U.prog(t, 0, 0.4), yc = 2.2 * (1 - cae * cae);
+  const w = Math.sin(Math.PI * U.clamp(U.prog(t, 0.3, 1.6))) ** 1.5;
+  const rebote = t > 0.4 && t < 0.6 ? 0.04 * Math.sin(Math.PI * (t - 0.4) / 0.2) : 0;
+  caja.poner({ x: 0, y: Math.max(0, yc) + rebote, z: 0.8, abre: ez(t, 0.7, 1.0) });
+  k.colocar(0, 0, 0); k.aplicarPose(C.mezclar(P.neutra, P['tropiezo-atras'], w), { inclinar: -10 * w });
+  k.cara({ cejas: 0.3 - 0.8 * w, ojos: 1, sonrisa: 0.3 * (1 - w) });
+  const sl = ez(t, 1.0, 1.6); libro.raiz.visible = t > 1.0;
+  libro.poner({ x: 0, y: U.lerp(0.3, 0.8, sl), z: 0.78, rotX: U.lerp(0, 80, sl), escala: U.lerp(0.6, 1, sl) });
+  C.camara(esc, C.CAM.cuerpo);
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Otro libro', 'de Física.']);
+};
+</script></body></html>

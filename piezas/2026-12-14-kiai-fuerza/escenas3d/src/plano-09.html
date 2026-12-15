@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>kiai · plano 9</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./kiai.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar({ rumbo: 0 });
+// Como C.abdomen pero al vientre (hara, bajo el cinturón): 0,16 m más abajo que el de kiai.js.
+function abdomenBajo(ctx, esc, k, p, t) {
+  if (p <= 0) return; const c = k.punto('cadera'), s = esc.proyectar(new C.THREE.Vector3(c.x, c.y - 0.02, c.z));
+  const g = ctx.createRadialGradient(s.x, s.y, 10, s.x, s.y, 170); g.addColorStop(0, `rgba(255,214,120,${0.75 * p})`); g.addColorStop(1, 'rgba(255,214,120,0)');
+  ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, 170, 0, 7); ctx.fill(); ctx.restore();
+  C.flecha2D(ctx, s.x - 360, s.y + 10, s.x - (110 - 40 * Math.sin(t * 7)), s.y + 4, { prog: U.easeOut(p), grosor: 18 });
+}
+window.DURACION = 2.5;   // f735-810: respira (0-0,5), abdomen 0,5-1,5 (f750-780), kiai y kanji 1,5-2,5 (f780-810)
+window.render = (t) => {
+  const resp = Math.sin(U.prog(t, 0, 1.5) * Math.PI * 1.0);          // inspira y deja el aire en el abdomen
+  k.colocar(0, 0, 0);
+  k.aplicarPose(P.yoi, { inclinar: -2 * resp });
+  const grito = U.prog(t, 1.5, 1.62);
+  k.cara(C.mezclarCara(C.NEUTRA, C.CARAS.kiai, U.easeOut(grito)));
+  C.camara(esc, { ...C.CAM.frontal, distancia: 8.5, centro: [0, 1.05, 0] });
+  esc.dibujar(ctx, { vineta: true });
+  abdomenBajo(ctx, esc, k, U.easeInOut(U.prog(t, 0.5, 1.5)) * (1 - 0.3 * grito), t);
+  C.kanjiKiai(ctx, U.prog(t, 1.5, 2.5), { y: 400, size: 220 });
+  C.tarjeta(ctx, t, ['Espíritu, ímpetu, sintonía'], { y: 1440, size: 62, t0: 1.0 });
+};
+</script></body></html>

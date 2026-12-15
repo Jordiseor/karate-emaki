@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>carta-reyes · prueba de assets</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./carta.js";
+const { U } = C;
+const { ctx, esc, P, k } = C.iniciar();
+window.DURACION = 8;
+const caja = C.crearCaja(), calc = C.crearCalcetines(), buf = C.crearBufanda(), libro = C.crearLibro(), gi = C.crearGi(), lav = C.crearLavadora(), mak = C.crearMakiwara();
+const sen = C.crearSensei(esc), og = C.crearObiGastado(k, esc);
+const cajaP = C.crearCaja({ color: '#9C6B2E' });
+for (const a of [caja, calc, buf, libro, gi, lav, mak, cajaP]) esc.escena.add(a.raiz);
+const todos = [caja, calc, buf, libro, gi, lav, mak, cajaP]; sen.raiz.visible = false; og.obi.ocultar();
+// plano n (1 s cada uno): 0 gancho+makiwara · 1 calcetines · 2 gi+lavadora · 3 bufanda · 4 sensei · 5 libro · 6 obi · 7 cierre
+window.render = (t) => {
+  const n = Math.min(7, Math.floor(t)), f = t - n;
+  for (const a of todos) a.raiz.visible = false; sen.raiz.visible = false; og.obi.ocultar(); k.raiz.visible = true; k.colocar(0, 0, 0);
+  k.aplicarPose(P.neutra); k.cara({ cejas: 0.4, sonrisa: 0.3 });
+  const e = U.easeOut(U.prog(f, 0, 0.6));
+  if (n === 0) {
+    k.aplicarPose(P['osu-puno-pecho']); k.cara({ cejas: 0.8, ojos: 1, sonrisa: 0.6 }); C.camara(esc, C.CAM.medio);
+    mak.raiz.visible = true; mak.poner({ x: 0.62, z: -0.1, rotY: -20 });
+  } else if (n === 1) {
+    k.aplicarPose(P['encoge-hombros']); k.cara({ cejas: -0.3, sonrisa: 0.35 }); C.camara(esc, C.CAM.cuerpo);
+    caja.raiz.visible = true; caja.poner({ x: 0, y: 0, z: 0.7, abre: 1 }); calc.raiz.visible = true; calc.poner({ x: 0, y: 0.35, z: 0.7 });
+  } else if (n === 2) {
+    k.colocar(-0.5, 0, 20); k.aplicarPose(P['brazos-arriba']); C.camara(esc, C.CAM.cuerpo);
+    gi.raiz.visible = true; gi.poner({ x: 0.45, z: 0.1, rotY: 140 }); lav.raiz.visible = true; lav.poner({ x: 0.85, z: -1.2, rotY: -15 }); lav.cara(0.55, 0.3);
+  } else if (n === 3) {
+    k.cara({ cejas: 0, sonrisa: 0.1 }); C.camara(esc, C.CAM.cerca); { const h = k.punto('cabeza'), p = k.punto('pecho'); console.warn('PTS cabeza', h.x, h.y, h.z, 'pecho', p.x, p.y, p.z); }
+    caja.raiz.visible = true; caja.poner({ x: 0.75, z: 0.9, rotY: -30, abre: 1 }); buf.raiz.visible = true; buf.poner(f < 0.5 ? 0.45 + f : 1, { desde: [0.75, 0.3, 0.9], k });
+  } else if (n === 4) {
+    k.raiz.visible = false; sen.raiz.visible = true; sen.colocar(0, 0, -60); sen.aplicarPose(C.asentir(P, f * 1.6)); C.camara(esc, C.CAM.cuerpo);
+  } else if (n === 5) {
+    k.colocar(0, 0, 0); k.aplicarPose(P['tropiezo-atras'], { inclinar: 0 }); k.cara({ cejas: -0.2, sonrisa: 0.3 }); C.camara(esc, C.CAM.cuerpo);
+    cajaP.raiz.visible = true; cajaP.poner({ x: 0, y: 0, z: 0.8, abre: 1 }); libro.raiz.visible = true; libro.poner({ x: 0.0, y: 0.75, z: 0.75, rotX: 80, rotY: 0 });
+  } else if (n === 6) {
+    k.aplicarPose(P['atar-cinturon']); C.camara(esc, C.CAM.cuerpo); og.poner(0.45, { sube: 0 });
+  } else {
+    k.aplicarPose(P.neutra); k.cara({ parpadeo: 1, sonrisa: 0.8 }); C.camara(esc, C.CAM.medio);
+  }
+  esc.dibujar(ctx, { vineta: true });
+  if (n === 0) { C.carta(ctx, { abre: 1, foco: 0, escribe: [1, 1, 0, 0], sellos: [0, 1] }); C.cartel(ctx, 'makiwara = poste de golpeo', { y: 715 }); C.tarjeta(ctx, 1, ['Solo pido', 'un makiwara'], { y: 1380 }); }
+  if (n === 1) { C.tarjeta(ctx, 1, ['Calcetines.']); }
+  if (n === 2) { C.carta(ctx, { abre: 1, foco: 1, sellos: [0, 1, 1], tachas: [0, 1] }); }
+  if (n === 4) { C.bocadillo(ctx, 'ya está', { x: 700, y: 640, cx: 600, cy: 800 }); C.tarjeta(ctx, 1, ['Un sensei que', 'diga «ya está»'], { y: 1380 }); }
+  if (n === 5) C.tarjeta(ctx, 1, ['Otro libro', 'de Física.']);
+  if (n === 6) C.rotuloObi(ctx);
+  if (n === 7) { C.carta(ctx, { abre: 0.0 }); C.selloCorazon(ctx, 540, 640, 80, 1); C.tarjetaCierre(ctx); }
+};
+</script></body></html>

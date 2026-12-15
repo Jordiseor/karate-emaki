@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>mawashi plano 03</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./mawashi.js";
+const { U } = C;
+const S = C.iniciar({ escala: 0.5 }); const { ctx, esc, P, naranja, blanco } = S;
+const CEN = { ...C.CAM.cenital, centro: [0.22, 0.2, 0.1] };
+const BAJA = { ...C.CAM.baja, centro: [0.6, 0.6, -0.3] };
+window.DURACION = 3;
+const anB = C.anillo(esc); const sc = C.saco(esc, { x: 1.55, z: -0.35 });
+window.render = (t) => {
+  const f = t / 3, u = U.easeInOut(U.clamp(f * 1.15, 0, 1));
+  C.poner(naranja, C.patada(P, 0), -0.5, 0);
+  C.poner(blanco, C.patada(P, u, { h: u * 0.45, p: 0 }), 0.5, 0);
+  C.bajoApoyo(anB, blanco, { escala: C.latido(t) });
+  C.camara(esc, CEN, BAJA, U.easeInOut(U.prog(t, 0.6, 2.6)));
+  esc.dibujar(ctx, { vineta: true });
+  C.tarjeta(ctx, t, ['Patada corta']);
+};
+</script></body></html>

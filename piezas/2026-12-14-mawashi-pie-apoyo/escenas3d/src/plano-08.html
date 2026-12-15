@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from "./mawashi.js";
+const { U } = C;
+const S = C.iniciar({ escala: 0.5 }); const { ctx, esc, P, naranja, blanco } = S;
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t / 3, u = U.easeInOut(Math.min(1, f / 0.7));
+  C.poner(naranja, C.patada(P, u), C.X.dcha, 0);
+  const um = Math.min(0.6, u * 0.6 / 1) * (f < 0.7 ? 1 : 1); // MAL: se queda a medias (u<=0,6)
+  const uu = Math.min(0.6, u);
+  C.poner(blanco, C.patada(P, uu, { h: uu * 0.45, p: 0 }), C.X.izq, 0);
+  C.camara(esc, { ...C.CAM.cenital, distancia: 10.5, centro: [0.1, 0.2, -0.15] }); esc.dibujar(ctx, { vineta: true });
+  C.malBien(ctx, U.easeOut(Math.min(1, t / 0.4)), { y: 1500 });
+  C.tarjeta(ctx, t, ['Misma patada.', 'Distinto resultado.']);
+};
+</script></body></html>
