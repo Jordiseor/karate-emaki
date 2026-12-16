@@ -1,0 +1,10 @@
+0.0 | ¿Tu pie de atrás? | Tu mawashi-gueri se queda corto... por tu pie de atrás.
+2.5 | El pie se queda clavado | Si el pie no gira, la cadera se frena.
+5.0 | Patada corta | Y la patada pierde alcance.
+8.0 | El pie acompaña | El pie no es un adorno. Acompaña a la cadera.
+11.0 | Primero, la cadera | En los expertos medidos, la cadera arranca primero.
+14.0 | Luego, el pie gira | Y el pie gira rápido, durante la patada.
+17.0 | Pie primero: error | El principiante lo hace al revés: pie primero, cadera tarde.
+20.0 | Misma patada. Distinto resultado. | Es la explicación: pie libre, cadera libre.
+22.9 | Calienta caderas y rodillas | Ojo: calienta caderas y rodillas. No fuerces con la rodilla bloqueada.
+26.4 | ¿Tu pie gira o se queda? | ¿Tu pie gira o se queda? Dímelo en comentarios.

@@ -405,3 +405,7 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-15,animador,2026-12-14-carta-reyes (tramo A),sonnet,77278,30,15.0
 2026-12-15,animador,2026-12-14-carta-reyes (tramo B),sonnet,69260,32,15.5
 2026-12-15,sensei,producción 15 dic (buzón + Metricool + métricas + hojas de contactos + oficina + cierre),opus,60000,25,9.0
+2026-12-16,editor,2026-12-14-mawashi-pie-apoyo (montaje),sonnet,55383,20,7.7
+2026-12-16,editor,2026-12-14-carta-reyes (montaje + retoques 7 y 8),sonnet,62249,23,6.6
+2026-12-16,editor,2026-12-14-kiai-fuerza (montaje + retoque 5),sonnet,55009,28,9.0
+2026-12-16,sensei,producción 16 dic (buzón + Metricool + métricas + hojas de montaje + oficina + cierre),opus,60000,24,16.0

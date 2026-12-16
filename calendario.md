@@ -42,12 +42,13 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Programada (467230197), aprobada 11 dic |
 | Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Programada (467230219), aprobada 11 dic |
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Programado jue 31 dic 19:30 (462094340), aprobado 9 dic |
-| Lun 4 ene | 19:30 | Mawashi-geri: el fallo del pie de apoyo (`2026-12-14-mawashi-pie-apoyo`) | Técnica | Animada, a montaje (15 dic) |
-| Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Animada, a montaje (15 dic) |
-| Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Animada, a montaje (15 dic) |
-| Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Carrusel hecho, a montaje (15 dic) |
+| Lun 4 ene | 19:30 | Mawashi-geri: el fallo del pie de apoyo (`2026-12-14-mawashi-pie-apoyo`) | Técnica | Montada (16 dic), a revisión |
+| Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Montada (16 dic), a revisión |
+| Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Montada (16 dic), a revisión |
+| Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Carrusel listo (6 diap. + vídeo 5 s), a revisión (16 dic) |
 
 Notas:
+- 16 dic (producción, Sensei): kiba-dachi sale hoy 19:30. Mawashi-geri, carta a los Reyes y kiai montados con voz; carrusel kagami biraki listo: los cuatro a revisión. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 15 dic (producción, Sensei): Itosu publicada (lun 14). Mawashi-geri, carta a los Reyes y kiai animados; carrusel kagami biraki hecho: los cuatro a montaje. Sin huecos en 2 semanas; faltan reels desde el lun 11 ene.
 - 14 dic (producción, Sensei): punto y zanshin publicada (sáb 12). Mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki con storyboard. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 14 dic (reunión de ideas, Sensei): Jorge aprobó el 11 dic campeonato 1957, kokutsu-dachi y primer entreno: programados (lun 28, mié 30, sáb 2). Semana del 4 ene cubierta: mawashi-geri (lun 4), carta a los Reyes (mié 6), kiai (sáb 9); carrusel kagami biraki el lun 11 ene. Faltan reels desde el lun 11 ene.
