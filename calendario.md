@@ -33,7 +33,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Sáb 12 dic | 19:30 | Por qué te quitan el punto aunque llegue (`2026-12-04-punto-zanshin`) | Competición | Publicada 12 dic (https://www.instagram.com/reel/Dg29CFJibe7/) |
 | Lun 14 dic | 19:30 | Itosu y el karate que entró en las aulas (`2026-12-04-itosu`) | Historia | Publicada 14 dic (https://www.instagram.com/reel/Dg8Gv6eBUsq/) |
 | Mié 16 dic | 19:30 | Kiba-dachi: las rodillas se cierran (`2026-11-30-kiba-dachi`) | Técnica | Publicada 16 dic (https://www.instagram.com/reel/DhBQQrLqiZn/) |
-| Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Programado (453914099), aprobado 4 dic |
+| Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Publicado 17 dic (https://www.instagram.com/p/DhD1HLvjTeP/) |
 | Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Programada (462093711), aprobada 9 dic |
 | Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Programada (462094273), aprobada 9 dic |
 | Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Programada (462094300), aprobada 9 dic |
@@ -48,6 +48,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Carrusel revisado (17 dic), a aprobación de Jorge; copy tras aprobar |
 
 Notas:
+- 18 dic (producción, Sensei): bingo publicado (jue 17). Mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki siguen a aprobación de Jorge. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 17 dic (producción, Sensei): kiba-dachi publicada (mié 16); bingo sale hoy 19:30. Mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki revisados y a aprobación de Jorge. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 16 dic (producción, Sensei): kiba-dachi sale hoy 19:30. Mawashi-geri, carta a los Reyes y kiai montados con voz; carrusel kagami biraki listo: los cuatro a revisión. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 15 dic (producción, Sensei): Itosu publicada (lun 14). Mawashi-geri, carta a los Reyes y kiai animados; carrusel kagami biraki hecho: los cuatro a montaje. Sin huecos en 2 semanas; faltan reels desde el lun 11 ene.
