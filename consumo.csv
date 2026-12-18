@@ -411,3 +411,5 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-16,sensei,producción 16 dic (buzón + Metricool + métricas + hojas de montaje + oficina + cierre),opus,60000,24,16.0
 2026-12-17,sensei,producción 17 dic (buzón + Metricool + métricas + revisión final de 4 piezas + oficina + cierre),opus,70000,30,14.0
 2026-12-18,sensei,producción 18 dic (buzón + Metricool + métricas + oficina + cierre),opus,45000,22,9.0
+2026-12-18,intendente,cierre semana 51 (archivo + informe de consumo),haiku,61107,9,1.5
+2026-12-18,sensei,cierre semana 51 (buzón + informe semanal + presupuesto + oficina + cierre),opus,65000,22,12.0

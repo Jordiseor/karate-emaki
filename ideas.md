@@ -1,6 +1,6 @@
 # Banco de ideas
 
-Última poda: 11 dic 2026 (semana 50). Lo movido está íntegro en `archivo/ideas-2026-12.md` (sección «Movido desde ideas.md el 11 dic 2026»: recomendaciones de métricas, reunión del 7 dic, notas de la reserva).
+Última poda: 18 dic 2026 (semana 51). Lo movido está en `archivo/ideas-2026-12.md` (sección «Movido desde ideas.md el 18 dic 2026»: la descartada «Mismo puño, distinto golpe»).
 
 ## Elegidas (tienen pieza en `piezas/`)
 
@@ -10,7 +10,6 @@
 | 2026-11-16-cinturon-judo · El cinturón negro que le prestó el judo | Curiosidades | publicada | — |
 | 2026-11-16-kumite-puntos · Cómo se puntúa un combate de kumite WKF | Competición | publicada (v2, 24 nov; v1 borrada) | — |
 | 2026-11-16-embusen · Embusen: el dibujo oculto de Heian Shodan | Técnica (carrusel) | en animación: carrusel A–E hecho, falta F | pasos 18–21 pendientes de Jorge |
-| 2026-11-17-tiempo-contacto · Mismo puño, distinto golpe | Ciencia | descartada (Jorge la borró el 26 nov) | — |
 | 2026-11-17-seiza · Seiza: minuto 1 contra minuto 10 | Anécdotas y humor | publicada (v2, 28 nov) | — |
 | 2026-11-18-tigre · El tigre del Shotokan es un juego de palabras | Curiosidades | publicada (v2, 28 nov) | — |
 | 2026-11-18-mano-vacia · De «mano china» a «mano vacía» | Historia | publicada (v2, 30 nov) | — |
