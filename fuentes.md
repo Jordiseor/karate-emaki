@@ -281,3 +281,12 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Nippon Budokan, 鏡開き式・武道始め, https://www.nipponbudokan.or.jp/pdf/shinkoujigyou/kagamibiraki/r8_kagamibiraki_naiyou.pdf | Acto anual con armadura, mazo, brindis, karate entre las artes (edición 2025) | Alta |
 | Goju Karate, https://www.gojukarate.com/kagami-biraki-starting-a-new-year/ | Uso en un dōjō de karate; origen Ietsuna/Kanō sin verificar | Media-baja |
 | Wikipedia EN «Kagami biraki», https://en.wikipedia.org/wiki/Kagami_biraki | Pista; error en la fecha de muerte de Iemitsu | Media-baja |
+| Masciotra, Ackermann y Roth, «Maai: The Art of Distancing in Karate-Do», J Adult Dev 8:119-132, 2001 — https://link.springer.com/article/10.1023/A:1026498019155 | Ma-ai integra espacio, tiempo y ritmo; estudiado en karate-dō | Alta (solo resumen) |
+| Skoss, koryu.com — https://koryu.com/library/dskoss2/ | Ma-ai como intervalo de combate; el alcance depende de brazos y piernas de cada uno (ejemplo alto/baja) | Media-alta (koryū, no karate) |
+| Wikipedia EN «Maai» — https://en.wikipedia.org/wiki/Maai | Espacio, tiempo, ángulo y ritmo; cifras de kendo (no usar) | Media (pista) |
+| Stanford Karate, Dojo protocol — https://karate.groups.stanford.edu/resources/dojo-protocol | Fila por grado; altos a la izquierda lejos de la puerta; quien llega tarde, al final | Media |
+| English Shotokan, Dojo etiquette — https://www.englishshotokan.net/dojo-etiquette/ | Grado superior a la izquierda del instructor | Media |
+| YMAA, «A map: knowing where you stand in the dojo» — https://ftp.ymaa.com/articles/a-map-knowing-where-you-stand-in-the-dojo | Joseki/shimoseki; seniors a la derecha mirando al shōmen (no Shotokan) | Media-baja |
+| Smits, «Examining the Myth of Ryukyuan Pacifism», APJ Japan Focus 8(37), 2010 — https://apjjf.org/?p=29008 | El karate por prohibición de armas es parte del mito; Satsuma no confiscó las armas; Shō Shin reforzó el ejército | Alta |
+| Quast, «The Weapons Ban Theories», ryukyu-bugei.com (2017) — https://ryukyu-bugei.com/?p=7281 | Inscripción de 1509; traducciones enfrentadas (Kerr vs Nakahara/Sakihara); prohibición total insostenible | Media-alta |
+| ryukyu-bugei.com, «Perception of the Weapons Ban Under Satsuma» — https://ryukyu-bugei.com/?p=7283 | Armas de fuego restringidas 1613 y 1657; armas blancas permitidas hasta 1879 | Media-alta |

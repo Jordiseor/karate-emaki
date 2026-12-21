@@ -46,8 +46,12 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Revisada (17 dic), a aprobación de Jorge |
 | Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Revisada (17 dic), a aprobación de Jorge |
 | Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Carrusel revisado (17 dic), a aprobación de Jorge; copy tras aprobar |
+| Lun 11 ene | 19:30 | Ma-ai: ¿cuánto es «un paso»? (`2026-12-21-ma-ai`) | Técnica | Elegida 21 dic; dosier hecho |
+| Mié 13 ene | 19:30 | ¿Dónde me pongo? La fila del dōjō (`2026-12-21-fila-dojo`) | Anécdotas y humor | Elegida 21 dic; dosier hecho |
+| Sáb 16 ene | 19:30 | ¿Prohibieron las armas en Okinawa? Dato o leyenda (`2026-12-21-armas-okinawa`) | Historia | Elegida 21 dic; dosier hecho |
 
 Notas:
+- 21 dic (reunión de ideas, Sensei): buzón vacío; mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki siguen a aprobación de Jorge. Semana del 11 ene cubierta: ma-ai (lun 11; el carrusel kagami sale antes ese día), fila del dōjō (mié 13), armas en Okinawa (sáb 16), las tres con dosier. Faltan reels desde el lun 18 ene y el carrusel de la quincena 25 ene–7 feb.
 - 18 dic (producción, Sensei): bingo publicado (jue 17). Mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki siguen a aprobación de Jorge. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 17 dic (producción, Sensei): kiba-dachi publicada (mié 16); bingo sale hoy 19:30. Mawashi-geri, carta a los Reyes, kiai y carrusel kagami biraki revisados y a aprobación de Jorge. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.
 - 16 dic (producción, Sensei): kiba-dachi sale hoy 19:30. Mawashi-geri, carta a los Reyes y kiai montados con voz; carrusel kagami biraki listo: los cuatro a revisión. Sin huecos en 2 semanas; faltan reels desde el mié 13 ene.

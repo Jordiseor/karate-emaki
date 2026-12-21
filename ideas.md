@@ -43,8 +43,11 @@
 | 2026-12-14-carta-reyes · Carta a los Reyes de un karateka | Anécdotas y humor | investigacion (dosier 14 dic) | mié 6 ene |
 | 2026-12-14-kiai-fuerza · ¿Sirve de algo el kiai? | Ciencia | investigacion (dosier 14 dic) | sáb 9 ene |
 | 2026-12-14-kagami-biraki · Kagami biraki: el espejo que se rompe | Curiosidades (carrusel) | investigacion (dosier 14 dic) | quincena 11–24 ene (lun 11 ene) |
+| 2026-12-21-ma-ai · Ma-ai: ¿cuánto es «un paso»? | Técnica | investigacion (dosier 21 dic) | lun 11 ene |
+| 2026-12-21-fila-dojo · ¿Dónde me pongo? La fila del dōjō | Anécdotas y humor | investigacion (dosier 21 dic) | mié 13 ene |
+| 2026-12-21-armas-okinawa · ¿Prohibieron las armas en Okinawa? Dato o leyenda | Historia | investigacion (dosier 21 dic) | sáb 16 ene |
 
-## Reserva (candidatas vigentes, 14 dic)
+## Reserva (candidatas vigentes, 21 dic)
 
 Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 
@@ -70,9 +73,17 @@ Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 | El día que el judo invitó al karate (1922) | Historia | 15 | 14 dic; solapa con la línea temporal |
 | Carrusel gyaku-zuki: 5 fallos | Técnica (carrusel) | 15 | 14 dic; muchas poses; solapa con alcance |
 | El «primer sensei» de Madrid | Historia | — | 14 dic; Shitō-ryū; solo con fuente (ver la bloqueada) |
+| ¿A quién saludas cuando entras al dōjō? | Curiosidades | 18 | 21 dic; rei al entrar; candidata a lun 18 ene |
+| ¿Con qué empujas un coche? Tu golpe nace en el suelo | Ciencia | 17 | 21 dic; solapa algo con cadera (ángulo: el suelo) |
+| Serie «Día después» 1: el mapa de las agujetas | Anécdotas y humor | 17 | 21 dic; serie numerada |
+| Qué hay en la bolsa de un karateka | Anécdotas y humor (carrusel) | 17 | 21 dic; quincena 25 ene–7 feb |
+| Cambiar de ciudad y de vida a los 53 | Historia | 16 | 21 dic; Funakoshi en Tokio, 1922; solapa con funakoshi-maestro |
+| Las tarjetas del kumite: ¿cuántos avisos? | Competición | 16 | 21 dic; reglamento WKF; previa de Estambul (fechas sin fuente oficial) |
 
 
 ### Fichas de la reserva
+
+Fichas del 21 dic: `archivo/propuestas-2026-12-21.md`.
 
 ### Estas katas se llamaban de otra forma
 - Pilar: Curiosidades

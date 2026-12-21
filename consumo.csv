@@ -413,3 +413,11 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-18,sensei,producción 18 dic (buzón + Metricool + métricas + oficina + cierre),opus,45000,22,9.0
 2026-12-18,intendente,cierre semana 51 (archivo + informe de consumo),haiku,61107,9,1.5
 2026-12-18,sensei,cierre semana 51 (buzón + informe semanal + presupuesto + oficina + cierre),opus,65000,22,12.0
+2026-12-21,tendencias,informe de tendencias 21 dic,sonnet,37692,16,1.6
+2026-12-21,ideas-historia,reunión de ideas 21 dic,sonnet,27956,8,0.7
+2026-12-21,ideas-tecnica,reunión de ideas 21 dic,sonnet,29440,7,0.6
+2026-12-21,ideas-humor,reunión de ideas 21 dic,sonnet,28255,7,0.8
+2026-12-21,investigador,2026-12-21-ma-ai,sonnet,49872,21,6.5
+2026-12-21,investigador,2026-12-21-fila-dojo,sonnet,46703,16,1.4
+2026-12-21,investigador,2026-12-21-armas-okinawa,sonnet,53943,18,7.2
+2026-12-21,sensei,reunión de ideas 21 dic (buzón + elegir + oficina + cierre),opus,90000,25,25.0
