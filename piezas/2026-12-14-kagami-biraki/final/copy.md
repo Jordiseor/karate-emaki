@@ -23,9 +23,9 @@ Guarda la fecha: 11 de enero.
 
 ## Comentario fijado
 
-Fuentes: hugkum (Shōgakukan) y All About (fechas 11/15/4, cambio del 20 y el 切る → 開く); Imidas (origen en la armadura, 具足餅, solo esta fuente; «según la tradición»); Nippon Budokan, acto de kagami biraki (edición 2025; el copy no cita año); Goju Karate (dōjō de karate que lo usa como primera práctica; un solo dōjō).
+Fuentes: hugkum (Shōgakukan) y All About (fechas 11/15/4, cambio del 20 y el 切る → 開く); Imidas (origen en la armadura, 具足餅, solo esta fuente; «según la tradición»); Nippon Budokan, acto de kagami biraki; Goju Karate (dōjō de karate que lo usa como primera práctica; un solo dōjō).
 
-Matiz: el 11 es la fecha de Kantō, no de todo Japón. Iemitsu murió un día 20: el copy no da el mes. El origen en la armadura es una sola fuente.
+Matiz: el 11 es la fecha de Kantō, no de todo Japón. El origen en la armadura es una sola fuente.
 
 ## TikTok
 

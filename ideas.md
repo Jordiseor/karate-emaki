@@ -77,9 +77,12 @@ Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 | ¿Con qué empujas un coche? Tu golpe nace en el suelo | Ciencia | 17 | 21 dic; solapa algo con cadera (ángulo: el suelo) |
 | Serie «Día después» 1: el mapa de las agujetas | Anécdotas y humor | 17 | 21 dic; serie numerada |
 | Qué hay en la bolsa de un karateka | Anécdotas y humor (carrusel) | 17 | 21 dic; quincena 25 ene–7 feb |
-| Cambiar de ciudad y de vida a los 53 | Historia | 16 | 21 dic; Funakoshi en Tokio, 1922; solapa con funakoshi-maestro |
 | Las tarjetas del kumite: ¿cuántos avisos? | Competición | 16 | 21 dic; reglamento WKF; previa de Estambul (fechas sin fuente oficial) |
 
+
+## Descartadas
+
+- 21 dic 2026 · Cambiar de ciudad y de vida a los 53 (Historia, 16): descartada por Jorge en la oficina (solapa con Funakoshi maestro).
 
 ### Fichas de la reserva
 

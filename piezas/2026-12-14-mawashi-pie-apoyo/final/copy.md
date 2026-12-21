@@ -21,7 +21,7 @@ Calienta caderas y rodillas antes de patear. No fuerces el giro con la rodilla b
 
 Fuentes: Andries et al., «Kinematic and Dynamic Analysis of the Mawashi Gheri» (KU Leuven, ISBS; 7 sujetos; fiabilidad media). Chang et al., J Sports Sci Med 2021 (taekwondo, patada alta; solo motiva el aviso de prudencia). Mawashi-geri = patada circular (Wadokai Canadá).
 
-Matiz: el reel no da ángulos del pie: no hay fuente abierta para el giro en Shotokan. La relación entre pie y alcance es una explicación mecánica, no un resultado medido. No se atribuye nada a la JKA.
+Matiz: no damos ángulos del pie porque no hay una fuente abierta con el giro en Shotokan. La relación entre pie y alcance es una explicación mecánica, no un resultado medido.
 
 ## TikTok
 

@@ -21,7 +21,7 @@ Así que ayuda un poco. No es magia, pero tampoco es solo ruido. Kiai (気合) v
 
 Fuentes: Sci Rep 2021 (19 universitarios no atletas, agarre ≈ +15 %); Welch y Tschampl, J Appl Sport Psychol 2012 (50 artistas marciales, agarre ≈ +7 %); Rodrigues et al., Ido Movement for Culture 2022 (16 karatecas, saltos y reacción sin efecto; solo resumen); Özbay, tesis Marmara 2019 (20 karatecas, velocidad sí, fuerza no); Mašić, ISBS 1987 (15 maestros, no significativo); Kotobank, 気合い.
 
-Matiz: el 7–15 % es de apretón de mano, no de golpe. En el golpe de karate no hay un estudio claro. El kiai no asusta al rival: no hay estudios con karate que lo muestren.
+Matiz: el 7–15 % es de apretón de mano, no de golpe. En el golpe de karate no hay un estudio claro. Y no hay estudios con karate sobre si el kiai asusta al rival.
 
 ## TikTok
 
