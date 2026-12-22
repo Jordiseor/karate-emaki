@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 6 (f420-510). t local; f = fotograma global del reel.
+import * as C from './fila.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+window.DURACION = 90 / 30;
+const F0 = 420;
+// Dos dōjōs de juguete, simétricos (B = espejo de A). Sin puertas ni frente.
+for (const [z, s] of [[-2.4, 1], [2.4, -1]]) {
+  C.crearTarima(esc, { z });
+  const fila = C.crearFila(esc), tu = C.crearJugador(esc);
+  [...fila, tu].forEach((k, j) => { k.colocar(s * C.xSlot(j, 8), z, 0); C.posar(k, P.neutra); });
+}
+window.render = (t) => {
+  const f = F0 + t * 30;
+  esc.orbita({ centro: [0, 0.6, -1.0], distancia: 19, elevacion: 40, fov: 30 });
+  esc.dibujar(ctx);
+  const a = C.px(esc, 0, 0, -1.2), b = C.px(esc, 0, 1.9, 2.4);
+  C.flecha(ctx, [{ x: 540, y: a.y + 10 }, { x: 540, y: b.y - 10 }], U.easeInOut(U.prog(f, 445, 460)), { doble: true });
+  C.tarjeta(ctx, ['El lado cambia', 'según el [r]dōjō[/r]'], { y: 270, peq: 'dōjō = sala de entrenamiento', p: U.prog(f, 420, 429) });
+};
+</script></body></html>

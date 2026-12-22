@@ -427,3 +427,15 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-21,guionista,2026-12-21-armas-okinawa,sonnet,74984,7,1.7
 2026-12-21,general (métricas),metricas.csv desde Metricool,haiku,78000,8,3.3
 2026-12-21,sensei,producción 21 dic (oficina + Metricool + revisión copys + cierre),opus,95000,40,20.0
+2026-12-22,animador,2026-12-21-ma-ai (jefe),sonnet,141861,25,7.6
+2026-12-22,animador,2026-12-21-fila-dojo (jefe),sonnet,107134,17,4.8
+2026-12-22,animador,2026-12-21-armas-okinawa (jefe),sonnet,115578,21,5.2
+2026-12-22,animador,2026-12-21-ma-ai (tramo A),sonnet,50279,13,9.4
+2026-12-22,animador,2026-12-21-ma-ai (tramo B),sonnet,53584,11,9.5
+2026-12-22,animador,2026-12-21-fila-dojo (tramo A),sonnet,69418,13,13.9
+2026-12-22,animador,2026-12-21-fila-dojo (tramo B),sonnet,58157,11,14.0
+2026-12-22,animador,2026-12-21-ma-ai (tramo C),sonnet,55150,13,12.3
+2026-12-22,animador,2026-12-21-armas-okinawa (tramo A),sonnet,59808,14,8.9
+2026-12-22,animador,2026-12-21-armas-okinawa (tramo B),sonnet,52311,9,8.1
+2026-12-22,animador,2026-12-21-armas-okinawa (tramo C),sonnet,50976,10,3.5
+2026-12-22,sensei,produccion (buzon/metricool/hojas/cierre),opus,90000,30,50.0

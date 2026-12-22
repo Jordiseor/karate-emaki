@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · prueba de assets</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, k, W } = env;
+window.DURACION = 14;
+// t = n - 1 + fracción → plano n (p. ej. --t 2.6 = plano 3 avanzado)
+window.render = (t) => {
+  if (t >= 13) { C.rolloEn(env, 2, t - 13); return; } // transición entre viñetas 1→2
+  const n = Math.min(13, Math.floor(t) + 1), f = t - (n - 1), s = 2.4 * f + 0.0;
+  if (n === 1) {
+    W.ver('dojo', 'k'); k.colocar(0, 0, 0); const p = mezclar(P.neutra); p.cabeza = { ...(p.cabeza || {}), ladeo: 9 }; k.aplicarPose(p); k.cara({ cejas: 0.6 });
+    C.camara(esc, C.CAM.frente); esc.dibujar(ctx); C.tarjeta(ctx, s, ['¿Karate por prohibir', 'las armas?'], { y: 300, size: 80 });
+  } else if (n === 2) {
+    W.ver('atardecer', 'colina', 'casa', 'rey', 'cartel'); W.rey.colocar(-0.45, 1.2, 0); W.rey.aplicarPose(P.neutra); W.cartel.colocar(0.6, 1.2, 0); W.cartel.pop(U.prog(s, 0.3, 0.8));
+    C.camara(esc, C.CAM.rey); esc.dibujar(ctx); C.H2.pergamino(ctx, s, { t0: 0, t1: 0.5, y: 270 }); C.tarjeta(ctx, s, ['Un rey prohíbe', 'las armas'], { y: 1450 });
+  } else if (n === 3) {
+    W.ver('atardecer', 'colina', 'casa', 'fila'); W.marchar({ z0: U.lerp(3.5, 0, f), paso: s });
+    C.camara(esc, C.CAM.fila); esc.dibujar(ctx); C.anio(ctx, '1609', 540, 1340, 190, U.prog(s, 0.8, 1.1)); C.tarjeta(ctx, s, ['[r]1609[/r]: otra prohibición'], { y: 300 });
+  } else if (n === 4) {
+    W.ver('noche', 'casa', 'alumnos'); W.casa.colocar(0, -5.5);
+    W.alumnos.forEach((a, i) => { a.colocar(-1.25 + i * 1.25, -0.6 - (i % 2) * 0.7, 75); a.aplicarPose(mezclar(P.yoi, P['choku-zuki-kiai'], U.clamp(0.5 + 0.5 * Math.sin(s * 3 - i)))); a.cara({ cejas: -0.2 }); });
+    C.camara(esc, C.CAM.secreto); esc.dibujar(ctx); C.dedoLabios(ctx, 790, 660, 260, U.prog(s, 0.8, 1.1)); C.tarjeta(ctx, s, ['Entrenaban en secreto'], { y: 300 });
+  } else if (n === 5 || n === 6) {
+    W.casa.colocar(0, -8); W.ver('atardecer', 'colina', 'casa', 'maestro'); W.maestro.colocar(0.3, 0.3, 180); W.maestro.pose(P, 'maestro-manos-atras', { pincel: false });
+    C.camara(esc, C.CAM.maestro); esc.dibujar(ctx);
+    if (n === 5) { C.rollo.cerrado(ctx, { x: 860, y: 1700, atado: 1, escala: 0.55 }); C.tarjeta(ctx, s, ['Lo contaron', 'grandes maestros'], { y: 300 }); }
+    else { C.T.sello(ctx, U.prog(s, 0, 0.3), 540, 820, 420, { texto: '¿LEYENDA?' }); C.rollo.cerrado(ctx, { x: 860, y: 1600, atado: 1 - U.prog(s, 1.2, 1.7), escala: 0.6 }); C.tarjeta(ctx, s, ['¿Y los documentos?'], { y: 300 }); }
+  } else if (n <= 12) {
+    const i = n - 6, txt = [['[r]1509[/r]: armas', 'para defender'], ['Según un historiador:', 'reforzó el ejército'], ['Espadas sin prohibir', 'hasta [r]1879[/r]'], ['Armas de fuego:', '[r]1613[/r] y [r]1657[/r]'], ['Desarme total:', 'sin pruebas'], ['El origen sigue', 'en debate']][i - 1];
+    C.rolloEn(env, i, 2.4, { cambia: false });
+    C.tarjeta(ctx, 2, txt, { y: 430 }); if (i === 1) C.rollo.etiqueta(ctx, 'Documentos');
+  } else {
+    W.ver('dojo', 'k'); k.colocar(0, 0, 0); k.aplicarPose(P['encoge-hombros']); k.cara({ cejas: 0.5, sonrisa: 0.15, torcida: 0.4 });
+    C.camara(esc, C.CAM.frente); esc.dibujar(ctx); C.tarjeta(ctx, 2, ['Más leyenda que dato.', '¿Y tú?'], { y: 300, size: 80 }); C.overlay.letraPequena(ctx, 'Fuentes: Smits 2010 · Quast 2017');
+  }
+};
+const mezclar = (a, b = a, f = 0) => C.mezclar(a, b, f);
+</script></body></html>

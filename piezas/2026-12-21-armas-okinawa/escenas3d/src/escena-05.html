@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 05</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, W } = env;
+window.DURACION = 78 / 30;
+const CERCA = { ...C.CAM.maestro, distancia: 11.8 };
+function colina(f) {
+  W.casa.colocar(0, -8); W.ver('atardecer', 'colina', 'casa', 'maestro');
+  W.maestro.colocar(0.3, 0.3, 180); W.maestro.pose(P, 'maestro-manos-atras', { pincel: false });
+  C.camara(esc, C.CAM.maestro, CERCA, f); esc.dibujar(ctx);
+}
+window.render = (t) => {
+  colina(U.easeInOut(U.prog(t, 0, 77 / 30)));
+  const s = U.easeOut(U.prog(t, 0.5, 1.2));
+  C.rollo.cerrado(ctx, { x: 860, y: U.lerp(2150, 1700, s), atado: 1, escala: 0.55 });
+  C.tarjeta(ctx, t, ['Lo contaron', 'grandes maestros'], { y: 300, t0: 0 });
+};
+</script></body></html>

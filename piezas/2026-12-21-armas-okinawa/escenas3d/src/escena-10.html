@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 10</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+import { vineta4, rolloCon } from './vineta4-c.js';
+const env = C.iniciar(); const { ctx } = env;
+window.DURACION = 78 / 30;
+window.render = (t) => {
+  const v = []; v[2] = C.vineta(env, 3, 2.6); v[3] = vineta4(t);
+  rolloCon(env, 4, t, v);
+  C.tarjeta(ctx, t, ['Armas de fuego:', '[r]1613[/r] y [r]1657[/r]'], { y: 430, t0: 0 });
+};
+</script></body></html>

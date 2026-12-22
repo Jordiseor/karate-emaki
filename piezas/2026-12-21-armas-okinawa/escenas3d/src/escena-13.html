@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 13</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+import { cargarPoses } from '../../../../animacion/3d/karateka3d.js';
+const { U, mezclar } = C;
+const env = C.iniciar(); const { ctx, esc, P, k, W } = env;
+const PJ = cargarPoses(['pies-juntos'])['pies-juntos'];
+window.DURACION = 84 / 30;
+window.render = (t) => {
+  if (t < 0.35) { C.rolloEn(env, 6, 2.6, { cambia: false, abierto: 1 - U.easeInOut(U.prog(t, 0, 0.35)) }); return; }
+  W.ver('dojo', 'k'); k.colocar(0, 0, 0);
+  let pose, g = 1 - U.prog(t, 1.9, 2.15); // g: gesto de duda en la cara
+  if (t < 1.9) pose = mezclar(P.neutra, P['encoge-hombros'], U.easeBack(U.prog(t, 0.45, 1.0)));
+  else if (t < 2.15) pose = mezclar(P['encoge-hombros'], PJ, U.easeInOut(U.prog(t, 1.9, 2.15)));
+  else pose = mezclar(PJ, P.rei, U.easeInOut(U.prog(t, 2.15, 2.65)));
+  const c = g * U.prog(t, 0.45, 0.85);
+  k.aplicarPose(pose); k.cara({ cejas: 0.5 * c, sonrisa: 0.15, torcida: 0.4 * c });
+  C.camara(esc, C.CAM.frente); esc.dibujar(ctx);
+  C.tarjeta(ctx, t, ['Más leyenda que dato.', '¿Y tú?'], { y: 270, size: 80, t0: 0.4 });
+  C.overlay.letraPequena(ctx, 'Fuentes: Smits 2010 · Quast 2017', { size: 54 });
+};
+</script></body></html>

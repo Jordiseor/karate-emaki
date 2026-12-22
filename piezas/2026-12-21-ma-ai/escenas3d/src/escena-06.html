@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 06</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U, V = C.THREE.Vector3;
+const tramo = (f, i, j) => U.clamp((f - i) / (j - i));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 6 (f405–510): pantalla partida. Mismo paso de B (misma longitud), lento arriba y rápido abajo.
+const B = C.crearAlcance(esc), L = C.crearLinea(esc);
+const D0 = C.D + 0.5, XA = -D0 / 2, XB = D0 / 2, PASO = 0.65, RETIRA = 0.55;
+C.pareja(M, { dist: D0 });
+const dxPie = C.pieDelantero(b).x - XB;          // pie delantero de B respecto a su origen
+window.DURACION = 3.5;
+function mitad(i, fb, fa) {                      // fb, fa: avance 0..1 del paso de B y de la retirada de A
+  const xa = XA - RETIRA * suave(fa), xb = XB - PASO * suave(fb);
+  C.poner(a, P, fa > 0 && fa < 1 ? C.paso(P, fa) : P.kamae, xa, 0, 90);
+  C.poner(b, P, fb > 0 && fb < 1 ? C.paso(P, fb) : P.kamae, xb, 0, -90);
+  B.poner(new V(xb + dxPie, 0, 0), C.RADIO_B, { rumbo: -90 });
+  C.mitad(ctx, esc, i);
+}
+window.render = (t) => {
+  const f = t * 30;
+  C.camara(esc, { ...C.CAM.mitad, centro: [-0.2, 0.85, 0] });
+  L.poner(0, 0);
+  ctx.clearRect(0, 0, 1080, 1920);
+  // A reacciona en el mismo instante en las dos: abajo B ya ha entrado y no le da tiempo
+  mitad(0, tramo(f, 12, 92), tramo(f, 34, 68));
+  mitad(1, tramo(f, 12, 24), 0);
+  ctx.fillStyle = C.PAPEL; ctx.fillRect(0, 880, 1080, 160);
+  ctx.fillStyle = C.TINTA; ctx.fillRect(0, 876, 1080, 6); ctx.fillRect(0, 1038, 1080, 6);
+  ctx.font = `900 68px ${window.EMAKI.marca.fuente.titulo}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('Y también cuenta el tiempo', 540, 962, 1010);
+  // relojes: la aguja corre lo que dura el paso de cada mitad
+  C.reloj(ctx, 940, 780, tramo(f, 12, 92) * 0.85);
+  C.reloj(ctx, 940, 1470, tramo(f, 12, 24) * 0.13);
+  C.destello(ctx, ...punto(f));
+};
+// destello breve cuando el alcance de B llega a A (mitad de abajo, estado actual de la escena)
+function punto(f) { const q = esc.proyectar(a.punto('pecho')); return [q.x, 960 + (q.y - 480) + 45, tramo(f, 24, 40), { r: 90 }]; }
+</script></body></html>

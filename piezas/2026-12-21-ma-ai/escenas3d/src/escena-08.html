@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 08</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+import * as H2 from '../../../../animacion/3d/historia2d.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U;
+const tramo = (n, i, f) => U.clamp((n - i) / (f - i));
+window.DURACION = 90 / 30;
+C.modoPapel(esc);
+window.render = (t) => {
+  const n = t * 30;
+  C.pareja(M, { dist: 1.2, poseA: P.neutra, poseB: P.neutra });
+  esc.orbita({ centro: [0, 2.0, 0], distancia: 11, azimut: 0, elevacion: 3, fov: 27 });
+  esc.dibujar(ctx, { vineta: false });
+  H2.kanji(ctx, '間合い', 540, 700, 250, { color: C.TINTA, prog: tramo(n, 3, 45) });
+  const p = U.easeOut(tramo(n, 40, 58));
+  C.flecha(ctx, 180, 890, 500, 890, p); C.flecha(ctx, 900, 890, 580, 890, p);
+  ctx.save(); ctx.globalAlpha = tramo(n, 40, 50); ctx.fillStyle = C.TINTA; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 56px ${window.EMAKI.marca.fuente.titulo}`; ctx.fillText('espacio', 300, 955); ctx.fillText('tiempo', 780, 955); ctx.restore();
+  C.texto(ctx, ['Ma-ai 間合い:', 'distancia de combate']);
+};
+</script></body></html>

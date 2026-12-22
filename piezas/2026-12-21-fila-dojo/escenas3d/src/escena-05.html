@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './fila.js';
+import { andar } from './andar-A.js';
+const { ctx, esc, P } = C.iniciar();
+const fila = C.crearFila(esc), tu = C.crearJugador(esc);
+const x = (i) => C.xSlot(i, 8);
+// salida desordenada (puestos y profundidades elegidos para que no se atraviesen)
+const DE = [1, 0, 3, 2, 5, 4, 6], Z = [-0.8, 0.7, -1.5, 0, 0.7, -0.8, 0];
+const segs = fila.map((k, j) => [{ t0: 5 / 30, t1: 60 / 30, pts: [[x(DE[j]), Z[j]], [x(j), 0]] }]);
+const segsTu = [{ t0: 2 / 30, t1: 64 / 30, pts: [[x(1), 0], [-0.8, 1.7], [1.5, 1.6], [x(7), 0]] }];
+window.DURACION = 3;
+window.render = (t) => {
+  esc.orbita({ centro: [0, 0.6, 0.8], distancia: 17, elevacion: 42, fov: 30 });
+  fila.forEach((k, j) => andar(k, P, t, segs[j], 0, P.neutra));
+  andar(tu, P, t, segsTu, 0, P.neutra);
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, ['Lo normal:', 'la fila va por [r]grado[/r]'], { y: 270 });
+};
+</script></body></html>

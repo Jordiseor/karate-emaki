@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 02</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U, V = C.THREE.Vector3;
+const tramo = (n, i, f) => U.clamp((n - i) / (f - i));
+window.DURACION = 75 / 30;
+const L = C.crearLinea(esc), PA = C.crearPaso(esc), PB = C.crearPaso(esc);
+window.render = (t) => {
+  const n = t * 30;
+  C.pareja(M, { dist: C.D + 0.45, cx: 0.22 });
+  L.poner(0, 0);
+  // huellas: B retrocede (corto), A avanza (largo)
+  PB.poner(new V(0.2, 0, 0.6), new V(0.7, 0, 0.6), U.easeInOut(tramo(n, 3, 24)), tramo(n, 0, 5));
+  PA.poner(new V(-1.15, 0, 0.6), new V(-0.3, 0, 0.6), U.easeInOut(tramo(n, 22, 48)), tramo(n, 18, 24));
+  C.camara(esc, C.CAM.cenital, { ...C.CAM.cenital, distancia: 8.15 }, U.easeInOut(n / 74));
+  esc.dibujar(ctx);
+  C.texto(ctx, ['¿Cuánto es', '“un paso”?']);
+  const q = tramo(n, 36, 46);
+  if (q > 0) C.interrogacion(ctx, 540, 900, t, { size: 220 * U.easeOut(q) + 1, alfa: q });
+};
+</script></body></html>

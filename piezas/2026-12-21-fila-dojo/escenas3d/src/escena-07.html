@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 7 (f510-600). t local; f = fotograma global del reel.
+import * as C from './fila.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+window.DURACION = 90 / 30;
+const F0 = 510;
+const fila = C.crearFila(esc), tu = C.crearJugador(esc), sen = C.crearSensei(esc);
+fila.forEach((k, j) => { k.colocar(-1.55, -0.9 - j * 0.7, 90); C.posar(k, P.neutra); });
+tu.colocar(0.35, 1.7, 190); sen.colocar(0.55, -1.0, 10);
+const mano = structuredClone(P.neutra); mano.brazoD = { adelante: 40, abre: 25, gira: 0 }; mano.codoD = 120; mano.manoD = 1;
+window.render = (t) => {
+  const f = F0 + t * 30;
+  // rei: baja f519-531, mantiene, sube f540-553
+  const r = U.easeInOut(U.prog(f, 519, 531)) * (1 - U.easeInOut(U.prog(f, 540, 553)));
+  C.posar(tu, C.mezclar(P['pies-juntos'], P.rei, r), { cara: { sonrisa: 0.2 } });
+  const m = U.easeInOut(U.prog(f, 556, 569));
+  const si = Math.sin(Math.PI * U.prog(f, 570, 588));
+  C.posar(sen, C.mezclar(P.neutra, mano, m), { inclina: 20 * si, cara: { sonrisa: 0.1 + 0.5 * m } });
+  esc.orbita({ centro: [0.15, 1.0, 0.3], distancia: 12.5, elevacion: 10, azimut: 42, fov: 30 });
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, ['Espera en la puerta.', 'Saluda.'], { y: 270, peq: 'sensei = maestro', p: U.prog(f, 510, 519) });
+};
+</script></body></html>

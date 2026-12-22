@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 01</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, k, W } = env;
+window.DURACION = 72 / 30;
+window.render = (t) => {
+  W.ver('dojo', 'k'); k.colocar(0, 0, 0);
+  const g = U.easeInOut(U.prog(t, 0.2, 1.3));
+  const p = C.mezclar(P.neutra, P.neutra, 0); p.cabeza = { ...(p.cabeza || {}), ladeo: 10 * g }; k.aplicarPose(p); k.cara({ cejas: 0.6 * g });
+  C.camara(esc, C.CAM.frente, { ...C.CAM.frente, distancia: 5.9 }, U.easeInOut(t / 2.4)); esc.dibujar(ctx);
+  C.tarjeta(ctx, t, ['¿Karate por prohibir', 'las armas?'], { y: 260, size: 80 });
+};
+</script></body></html>

@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Hoja de prueba: cada t entero es una composición (no es animación).
+import * as C from './fila.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+const fila = C.crearFila(esc), tu = C.crearJugador(esc), sen = C.crearSensei(esc), manos = C.crearManos(esc);
+const filaB = C.crearFila(esc, C.COMPANEROS, 7), tuB = C.crearJugador(esc);
+const tarA = C.crearTarima(esc, { z: -2.4 }), tarB = C.crearTarima(esc, { z: 2.4 });
+const vis = (arr, v) => arr.forEach((k) => C.visible(k, v));
+const CEN = (z = 0, dist = 17, el = 42) => esc.orbita({ centro: [0, 0.6, z], distancia: dist, elevacion: el, fov: 30 });
+
+window.DURACION = 12;
+window.render = (t) => {
+  const i = Math.floor(t + 1e-6), f = t - i;
+  vis(fila, true); vis([tu], false); vis([sen], false); vis(filaB, false); vis([tuB], false); tarA.visible = tarB.visible = false; manos.poner({ visible: false });
+  const linea = (n = 7) => fila.forEach((k, j) => { k.colocar(C.xSlot(j, n), 0, 0); C.posar(k, P.neutra); });
+  let dib = () => {};
+  if (i === 0 || i === 1) { // plano 1: puerta + cabezas + manos
+    linea(); C.camaraPOV(esc, { z: 13 });
+    fila.forEach((k) => C.posar(k, P.neutra, i === 0 ? { giro: 45, cara: { mirada: [1, 0] } } : { giro: C.giroHacia(k, 0, 13), cara: { cejas: 0.5, ojos: 0.5 } }));
+    manos.poner({ y: 1430 });
+    dib = () => { if (i === 0) C.puerta(ctx, 0.45); C.tarjeta(ctx, ['Llegas tarde.', '¿Dónde te pones?'], { y: 300 }); };
+  } else if (i === 2) { // plano 2: POV que avanza
+    linea(); const b = C.balanceo(1.5); C.camaraPOV(esc, { z: 9, bal: b }); fila.forEach((k) => C.posar(k, P.neutra, { cara: { mirada: [k.base.x > 0 ? -0.8 : 0.8, 0] } }));
+    manos.poner({ y: 1450 + b.dy * 300 }); dib = () => C.tarjeta(ctx, ['Eres cinturón blanco.', 'Ni idea.'], { y: 300 });
+  } else if (i === 3) { // plano 3: cenital con zigzag
+    linea(); vis([tu], true); tu.colocar(C.xSlot(5), 1.0, 180); C.posar(tu, P.neutra);
+    C.posar(fila[5], P['encoge-hombros'], { cara: { cejas: 0.8 } }); CEN(1.2);
+    dib = () => {
+      const pts = [[1.2, 4.2], [C.xSlot(0), 1.0], [C.xSlot(4), 1.3], [C.xSlot(5), 0.8]].map(([x, z]) => C.px(esc, x, 0.02, z));
+      C.flecha(ctx, pts, 1); const h = C.px(esc, C.xSlot(5), 2.05, 1.0); C.bocadillo(ctx, h.x, h.y, '¿Aquí?');
+      C.tarjeta(ctx, ['¿Aquí? ¿Ahí? ¿Allí?'], { y: 270 });
+    };
+  } else if (i === 4) { // plano 4: entre los dos negros
+    vis([tu], true); fila.forEach((k, j) => { k.colocar(C.xSlot(j === 0 ? 0 : j + 1, 8), 0, 0); C.posar(k, P.neutra); });
+    tu.colocar(C.xSlot(1, 8), 0, 0); C.posar(tu, P.yoi, { inclina: -6, cara: { sonrisa: 0.5, cejas: 0.6 } });
+    C.posar(fila[0], P.neutra, { giro: 30, cara: C.U && { mirada: [1, 0], cejas: -0.3, sonrisa: 0.2 } });
+    C.posar(fila[1], P.neutra, { giro: -30, cara: { mirada: [-1, 0], parpadeo: 0.6, sonrisa: 0.1 } });
+    esc.orbita({ centro: [C.xSlot(1, 8), 1.05, 0], distancia: 8.5, elevacion: 4, fov: 26 });
+    dib = () => C.tarjeta(ctx, ['Todos miran.', 'Nadie dice nada.'], { y: 300 });
+  } else if (i === 5) { // plano 5: reordenándose (andando)
+    vis([tu], true); CEN(0.8);
+    fila.forEach((k, j) => { const x1 = C.xSlot(j, 8), z0 = j % 2 ? 1.1 : -0.7, x0 = C.xSlot((j * 3) % 7, 8);
+      C.caminar(k, P, 0.5, { desde: [x0, z0], hasta: [x1, 0], t0: 0, t1: 1, rumboFinal: 0 }); });
+    C.caminar(tu, P, 0.55, { desde: [C.xSlot(1, 8), 0], hasta: [C.xSlot(7, 8), 0.9], t0: 0, t1: 1, rumboFinal: 0 });
+    dib = () => C.tarjeta(ctx, ['Lo normal:', 'la fila va por [r]grado[/r]'], { y: 270 });
+  } else if (i === 6) { // plano 6: dos dōjōs
+    tarA.visible = tarB.visible = true; vis(filaB, true); vis([tu, tuB], true);
+    for (const [arr, yo, z, s] of [[fila, tu, -2.4, 1], [filaB, tuB, 2.4, -1]]) {
+      arr.forEach((k, j) => { k.colocar(s * C.xSlot(j, 8), z, 0); C.posar(k, P.neutra); }); yo.colocar(s * C.xSlot(7, 8), z, 0); C.posar(yo, P.neutra);
+    }
+    esc.orbita({ centro: [0, 0.6, -0.6], distancia: 19, elevacion: 40, fov: 30 });
+    dib = () => {
+      const a = C.px(esc, 0, 0, -1.2), b = C.px(esc, 0, 1.9, 2.4);
+      C.flecha(ctx, [{ x: 540, y: a.y + 10 }, { x: 540, y: b.y - 10 }], 1, { doble: true });
+      C.tarjeta(ctx, ['El lado cambia', 'según el [r]dōjō[/r]'], { y: 270, peq: 'dōjō = sala de entrenamiento' });
+    };
+  } else if (i === 7) { // plano 7: saludo y sensei al fondo
+    linea(); fila.forEach((k, j) => { k.colocar(-1.55, -0.9 - j * 0.7, 90); C.posar(k, P.neutra); });
+    vis([tu, sen], true); tu.colocar(0.35, 1.7, 195); C.posar(tu, C.mezclar(P.neutra, P.rei, 1));
+    sen.colocar(0.55, -1.0, 10); C.posar(sen, C.mezclar(P.neutra, P['sensei-indica'], 0.0));
+    const q = structuredClone(P.neutra); q.brazoD = { adelante: 40, abre: 25, gira: 0 }; q.codoD = 120; q.manoD = 1; C.posar(sen, q, { inclina: 10, cara: { sonrisa: 0.5 } });
+    esc.orbita({ centro: [0.15, 1.0, 0.3], distancia: 12.5, elevacion: 10, azimut: 42, fov: 30 });
+    dib = () => C.tarjeta(ctx, ['Espera en la puerta.', 'Saluda.'], { y: 270, peq: 'sensei = maestro' });
+  } else if (i === 8) { // plano 8: sensei indica, marrón se adelanta
+    vis([tu, sen], true); linea(); fila.forEach((k, j) => { vis([k], j === 2 || j === 3); });
+    fila[2].colocar(0.15, 0.3, 0); C.posar(fila[2], C.poseSenalar(P, 'I'), { cara: { sonrisa: 0.5 } });
+    fila[3].colocar(1.2, -0.9, 0); C.posar(fila[3], P.neutra);
+    sen.colocar(-0.95, 0.1, 25); C.posar(sen, P['sensei-indica'], { cara: { sonrisa: 0.5 } });
+    tu.colocar(0.85, 1.0, -115); C.posar(tu, P.neutra);
+    esc.orbita({ centro: [0, 1.15, 0.3], distancia: 9.5, elevacion: 8, fov: 30 });
+    dib = () => { const h = C.px(esc, 0.85, 2.05, 1.0); C.bocadillo(ctx, h.x, h.y, '¿Dónde me pongo?'); C.tarjeta(ctx, ['Y pregunta. Sin miedo.'], { y: 270, peq: 'sempai = veterano' }); };
+  } else if (i === 9) { // plano 9: cierre
+    vis([tu], true); linea(8); tu.colocar(C.xSlot(7, 8), 0, 0); C.posar(tu, P.yoi, { cara: { sonrisa: 0.8, parpadeo: 0.0, cejas: 0.4 } });
+    C.posar(fila[6], P.asentir, { giro: 30, cara: { sonrisa: 0.5, mirada: [1, 0] } });
+    esc.orbita({ centro: [1.45, 1.0, 0], distancia: 12, elevacion: 5, fov: 30 });
+    dib = () => C.tarjeta(ctx, ['¿Cuál fue tu primer', 'sitio [r]equivocado[/r]?'], { y: 300, size: 80 });
+  } else if (i === 10 || i === 11) { // prueba de caminar: 4 fases de perfil (i=10) y de frente (i=11)
+    vis(fila, false); const ks = [tu, fila[0], fila[1], fila[2]];
+    ks.forEach((k, j) => { vis([k], true); k.colocar((j - 1.5) * (i === 10 ? 1.0 : 0.75), 0, i === 10 ? 90 : 0); C.posar(k, C.poseAndar(P, j * 0.33)); });
+    esc.orbita({ centro: [0, 0.95, 0], distancia: i === 10 ? 17 : 14, elevacion: 5, fov: 30 });
+  }
+  esc.dibujar(ctx); dib();
+};
+</script></body></html>

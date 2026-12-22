@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 07</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U, V = C.THREE.Vector3;
+const tramo = (f, i, j) => U.clamp((f - i) / (j - i));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 7 (f510–600): la mitad de abajo a pantalla completa; B cruza rápido y crece su círculo (no la figura).
+const B = C.crearAlcance(esc), L = C.crearLinea(esc);
+const D0 = C.D + 0.5, XA = -D0 / 2, XB = D0 / 2, PASO = 0.65;
+C.pareja(M, { dist: D0 });
+const dxPie = C.pieDelantero(b).x - XB;
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t * 30, fb = tramo(f, 14, 26), xb = XB - PASO * suave(fb);
+  C.poner(a, P, P.kamae, XA, 0, 90);
+  C.poner(b, P, fb > 0 && fb < 1 ? C.paso(P, fb) : P.kamae, xb, 0, -90);
+  L.poner(0, 0);
+  const radio = C.RADIO_B + (0.95 - C.RADIO_B) * suave(tramo(f, 14, 46));
+  const centro = new V(xb + dxPie, 0, 0);
+  B.poner(centro, radio, { rumbo: -90 });
+  C.camara(esc, { centro: [-0.15, 0.6, 0], distancia: 9, azimut: -18, elevacion: 55, fov: 27 }, { centro: [-0.2, 0.6, 0], distancia: 8.3, azimut: -20, elevacion: 56, fov: 27 }, suave(tramo(f, 0, 89)));
+  esc.dibujar(ctx);
+  // líneas de velocidad de tinta detrás de B mientras cruza
+  const v = Math.sin(Math.PI * fb);
+  if (v > 0.05) {
+    ctx.save(); ctx.strokeStyle = C.TINTA; ctx.lineCap = 'round'; ctx.lineWidth = 10; ctx.globalAlpha = 0.7 * v;
+    for (const [y, z] of [[1.0, -0.1], [0.7, 0.15], [0.4, -0.2]]) {
+      const p0 = esc.proyectar(new V(xb + 0.35, y, z)), p1 = esc.proyectar(new V(xb + 0.35 + 0.5 * v, y, z));
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // punto de contacto en el pecho de A: destello cuando el borde del círculo lo alcanza y pasa por encima
+  const q = esc.proyectar(a.punto('pecho'));
+  C.destello(ctx, q.x, q.y + 80, tramo(f, 30, 46));
+  C.texto(ctx, ['Más rápido,', 'más alcance']);
+};
+</script></body></html>

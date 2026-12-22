@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 8 (f600-675). t local; f = fotograma global del reel.
+import * as C from './fila.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+window.DURACION = 75 / 30;
+const F0 = 600;
+const fila = C.crearFila(esc), tu = C.crearJugador(esc), sen = C.crearSensei(esc);
+const X = (j) => C.xSlot(j, 7) + 0.95; // el marrón (j = 2) queda en x = 0,35
+fila.forEach((k, j) => { k.colocar(X(j), -1.2, 0); C.posar(k, P.neutra); });
+sen.colocar(-1.05, -0.2, 25); tu.colocar(-0.5, 0.95, 75);
+const marron = fila[2];
+window.render = (t) => {
+  const f = F0 + t * 30;
+  C.posar(sen, C.mezclar(P.neutra, P['sensei-indica'], U.easeInOut(U.prog(f, 600, 615))), { cara: { sonrisa: 0.5 } });
+  C.posar(tu, P.neutra, { cara: { sonrisa: 0.2, cejas: 0.5 } });
+  C.caminar(marron, P, f, { desde: [X(2), -1.2], hasta: [X(2), 0.25], t0: 604, t1: 626, rumboFinal: 0, cara: { sonrisa: 0.5 } });
+  const s = U.easeInOut(U.prog(f, 640, 652));
+  if (s > 0) C.posar(marron, C.poseSenalar(P, 'I', s), { giro: -30 * (1 - U.prog(f, 652, 660)), cara: { sonrisa: 0.6 } });
+  esc.orbita({ centro: [0, 1.15, 0.3], distancia: 9.5, elevacion: 8, fov: 30 });
+  esc.dibujar(ctx);
+  const h = C.px(esc, -0.5, 1.92, 0.95);
+  C.bocadillo(ctx, h.x, h.y, '¿Dónde me pongo?', { p: U.prog(f, 620, 628) });
+  C.tarjeta(ctx, ['Y pregunta. Sin miedo.'], { y: 270, peq: f >= 625 ? 'sempai = veterano' : null, p: U.prog(f, 600, 609) });
+};
+</script></body></html>

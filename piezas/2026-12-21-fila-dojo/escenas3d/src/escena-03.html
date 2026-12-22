@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './fila.js';
+import { andar, estado } from './andar-A.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+const fila = C.crearFila(esc);
+const tu = C.crearJugador(esc);
+const A = [-0.9, 2.3], N = [C.xSlot(0) + 0.26, 1.15], V = [C.xSlot(4) + 0.26, 1.55], O = [C.xSlot(5) + 0.26, 1.1];
+const s = (f0, f1, a, b) => ({ t0: f0 / 30, t1: f1 / 30, pts: [a, b] });
+const segs = [s(0, 15, A, N), s(29, 57, N, V), s(68, 77, V, O)];
+const paradas = [{ f0: 14, f1: 30, q: 0, niega: true }, { f0: 56, f1: 69, q: 4 }, { f0: 76, f1: 200, q: 5, niega: true }];
+function globo(x, y, p) { // bocadillo bajo los pies, pico hacia arriba (no tapa caras)
+  if (p <= 0) return; const e = U.easeBack(U.clamp(p)), w = 230, h = 100, cx = U.clamp(x, 70 + w / 2, 1010 - w / 2);
+  ctx.save(); ctx.translate(x, y); ctx.scale(e, e); ctx.translate(-x, -y);
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = C.TINTA; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(cx - w / 2, y + 34, w, h, 40); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - 22, y + 37); ctx.lineTo(x, y); ctx.lineTo(x + 22, y + 37); ctx.fill(); ctx.stroke(); ctx.fillRect(x - 19, y + 33, 38, 10);
+  ctx.fillStyle = C.TINTA; ctx.font = `900 56px ${window.EMAKI.marca.fuente.titulo}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('¿Aquí?', cx, y + 34 + h / 2 + 2);
+  ctx.restore();
+}
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t * 30;
+  esc.orbita({ centro: [0, 0.6, 1.2], distancia: 17, elevacion: 42, fov: 30 });
+  fila.forEach((k, j) => {
+    k.colocar(C.xSlot(j), 0, 0);
+    const p = paradas.find((q) => q.q === j), w = p ? U.clamp((f - p.f0) / 4) * U.clamp((p.f1 + 8 - f) / 8) : 0;
+    if (p && !p.niega) C.posar(k, C.mezclar(P.neutra, P['encoge-hombros'], w), { cara: { cejas: 0.8 * w } });
+    else C.posar(k, P.neutra, { giro: p ? 22 * w * Math.sin((f - p.f0) * Math.PI / 5) : 0, cara: { cejas: 0.5 * w } });
+  });
+  const e = andar(tu, P, t, segs, 180, P.neutra);
+  esc.dibujar(ctx);
+  // flecha: recorrido hecho, acabando un poco detrás de «tú»
+  const pts = [A]; if (f >= 29) pts.push(N); if (f >= 68) pts.push(V); pts.push([e.x, e.z]);
+  const n = pts.length, a = pts[n - 2], b = pts[n - 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (d > 0.4) { pts[n - 1] = [b[0] - (b[0] - a[0]) * 0.34 / d, b[1] - (b[1] - a[1]) * 0.34 / d]; } else pts.pop();
+  if (pts.length > 1) C.flecha(ctx, pts.map(([x, z]) => C.px(esc, x, 0.02, z)), 1);
+  const p = paradas.find((q) => f >= q.f0 && f < q.f1);
+  if (p) { const h = C.px(esc, e.x, -0.05, e.z + 0.12); globo(h.x, h.y, (f - p.f0 + 1) / 6); }
+  C.tarjeta(ctx, ['¿Aquí? ¿Ahí? ¿Allí?'], { y: 270 });
+};
+</script></body></html>

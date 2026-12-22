@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 04</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, k, W } = env;
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  W.casa.colocar(0, -5.5); W.ver('noche', 'casa', 'alumnos');
+  W.alumnos.forEach((a, i) => {
+    a.colocar(-1.35 + i * 1.0, -0.6 - (i % 2) * 0.7, 75);
+    a.aplicarPose(C.mezclar(P.yoi, P['choku-zuki-kiai'], U.easeInOut(0.5 + 0.5 * Math.sin(t * 3.4 - i * 1.4))));
+    a.cara({ cejas: -0.2, boca: 0, kiai: 0 });
+  });
+  C.camara(esc, C.CAM.secreto, { ...C.CAM.secreto, distancia: 9.5 }, U.easeInOut(t / 3)); esc.dibujar(ctx);
+  C.dedoLabios(ctx, 790, 660, 260, U.prog(t, 0.8, 1.1));
+  C.tarjeta(ctx, t, ['Entrenaban en secreto'], { y: 300 });
+};
+</script></body></html>

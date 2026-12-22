@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 10</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U;
+const tramo = (n, i, f) => U.clamp((n - i) / (f - i));
+window.DURACION = 105 / 30;
+const L = C.crearLinea(esc), R = C.crearAlcance(esc), O = new C.THREE.Vector3(0, 0, 0);
+L.raiz.rotation.z = Math.PI / 2;
+window.render = (t) => {
+  const n = Math.min(t * 30, 60);          // desde f60 todo queda quieto
+  const g = U.easeBack(tramo(n, 14, 30)), m = U.easeInOut(tramo(n, 4, 18));
+  const pb = C.mezclar(P.neutra, P['encoge-hombros'], g);
+  pb.cabeza = { ...pb.cabeza, giro: -48 * m, inclina: -9 * m };
+  a.colocar(-0.45, 0, 10).aplicarPose(P.neutra);
+  b.colocar(0.45, 0, -12).aplicarPose(pb);
+  b.cara({ cejas: 0.5 * m, sonrisa: 0.15 * m, torcida: 0.4 * m });
+  // dos latidos de línea y círculo
+  const latido = Math.pow(Math.sin(Math.PI * 2 * tramo(n, 24, 56)), 2);
+  L.poner(0, -0.35, { largo: 2.6, alfa: 0.7 + 0.3 * latido, ancho: 0.05 + 0.03 * latido });
+  R.poner(O, 1.15 * (1 + 0.06 * latido), { alfa: 0.7 + 0.3 * latido });
+  C.camara(esc, C.CAM.tres4);
+  esc.dibujar(ctx);
+  const q = 1 - tramo(n, 54, 60);
+  if (q > 0) { ctx.save(); ctx.globalAlpha = q; C.texto(ctx, ['¿Más alto', 'o más bajo?']); ctx.restore(); }
+  const l = tramo(n, 50, 60);
+  if (l > 0) {
+    ctx.save(); ctx.globalAlpha = l; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 76px ${window.EMAKI.marca.fuente.titulo}`;
+    ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = C.PAPEL; ctx.strokeText('KARATE EMAKI', 540, 1505); ctx.fillStyle = C.TINTA; ctx.fillText('KARATE EMAKI', 540, 1505);
+    ctx.fillStyle = C.ROJO; ctx.fillRect(540 - 90, 1556, 180, 10); ctx.restore();
+  }
+};
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 05</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U, V = C.THREE.Vector3;
+const tramo = (f, i, j) => U.clamp((f - i) / (j - i));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 5 (f315–405): extremidades en rojo y los dos círculos de alcance.
+const A = C.crearAlcance(esc), B = C.crearAlcance(esc), L = C.crearLinea(esc);
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t * 30;
+  C.pareja(M, { poseA: P.neutra, poseB: P.neutra });
+  const il = suave(tramo(f, 5, 30)); C.iluminar(a, il); C.iluminar(b, il);
+  L.poner(0, 0);
+  A.poner(new V(-C.D / 2, 0, 0), C.RADIO_A * U.easeOut(tramo(f, 32, 52)));
+  B.poner(new V(C.D / 2, 0, 0), C.RADIO_B * U.easeOut(tramo(f, 48, 66)));
+  const k = suave(tramo(f, 0, 89));
+  C.camara(esc, { ...C.CAM.cenital, centro: [-0.15, 0.55, 0], distancia: 9.4 }, { ...C.CAM.cenital, centro: [-0.15, 0.55, 0], distancia: 8.9 }, k);
+  esc.dibujar(ctx);
+  C.texto(ctx, ['Cada cuerpo,', 'su alcance']);
+};
+</script></body></html>

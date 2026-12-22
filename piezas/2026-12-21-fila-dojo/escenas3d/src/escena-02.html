@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './fila.js';
+import { andar, estado } from './andar-A.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+const fila = C.crearFila(esc);
+const manos = C.crearManos(esc);
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t * 30, u = U.clamp(t / 2.5), av = 0.5 * u + 0.5 * U.easeInOut(u);
+  const b = C.balanceo(t * 2, U.clamp((75 - f) / 20));
+  C.camaraPOV(esc, { z: U.lerp(13, 9, av), bal: b });
+  fila.forEach((k, j) => { k.colocar(C.xSlot(j), 0, 0); C.posar(k, P.neutra, { giro: C.giroHacia(k, 0, 13), cara: { mirada: [U.clamp(-k.base.x * 0.5, -0.8, 0.8), 0], cejas: 0.5 - 0.3 * u, ojos: 0.5 - 0.5 * u } }); });
+  manos.poner({ y: 1450 + b.dy * 300 });
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, f < 45 ? ['Eres cinturón blanco.'] : ['Eres cinturón blanco.', 'Ni idea.'], { y: 300 });
+};
+</script></body></html>

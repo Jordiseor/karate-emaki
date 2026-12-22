@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 09</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U;
+const tramo = (n, i, f) => U.clamp((n - i) / (f - i));
+window.DURACION = 105 / 30;
+const L = C.crearLinea(esc);
+C.modoPapel(esc, false);
+// [centro, distancia] de cada tanteo; A sale en f4, 24, 44, 64, 84 y B 5 fotogramas después
+const K = [[0, 0.95], [-0.05, 1.5], [0.08, 1.1], [0.2, 1.45], [0.04, 1.7], [0.02, 1.25]];
+const xa = K.map(([c, d]) => c - d / 2), xb = K.map(([c, d]) => c + d / 2);
+function mover(k, xs, n, retraso, rumbo) {
+  let x = xs[0], f = 0;
+  for (let i = 1; i < xs.length; i++) {
+    const p = tramo(n, 4 + (i - 1) * 20 + retraso, 18 + (i - 1) * 20 + retraso);
+    x += (xs[i] - xs[i - 1]) * U.easeInOut(p);
+    if (p > 0 && p < 1) f = p;
+  }
+  k.colocar(x, 0, rumbo).aplicarPose(f ? C.paso(P, f) : P.kamae);
+  return x;
+}
+window.render = (t) => {
+  const n = t * 30;
+  const x0 = mover(a, xa, n, 0, 90), x1 = mover(b, xb, n, 5, -90);
+  L.poner((x0 + x1) / 2, 0);
+  C.camara(esc, { ...C.CAM.cenital, distancia: 8.8, centro: [-0.1, 0.55, 0] });
+  esc.dibujar(ctx);
+  C.texto(ctx, ['Manual JKA:', 'sin distancia fija']);
+  C.sello(ctx, ['JKA, Technical Manual for the', 'Instructor, 2008 (jiyū-ippon-kumite)'], U.easeOut(tramo(n, 30, 38)), { y: 1390 });
+};
+</script></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · assets</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+import * as H2 from '../../../../animacion/3d/historia2d.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, V = C.THREE.Vector3;
+const A = C.crearAlcance(esc), B = C.crearAlcance(esc), L = C.crearLinea(esc), PA = C.crearPaso(esc), PB = C.crearPaso(esc);
+window.DURACION = 8;
+// hueco horizontal (m) entre el puño derecho de x y la superficie del pecho de y (negativo = se hunde)
+const hueco = (x, y) => (Math.abs(y.punto('pecho').x - x.punto('manoD').x) * Math.sign((y.punto('pecho').x - x.punto('manoD').x) * (y === b ? 1 : -1)) - 0.05).toFixed(2);
+window.render = (t) => {
+  const n = Math.floor(t);
+  C.modoPapel(esc, n === 6); L.raiz.visible = n !== 6; A.raiz.visible = B.raiz.visible = false; PA.raiz.visible = PB.raiz.visible = false;
+  C.iluminar(a, n === 4 ? 1 : 0); C.iluminar(b, n === 4 ? 1 : 0);
+  C.pareja(M); const pa = C.pieDelantero(a), pb = C.pieDelantero(b);
+  L.poner(0, 0); C.camara(esc, C.CAM.cenital);
+  let info = '';
+  if (n === 0) { C.pareja(M, { dist: C.D + 0.45, cx: 0.22, poseA: C.golpe(P, 1) }); info = 'corto ' + hueco(a, b); }
+  if (n === 1) { PA.poner(new V(-1.15, 0, 0.45), new V(-0.3, 0, 0.45), 1); PB.poner(new V(0.45, 0, 0.6), new V(0.95, 0, 0.6), 1); }
+  if (n === 2) { C.pareja(M, { poseA: C.golpe(P, 1), poseB: P['ao-guardia-alta'] }); A.raiz.visible = true; A.poner(pa, C.RADIO_A); info = 'A ' + hueco(a, b); }
+  if (n === 3) { C.pareja(M, { poseB: C.golpe(P, 1), poseA: P['ao-guardia-alta'] }); B.raiz.visible = true; B.poner(pb, C.RADIO_B, { rumbo: -90 }); info = 'B ' + hueco(b, a); C.camara(esc, C.CAM.hueco); }
+  if (n === 4) { C.pareja(M, { poseA: P.neutra, poseB: P.neutra }); A.raiz.visible = B.raiz.visible = true; A.poner(pa, C.RADIO_A); B.poner(pb, C.RADIO_B); }
+  if (n === 6) { C.pareja(M, { dist: 1.2, poseA: P.neutra, poseB: P.neutra }); esc.orbita({ centro: [0, 2.0, 0], distancia: 11, elevacion: 3, fov: 27 }); }
+  if (n === 7) { a.colocar(-0.45, 0, 10).aplicarPose(P.neutra); b.colocar(0.45, 0, -12).aplicarPose(P['encoge-hombros']); b.cara({ cejas: 0.5, sonrisa: 0.15, torcida: 0.4 }); A.raiz.visible = true; A.poner(new V(0, 0, 0), 1.1); L.poner(0, -0.6, {}); L.raiz.rotation.z = Math.PI / 2; C.camara(esc, C.CAM.tres4); }
+  else { L.raiz.rotation.z = 0; b.cara({}); }
+  if (n === 5) {
+    ctx.clearRect(0, 0, 1080, 1920);
+    C.camara(esc, C.CAM.mitad);
+    C.pareja(M, { dist: C.D + 0.5 }); C.mitad(ctx, esc, 0);
+    C.pareja(M, { dist: C.D, poseB: C.paso(P, 0.5) }); C.mitad(ctx, esc, 1);
+    ctx.fillStyle = '#1A1A1A'; ctx.fillRect(0, 954, 1080, 12);
+    C.reloj(ctx, 930, 850, 0.15); C.reloj(ctx, 930, 1480, 0.8);
+  } else esc.dibujar(ctx, { vineta: n === 6 ? false : 1 });
+  C.texto(ctx, ['Un paso atrás...', 'y no llega'].slice(0, 2));
+  if (n === 1) C.interrogacion(ctx, 540, 960, t);
+  if (n === 6) { H2.kanji(ctx, '間合い', 540, 800, 250, { color: '#1A1A1A' }); C.flecha(ctx, 240, 1010, 470, 1010); C.flecha(ctx, 840, 1010, 610, 1010); }
+  if (n === 2) C.destello(ctx, ...(({ x, y }) => [x, y])(esc.proyectar(a.punto('manoD'))), 0.3);
+  if (n === 3) C.sello(ctx, ['JKA, Technical Manual for the', 'Instructor, 2008 (jiyū-ippon-kumite)'], 1);
+};
+</script></body></html>

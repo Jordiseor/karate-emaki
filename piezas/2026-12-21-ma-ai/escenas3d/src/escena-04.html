@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 04</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U, V = C.THREE.Vector3;
+const tramo = (n, i, f) => U.clamp((n - i) / (f - i));
+window.DURACION = 75 / 30;
+const L = C.crearLinea(esc), B = C.crearAlcance(esc);
+C.pareja(M); const pb = C.pieDelantero(b);
+window.render = (t) => {
+  const n = t * 30;
+  const g = U.easeOut(tramo(n, 25, 32)), guardia = U.easeOut(tramo(n, 24, 32));
+  C.pareja(M, { poseB: g > 0 ? C.golpe(P, g) : P.kamae, poseA: guardia > 0 ? C.mezclar(P.kamae, P['ao-guardia-alta'], guardia) : P.kamae });
+  L.poner(0, 0);
+  B.poner(pb, C.RADIO_B * U.easeOut(tramo(n, 0, 20)), { rumbo: -90 });
+  C.camara(esc, C.CAM.cenital, { ...C.CAM.hueco, azimut: 3, elevacion: 46 }, U.easeInOut(tramo(n, 0, 25)));
+  esc.dibujar(ctx);
+  C.texto(ctx, ['Tú a él, no']);
+};
+</script></body></html>

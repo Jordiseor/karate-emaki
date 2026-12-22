@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 9 (f675-750). t local; f = fotograma global del reel.
+import * as C from './fila.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+window.DURACION = 75 / 30;
+const F0 = 675;
+const fila = C.crearFila(esc), tu = C.crearJugador(esc);
+fila.forEach((k, j) => { k.colocar(C.xSlot(j, 8), 0, 0); C.posar(k, P.neutra); });
+tu.colocar(C.xSlot(7, 8), 0, 0);
+window.render = (t) => {
+  const f = F0 + Math.min(t * 30, 30); // desde f705 todo quieto
+  const alivio = U.prog(f, 678, 684) * (1 - U.prog(f, 696, 702));
+  C.posar(tu, P.yoi, { cara: { sonrisa: 0.8, parpadeo: alivio, cejas: 0.4 } });
+  const si = Math.sin(Math.PI * U.prog(f, 688, 704)), g = U.easeInOut(U.prog(f, 680, 690));
+  C.posar(fila[6], C.mezclar(P.neutra, P.asentir, si), { giro: 30 * g, cara: { sonrisa: 0.5, mirada: [g, 0] } });
+  esc.orbita({ centro: [1.45, 1.0, 0], distancia: 12, elevacion: 5, fov: 30 });
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, ['¿Cuál fue tu primer', 'sitio [r]equivocado[/r]?'], { y: 300, size: 80, p: U.prog(f, 675, 684) });
+};
+</script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 06</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, W } = env;
+window.DURACION = 60 / 30;
+const CERCA = { ...C.CAM.maestro, distancia: 11.8 };
+function colina(f) {
+  W.casa.colocar(0, -8); W.ver('atardecer', 'colina', 'casa', 'maestro');
+  W.maestro.colocar(0.3, 0.3, 180); W.maestro.pose(P, 'maestro-manos-atras', { pincel: false });
+  C.camara(esc, C.CAM.maestro, CERCA, f); esc.dibujar(ctx);
+}
+// capa aparte para fundir del exterior al rollo abierto
+const capa = document.createElement('canvas'); capa.width = 1080; capa.height = 1920;
+const envCapa = { ...env, ctx: capa.getContext('2d') };
+window.render = (t) => {
+  const golpe = t < 0.27 ? 0 : Math.max(0, 1 - (t - 0.27) / 0.3); // sacudida al caer el sello
+  ctx.save(); ctx.translate(540, 960); ctx.scale(1 + 0.03 * golpe, 1 + 0.03 * golpe); ctx.translate(-540 + 12 * golpe * Math.sin(t * 75), -960 + 9 * golpe * Math.cos(t * 61));
+  colina(1);
+  ctx.restore();
+  C.T.sello(ctx, U.prog(t, 0.05, 0.35), 540, 820, 420, { texto: '¿LEYENDA?' });
+  const s = U.easeInOut(U.prog(t, 0.5, 1.05));
+  C.rollo.cerrado(ctx, { x: U.lerp(860, 600, s), y: U.lerp(1700, 1590, s), atado: 1 - U.prog(t, 1.0, 1.4), escala: U.lerp(0.55, 0.64, s) });
+  const a = U.prog(t, 1.4, 1.62);
+  if (a > 0) { C.rolloEn(envCapa, 1, 0, { cambia: false, abierto: U.easeInOut(U.prog(t, 1.5, 59 / 30)) }); ctx.save(); ctx.globalAlpha = a; ctx.drawImage(capa, 0, 0); ctx.restore(); }
+  C.tarjeta(ctx, t, ['¿Y los documentos?'], { y: 300, t0: 0 });
+};
+</script></body></html>

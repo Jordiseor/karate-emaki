@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ma-ai · plano 01</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './maai.js';
+const M = C.iniciar(), { ctx, esc, P, a, b } = M, U = C.U, V = C.THREE.Vector3;
+const tramo = (n, i, f) => U.clamp((n - i) / (f - i));
+window.DURACION = 75 / 30;
+const L = C.crearLinea(esc);
+window.render = (t) => {
+  const n = t * 30;
+  // B retrocede (f5-30): A no se mueve porque cx compensa la distancia
+  const r = tramo(n, 5, 30), d = 0.45 * U.easeInOut(r);
+  const g = U.easeOut(tramo(n, 30, 37));
+  C.pareja(M, { dist: C.D + d, cx: d / 2 * (0.22 / 0.225), poseA: g > 0 ? C.golpe(P, g) : P.kamae, poseB: C.paso(P, r) });
+  L.poner(0, 0);
+  const s = n >= 36 && n < 42 ? 0.02 * Math.sin((n - 36) * Math.PI * 0.8) * (1 - (n - 36) / 6) : 0;
+  C.camara(esc, { ...C.CAM.cenital, centro: [s, 0.55 + s, 0] });
+  esc.dibujar(ctx);
+  C.texto(ctx, ['Un paso atrás...', 'y no llega']);
+};
+</script></body></html>

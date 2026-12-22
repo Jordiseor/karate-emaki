@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 02</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, k, W } = env;
+window.DURACION = 78 / 30;
+window.render = (t) => {
+  W.casa.colocar(0, -8); W.ver('atardecer', 'colina', 'casa', 'rey', 'cartel');
+  W.rey.colocar(-0.45, 1.2, 0); W.rey.aplicarPose(P.neutra); W.cartel.colocar(0.6, 1.2, 0); W.cartel.pop(U.prog(t, 0.3, 0.8));
+  C.camara(esc, C.CAM.rey, { ...C.CAM.rey, distancia: 10.0 }, U.easeInOut(t / 2.6)); esc.dibujar(ctx);
+  C.H2.pergamino(ctx, t, { t0: 0, t1: 0.5, y: 270 });
+  C.tarjeta(ctx, t, ['Un rey prohíbe', 'las armas'], { y: 1450, t0: 0.2 });
+};
+</script></body></html>

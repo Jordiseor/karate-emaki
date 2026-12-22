@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './fila.js';
+import { andar, estado } from './andar-A.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+const fila = C.crearFila(esc);
+const tu = C.crearJugador(esc);
+window.DURACION = 3;
+window.render = (t) => {
+  const f = t * 30, g = U.easeInOut(U.clamp((f - 6) / 16));
+  fila.forEach((k, j) => { k.colocar(C.xSlot(j === 0 ? 0 : j + 1, 8), 0, 0); C.posar(k, P.neutra); });
+  tu.colocar(C.xSlot(1, 8), 0, 0); C.posar(tu, P.yoi, { inclina: -6, cara: { sonrisa: 0.5, cejas: 0.6 } });
+  const blink = f >= 45 && f <= 65 ? Math.sin((f - 45) / 20 * Math.PI) : 0;
+  C.posar(fila[0], P.neutra, { giro: 30 * g, cara: { mirada: [g, 0], cejas: -0.3 * g, sonrisa: 0.15 } });
+  C.posar(fila[1], P.neutra, { giro: -30 * g, cara: { mirada: [-g, 0], parpadeo: blink, sonrisa: 0.1 } });
+  esc.orbita({ centro: [C.xSlot(1, 8), 1.05, 0], distancia: U.lerp(8.5, 8.0, t / 3), elevacion: 4, fov: 26 });
+  esc.dibujar(ctx);
+  C.tarjeta(ctx, ['Todos miran.', 'Nadie dice nada.'], { y: 300 });
+};
+</script></body></html>

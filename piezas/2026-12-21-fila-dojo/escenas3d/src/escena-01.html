@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './fila.js';
+import { andar, estado } from './andar-A.js';
+const { U } = C;
+const { ctx, esc, P } = C.iniciar();
+const fila = C.crearFila(esc);
+const manos = C.crearManos(esc);
+window.DURACION = 2;
+window.render = (t) => {
+  const f = t * 30, g = U.easeInOut(U.clamp((f - 18) / 8));
+  C.camaraPOV(esc, { z: 13 });
+  fila.forEach((k, j) => { k.colocar(C.xSlot(j), 0, 0); C.posar(k, P.neutra, { giro: U.lerp(45, C.giroHacia(k, 0, 13), g), cara: { mirada: [1 - g, 0], cejas: 0.5 * g, ojos: 0.5 * g } }); });
+  manos.poner({ y: 1430 });
+  esc.dibujar(ctx);
+  C.puerta(ctx, U.lerp(0.45, 1, U.clamp(f / 15)));
+  C.tarjeta(ctx, ['Llegas tarde.', '¿Dónde te pones?'], { y: 300 });
+};
+</script></body></html>

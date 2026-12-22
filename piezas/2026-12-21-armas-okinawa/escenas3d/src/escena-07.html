@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 07</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, W } = env;
+window.DURACION = 114 / 30;
+window.render = (t) => {
+  C.rolloEn(env, 1, t, { cambia: false });
+  C.rollo.etiqueta(ctx, 'Documentos', { prog: U.prog(t, 0.15, 0.6) });
+  C.tarjeta(ctx, t, ['[r]1509[/r]: armas', 'para defender'], { y: 430, t0: 0 });
+};
+</script></body></html>

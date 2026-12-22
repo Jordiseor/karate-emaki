@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 09</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, W } = env;
+window.DURACION = 78 / 30;
+window.render = (t) => {
+  C.rolloEn(env, 3, t, { sAnterior: 2.6 });
+  C.tarjeta(ctx, t, ['Espadas sin prohibir', 'hasta [r]1879[/r]'], { y: 410, t0: 0 });
+};
+</script></body></html>

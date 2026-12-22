@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>armas-okinawa · plano 03</title>
+<style>html,body{margin:0;background:#F4EFE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './armas.js';
+const { U } = C;
+const env = C.iniciar(); const { ctx, esc, P, k, W } = env;
+window.DURACION = 78 / 30;
+window.render = (t) => {
+  W.casa.colocar(0, -8); W.ver('atardecer', 'colina', 'casa', 'fila');
+  W.marchar({ z0: U.lerp(3.5, 0, t / 2.6), paso: t });
+  C.camara(esc, C.CAM.fila); esc.dibujar(ctx);
+  C.anio(ctx, '1609', 540, 1340 - 90 * (1 - U.easeOut(U.prog(t, 0.8, 1.1))), 190, U.prog(t, 0.8, 1.1));
+  C.tarjeta(ctx, t, ['[r]1609[/r]: otra prohibición'], { y: 300 });
+};
+</script></body></html>
