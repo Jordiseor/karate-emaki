@@ -439,3 +439,8 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-22,animador,2026-12-21-armas-okinawa (tramo B),sonnet,52311,9,8.1
 2026-12-22,animador,2026-12-21-armas-okinawa (tramo C),sonnet,50976,10,3.5
 2026-12-22,sensei,produccion (buzon/metricool/hojas/cierre),opus,90000,30,50.0
+2026-12-23,editor,2026-12-21-ma-ai (montaje),sonnet,69713,19,6.1
+2026-12-23,editor,2026-12-21-fila-dojo (montaje),sonnet,60375,13,4.7
+2026-12-23,editor,2026-12-21-armas-okinawa (montaje),sonnet,68913,19,8.2
+2026-12-23,sensei,metricas (metricool),haiku,70525,6,0.6
+2026-12-23,sensei,produccion (buzon/metricool/hojas/cierre),opus,80000,24,25.0

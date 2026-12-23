@@ -1,0 +1,9 @@
+# Notas de montaje: fila-dojo (23 dic 2026)
+- Vídeo: planos 01-09 en corte seco (60-90-90-90-90-90-90-75-75 = 750 fotogramas, 25,0 s), comprobados con ffprobe. +0,6 s de último fotograma congelado (18 f) para que la voz acabe: reel 25,6 s, 768 f, 1080x1920, 30 fps, H.264 CRF 18 veryfast, faststart. Texto ya en los planos; sin subtítulos quemados aparte.
+- Retoques: ninguno, ningún plano re-renderizado. Textos comprobados en hoja (inicio, centro y final de cada plano) y en código: mínimo 48 px y dentro de y 250-1570.
+- Voz: Kokoro em_santa (sid 53), sherpa-onnx, `herramientas/voz-kokoro.py` con `final/locucion.txt` (inicio | texto | grafía para la voz). Velocidades 1,2/1,2/1,2/1,4/1,3/1,2/1,4/1,35/1,25. Sin desfases; la voz acaba en 25,27 s. Wavs en `voz/ff01-ff09.wav`. Grafía: «dōjō» se dice como «doyo».
+- Música: obra propia, capas de `animacion/musica/` (licencia en sus .txt): pulso-vivo x0,5 y ambiente x0,22; golpe de madera en 0,6 s (giro de cabezas) y en 5,5 / 6,9 / 7,55 s (paradas); golpe-caida en 9,7 s (parpadeo); golpe-cifra en 13,0 s (fila ordenada) y 19,0 s (el sensei asiente). El pulso baja de 9,5 a 11,0 s (silencio de miradas), con la voz sonando encima. Fundido final 23,6-25,6 s. Ducking: fondo -9,4 dB con voz; voz 14,9 dB sobre el fondo.
+- Nivel: -16,1 LUFS, pico real -1,4 dBFS, AAC 192 kbps 48 kHz. `final/reel-sin-voz.mp4` = solo música.
+- Portada: fotograma 40 del plano 1 con banda «LA FILA / ¿Dónde te pones?» (y 280-590, tapa la tarjeta del plano; zona segura).
+- A escuchar (nadie ha oído todavía el audio): «dōjō» (doyo), «sensei», «sempai»; la pausa de «…y ni idea»; ritmo más rápido en f04 y f07; el peso de los golpes. El fondo es percusión y tono tenue: si no suena bastante ligero para humor, hay que componer otro.
+- Crédito de voz: Kokoro-82M + sherpa-onnx, Apache 2.0.
