@@ -36,7 +36,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Jue 17 dic | 19:30 | Carrusel: Bingo de fin de año del dōjō (`2026-12-01-bingo`) | Anécdotas y humor | Publicado 17 dic (https://www.instagram.com/p/DhD1HLvjTeP/) |
 | Sáb 19 dic | 19:30 | POV: tu primer día con el cinturón (`2026-12-04-primer-dia-obi`) | Anécdotas y humor | Publicada 19 dic (https://www.instagram.com/reel/DhI-pNlhbpC/) |
 | Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Publicada 21 dic (https://www.instagram.com/reel/DhOIQaBNfXm/) |
-| Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Programada (462094300), aprobada 9 dic |
+| Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Publicada 23 dic (https://www.instagram.com/reel/DhTRxPFqdWm/) |
 | Sáb 26 dic | 19:30 | Diccionario del dōjō (`2026-12-07-diccionario-dojo`) | Anécdotas y humor | Programada (462094316), aprobada 9 dic |
 | Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Programada (467230174), aprobada 11 dic |
 | Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Programada (467230197), aprobada 11 dic |
@@ -46,11 +46,12 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Mié 6 ene | 19:30 | Carta a los Reyes de un karateka (`2026-12-14-carta-reyes`) | Anécdotas y humor | Programada (478161537), aprobada 21 dic |
 | Sáb 9 ene | 19:30 | ¿Sirve de algo el kiai? (`2026-12-14-kiai-fuerza`) | Ciencia | Programada (478161583), aprobada 21 dic |
 | Quincena 11–24 ene | — | Carrusel: Kagami biraki (`2026-12-14-kagami-biraki`), lun 11 ene | Curiosidades | Programado lun 11 ene 18:00 (478161645), aprobado 21 dic |
-| Lun 11 ene | 19:30 | Ma-ai: ¿cuánto es «un paso»? (`2026-12-21-ma-ai`) | Técnica | Montada (23 dic) |
-| Mié 13 ene | 19:30 | ¿Dónde me pongo? La fila del dōjō (`2026-12-21-fila-dojo`) | Anécdotas y humor | Montada (23 dic) |
-| Sáb 16 ene | 19:30 | ¿Prohibieron las armas en Okinawa? Dato o leyenda (`2026-12-21-armas-okinawa`) | Historia | Montada (23 dic) |
+| Lun 11 ene | 19:30 | Ma-ai: ¿cuánto es «un paso»? (`2026-12-21-ma-ai`) | Técnica | En aprobación (revisada 24 dic) |
+| Mié 13 ene | 19:30 | ¿Dónde me pongo? La fila del dōjō (`2026-12-21-fila-dojo`) | Anécdotas y humor | En aprobación (revisada 24 dic) |
+| Sáb 16 ene | 19:30 | ¿Prohibieron las armas en Okinawa? Dato o leyenda (`2026-12-21-armas-okinawa`) | Historia | En aprobación (revisada 24 dic) |
 
 Notas:
+- 24 dic (producción, Sensei): sensei «nacido antes» publicada (mié 23). Revisión final de ma-ai, fila del dōjō y armas en Okinawa (retoque del plano 3 de armas: «1609: ¿otra prohibición?»): las tres a aprobación de Jorge. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.
 - 23 dic (producción, Sensei): ma-ai, fila del dōjō y armas en Okinawa montadas con voz (hojas revisadas); mañana revisión final y a aprobación. Sensei «nacido antes» sale hoy 19:30. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.
 - 22 dic (producción, Sensei): alcance del hombro publicada (lun 21). Ma-ai, fila del dōjō y armas en Okinawa animadas (hojas revisadas); mañana a montaje. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.
 - 21 dic (producción, Sensei): primer día con el obi publicada (sáb 19). Jorge aprobó hoy mawashi-geri, carta a los Reyes, kiai y kagami biraki: copys de Marketing y programados en Instagram (lun 4, mié 6, sáb 9 ene 19:30; carrusel lun 11 ene 18:00). Ma-ai, fila del dōjō y armas en Okinawa con storyboard. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.

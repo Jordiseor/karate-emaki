@@ -37,7 +37,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0-72 (72) | `frente`, avance leve | `dojo`, `k`. `neutra` + cabeza ladeo 0→9, cara cejas 0→0,6 | «¿Karate por prohibir / las armas?» (t0=-1) | A |
 | 2 | 72-150 (78) | `rey` | `atardecer`, `colina casa rey cartel`. `cartel.pop` t 0,3-0,8; `H2.pergamino` t0 0, t1 0,5, y 270 | «Un rey prohíbe / las armas» y=1450 | A |
-| 3 | 150-228 (78) | `fila` | `atardecer`, `colina casa fila`. `marchar({z0: 3.5→0, paso:t})`; `anio('1609')` cae hacia t 0,8 | «[r]1609[/r]: otra prohibición» | A |
+| 3 | 150-228 (78) | `fila` | `atardecer`, `colina casa fila`. `marchar({z0: 3.5→0, paso:t})`; `anio('1609')` cae hacia t 0,8 | «[r]1609[/r]: ¿otra prohibición?» (retoque 24 dic) | A |
 | 4 | 228-318 (90) | `secreto` | `noche`, `casa alumnos`. `mezclar(P.yoi,P['choku-zuki-kiai'],f)` desfasado, suave, sin boca de kiai; `dedoLabios` (790,660,260) t 0,8 | «Entrenaban en secreto» | A |
 | 5 | 318-396 (78) | `maestro`, avance leve | `atardecer`, `colina casa maestro`. `maestro-manos-atras`; rollo cerrado sube desde abajo | «Lo contaron / grandes maestros» | B |
 | 6 | 396-456 (60) | `maestro` (igual que 5) | Sello t 0-0,3 con sacudida leve; rollo cerrado, `atado` 1→0 (t 1,0-1,4); últimos 0,5 s: `rolloEn(env,1,0,{cambia:false,abierto:0→1})` | «¿Y los documentos?» | B |

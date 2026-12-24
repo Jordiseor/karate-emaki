@@ -13,6 +13,6 @@ window.render = (t) => {
   W.marchar({ z0: U.lerp(3.5, 0, t / 2.6), paso: t });
   C.camara(esc, C.CAM.fila); esc.dibujar(ctx);
   C.anio(ctx, '1609', 540, 1340 - 90 * (1 - U.easeOut(U.prog(t, 0.8, 1.1))), 190, U.prog(t, 0.8, 1.1));
-  C.tarjeta(ctx, t, ['[r]1609[/r]: otra prohibición'], { y: 300 });
+  C.tarjeta(ctx, t, ['[r]1609[/r]: ¿otra prohibición?'], { y: 300 });
 };
 </script></body></html>

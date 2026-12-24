@@ -7,3 +7,4 @@
 - Portada: fotograma del plano 1 renderizado sin la tarjeta de gancho, con banda «¿ARMAS PROHIBIDAS? / ¿Dato o leyenda?» (y 1330-1580, zona segura).
 - A escuchar: «Satsuma», «Funakoshi», los años «1509», «1609» y «1879»; ritmo rápido en f03 (1609) y f09 (1879, a 1,6). `final/reel-sin-voz.mp4` = solo música.
 - Crédito de voz: Kokoro-82M + sherpa-onnx, Apache 2.0.
+- 24 dic: plano 3 re-renderizado, tarjeta "1609: ¿otra prohibición?"

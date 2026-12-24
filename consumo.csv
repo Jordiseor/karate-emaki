@@ -444,3 +444,6 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-23,editor,2026-12-21-armas-okinawa (montaje),sonnet,68913,19,8.2
 2026-12-23,sensei,metricas (metricool),haiku,70525,6,0.6
 2026-12-23,sensei,produccion (buzon/metricool/hojas/cierre),opus,80000,24,25.0
+2026-12-24,editor,2026-12-21-armas-okinawa (retoque plano 3),sonnet,26326,7,2.2
+2026-12-24,sensei,metricas (metricool),haiku,68297,7,0.8
+2026-12-24,sensei,produccion (buzon/metricool/revision final/cierre),opus,75000,22,20.0
