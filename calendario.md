@@ -51,6 +51,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Sáb 16 ene | 19:30 | ¿Prohibieron las armas en Okinawa? Dato o leyenda (`2026-12-21-armas-okinawa`) | Historia | En aprobación (revisada 24 dic) |
 
 Notas:
+- 25 dic (producción, Sensei): sin decisiones nuevas; ma-ai, fila del dōjō y armas en Okinawa siguen a aprobación de Jorge. Diccionario sale el sáb 26. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb (reunión del lun 28).
 - 24 dic (producción, Sensei): sensei «nacido antes» publicada (mié 23). Revisión final de ma-ai, fila del dōjō y armas en Okinawa (retoque del plano 3 de armas: «1609: ¿otra prohibición?»): las tres a aprobación de Jorge. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.
 - 23 dic (producción, Sensei): ma-ai, fila del dōjō y armas en Okinawa montadas con voz (hojas revisadas); mañana revisión final y a aprobación. Sensei «nacido antes» sale hoy 19:30. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.
 - 22 dic (producción, Sensei): alcance del hombro publicada (lun 21). Ma-ai, fila del dōjō y armas en Okinawa animadas (hojas revisadas); mañana a montaje. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb.
