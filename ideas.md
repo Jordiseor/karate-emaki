@@ -1,6 +1,6 @@
 # Banco de ideas
 
-Última poda: 18 dic 2026 (semana 51). Lo movido está en `archivo/ideas-2026-12.md` (sección «Movido desde ideas.md el 18 dic 2026»: la descartada «Mismo puño, distinto golpe»).
+Última poda: 25 dic 2026 (semana 52). Lo movido está en `archivo/ideas-2026-12.md` (sección «Movido desde ideas.md el 25 dic 2026»: la descartada del 21 dic de Historia).
 
 ## Elegidas (tienen pieza en `piezas/`)
 
@@ -79,10 +79,6 @@ Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 | Qué hay en la bolsa de un karateka | Anécdotas y humor (carrusel) | 17 | 21 dic; quincena 25 ene–7 feb |
 | Las tarjetas del kumite: ¿cuántos avisos? | Competición | 16 | 21 dic; reglamento WKF; previa de Estambul (fechas sin fuente oficial) |
 
-
-## Descartadas
-
-- 21 dic 2026 · Cambiar de ciudad y de vida a los 53 (Historia, 16): descartada por Jorge en la oficina (solapa con Funakoshi maestro).
 
 ### Fichas de la reserva
 
