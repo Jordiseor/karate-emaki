@@ -81,7 +81,7 @@
 ## Error del ascensor (23 nov 2026)
 | Fuente | Qué respalda | Fiabilidad |
 | --- | --- | --- |
-| JKA Technical Division, *Technical Manual for the Instructor* (1 oct 2008) — https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf | Oi-zuki / jun-zuki: «el nivel de la cadera no debe cambiar al moverse»; cadera paralela al suelo al avanzar; tronco sin inclinar; altura del centro de gravedad igual en todas las posiciones; zenkutsu 6:4 | Alta |
+| JKA Technical Division, *Technical Manual for the Instructor* (1 oct 2008) — https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf | Oi-zuki / jun-zuki: «el nivel de la cadera no debe cambiar al moverse»; cadera paralela al suelo al avanzar; tronco sin inclinar; altura del centro de gravedad igual en todas las posiciones; zenkutsu 6:4; respiración: técnica y respiración coinciden (pieza 2026-12-28-respirar-kata) | Alta |
 | Loczi, «Biomechanics of the oi-tsuki in zenkutsu-dachi», ISBS — https://ojs.ub.uni-konstanz.de/cpa/article/view/1457/1341 | Oi-tsuki, 4 karatekas; puño 5,7–9,8 m/s según literatura citada; expertos concentran picos de velocidad; sin datos verticales | Media |
 | Stull y Barham, «Movement Patterns Utilized by Different Styles in the Karate Reverse Punch in Front Stance» — https://ojs.ub.uni-konstanz.de/cpa/article/view/1805/1678 | Gyaku-zuki en zenkutsu, 4 estilos; solo velocidades horizontales (útil para decir qué NO está medido) | Media-baja |
 | Martinez de Quel y Bennett, RQES 85(1):117-123, 2014 (ficha LJMU) — https://researchonline.ljmu.ac.uk/id/eprint/1533/ | Gyaku-zuki: velocidad pico mayor en karatekas que en no karatekas (sin cifras en el resumen) | Media (solo ficha) |
@@ -108,7 +108,7 @@
 | --- | --- | --- |
 | WKF Kumite Competition Rules 2024 (copia Karateliitto) — https://karateliitto.fi/app/uploads/2024/02/WKF_Kumite_Competition_Rules_2024.pdf | Arts. 8.1–8.12 (2024): invalidez tras yame, jōgai, espalda, contacto excesivo; ausencia de cláusula de simultáneas; 9.1.1 garganta. Numeración de 2024 = la de 2026 +1 desde 8.9 | Alta (versión anterior; cotejar con 2026) |
 | WKF Kumite Questions, Dic 2025 (Karateliitto) — https://karateliitto.fi/app/uploads/2026/02/KumiteQuestions_English_Dec2025.pdf | Preguntas de examen de árbitros sin clave; casos de tras yame, contacto, tiempo cumplido; contiene contradicciones internas | Media (solo apoyo) |
-| WKF Kumite Competition Rules 2026 (MASTER_COPY_V13FINAL, PDF oficial) — https://www.wkf.net/files/pdf/documents/WKF_2026_Kumite_Competition_Rules_MASTER_COPY_V13FINAL.pdf | 8.10; 8.11 a) tras yame, d) contacto excesivo, e) espalda, f) tras violación del reglamento; 9.1.1 (cotejo 26 nov, WebFetch leyó 100.000 de 109.413 caracteres) | Alta |
+| WKF Kumite Competition Rules 2026 (MASTER_COPY_V13FINAL, PDF oficial) — https://www.wkf.net/files/pdf/documents/WKF_2026_Kumite_Competition_Rules_MASTER_COPY_V13FINAL.pdf | 8.10; 8.11 a) tras yame, d) contacto excesivo, e) espalda, f) tras violación del reglamento; 9.1.1 (cotejo 26 nov, WebFetch leyó 100.000 de 109.413 caracteres); arts. 1, 2.2, 4.4.1, 7, 8.1, 14, 15 (pieza 2026-12-28-tatami-quien) | Alta |
 
 Añadidas el 27 nov 2026 (podio olímpico):
 
@@ -133,8 +133,8 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Wikipedia «Dojo» — https://en.wikipedia.org/wiki/Dojo | 道場 = «lugar del Camino»; no se llevan zapatos; limpieza y respeto | Media (pista) |
 | Corrigan, «FAQ: Why Do We Train Barefoot?» — https://david-corrigan-yczg.squarespace.com/blog/shoes | Higiene, tradición, contacto en patadas; sin estudios | Media-baja |
 | Budo Journeyman — https://budojourneyman.substack.com/p/barefoot-martial-arts | «La suciedad de fuera se queda fuera»; sensación del suelo (opinión) | Baja-media |
-| Yale Karate, Dojo Etiquette — https://karate.sites.yale.edu/dojo-etiquette | Limpieza del dōjō antes de clase | Media |
-| JKA, Manual Técnico de Instructor (español) — https://www.jka.or.jp/wp/wp-content/uploads/2017/04/MANUAL-TECNICO-DE-INSTRUCTOR.pdf | Mae-geri: rodilla al pecho, planta paralela, extensión con snap, recogida 3:7; «la elevación de la rodilla es lo más fundamental»; errores; keage/kekomi solo en yoko-geri | Alta |
+| Yale Karate, Dojo Etiquette — https://karate.sites.yale.edu/dojo-etiquette | Limpieza del dōjō antes de clase; saludo en la puerta, sin dar motivo (pieza 2026-12-28-saludo-dojo) | Media |
+| JKA, Manual Técnico de Instructor (español) — https://www.jka.or.jp/wp/wp-content/uploads/2017/04/MANUAL-TECNICO-DE-INSTRUCTOR.pdf | Mae-geri: rodilla al pecho, planta paralela, extensión con snap, recogida 3:7; «la elevación de la rodilla es lo más fundamental»; errores; keage/kekomi solo en yoko-geri; sincronizar técnica y respiración (pieza 2026-12-28-respirar-kata) | Alta |
 | Bertel, «keage kekomi» (2009) — https://andrebertel.blogspot.com/2009/03/keage-kekomi.html | Keage vs kekomi: uso de la articulación de la rodilla; cita de Asai (whipping/driving) | Media |
 | Bertel, «mae geri» (2011) — https://andrebertel.blogspot.com/2011/05/mae-geri.html | Ejercicio de mae-geri; retirada más rápida que extensión; josokutei | Media |
 | Kurz, Stadion Books — https://stadionbooks.com/?p=1455 | Errores: cámara baja, cuerpo hacia atrás, dos tiempos | Media |
@@ -290,3 +290,32 @@ Añadidas el 27 nov 2026 (podio olímpico):
 | Smits, «Examining the Myth of Ryukyuan Pacifism», APJ Japan Focus 8(37), 2010 — https://apjjf.org/?p=29008 | El karate por prohibición de armas es parte del mito; Satsuma no confiscó las armas; Shō Shin reforzó el ejército | Alta |
 | Quast, «The Weapons Ban Theories», ryukyu-bugei.com (2017) — https://ryukyu-bugei.com/?p=7281 | Inscripción de 1509; traducciones enfrentadas (Kerr vs Nakahara/Sakihara); prohibición total insostenible | Media-alta |
 | ryukyu-bugei.com, «Perception of the Weapons Ban Under Satsuma» — https://ryukyu-bugei.com/?p=7283 | Armas de fuego restringidas 1613 y 1657; armas blancas permitidas hasta 1879 | Media-alta |
+
+## Respirar en kata (28 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| JKA, 講習教材 (japonés, PDF 2017) — https://www.jka.or.jp/wp/wp-content/uploads/2017/05/84da10ac2cc10256958370143349d4d1.pdf | Técnica y respiración coinciden; encadenadas en un aliento (pieza 2026-12-28-respirar-kata) | Alta |
+| Manual Okazaki, con texto de Nakayama — https://www.shotokan.net/ymca/manual.BSK-2017-Sept24-17.pdf | Inspirar al bloquear, espirar en la técnica final | Media-alta |
+| WKF Kata Competition Rules 2026 (MASTER COPY V2) — https://www.wkf.net/files/pdf/documents/WKF%20Kata%20Competition%20Rules%202026%20MASTER%20COPY_V2.pdf | Arts. 5.6, 5.7, 5.8 | Alta |
+
+## Saludo al entrar en el dōjō (28 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| Nippon Budokan, Karatedo-05 — https://nipponbudokan.or.jp/pdf/shidosho/karatedo/Karatedo-05.pdf | Saludo al entrar y salir, shōmen ni rei, otagai ni rei (pieza 2026-12-28-saludo-dojo) | Alta |
+| Nippon Budokan, Kendo-01 (kendō) — https://www.nipponbudokan.or.jp/pdf/shidosho/kendo/Kendo-01.pdf | Sentido del saludo de puerta (p. 13) | Alta |
+| Carta del Budō — https://www.nipponbudokan.or.jp/pdf/budo/budo_kensyou_A3_J.pdf | Art. 4, dōjō | Alta |
+| JKA, https://www.jka.or.jp/?p=5948 | Precepto 1 y definición de rei; nada sobre la puerta | Alta |
+| The Martial Way, «Bowing (Rei)» — https://themartialway.com.au/?p=6686 | A quién se saluda y por qué | Media-baja |
+
+## Convocatoria 9 (28 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| McGowan, Pyne, Thompson, Rattray, «Warm-Up Strategies for Sport and Exercise», Sports Med 45:1523, 2015 — https://link.springer.com/article/10.1007%2Fs40279-015-0376-x | Enfriamiento, calor pasivo, recalentamiento (pieza 2026-12-28-convocatoria-9) | Alta |
+| USA Swimming, «Fueling for competition» — https://www.usaswimming.org/docs/default-source/camps/national-select-camp/fueling-for-competition.pdf | Qué comer según el hueco entre pruebas | Media |
+| Circular Cpto. de España absoluto RFEK 2025 — https://federacioncylkarate.com/evento/campeonato-de-espana-absoluto-de-karate/circular-campeonato-de-espana-absoluto-2025 | Jornadas desde 8:30, horarios provisionales | Alta |
+
+## Tatami: quién (28 dic 2026)
+| Fuente | Qué respalda | Fiabilidad |
+| --- | --- | --- |
+| RFEK, Normativa de competición de kumite 2.026.01 — https://rfek.es/wp-content/uploads/2026/01/2026.01-RFEK-NORMATIVA-COMP.-KUMITE.pdf | Aplicación en España, nombres en español, vídeo (pieza 2026-12-28-tatami-quien) | Alta |
+| WKF, página de documentos — https://www.wkf.net/documents | Edición vigente y existencia del boletín 2027 | Alta |

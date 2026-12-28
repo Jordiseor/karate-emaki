@@ -46,8 +46,12 @@
 | 2026-12-21-ma-ai · Ma-ai: ¿cuánto es «un paso»? | Técnica | investigacion (dosier 21 dic) | lun 11 ene |
 | 2026-12-21-fila-dojo · ¿Dónde me pongo? La fila del dōjō | Anécdotas y humor | investigacion (dosier 21 dic) | mié 13 ene |
 | 2026-12-21-armas-okinawa · ¿Prohibieron las armas en Okinawa? Dato o leyenda | Historia | investigacion (dosier 21 dic) | sáb 16 ene |
+| 2026-12-28-respirar-kata · ¿Has respirado en todo el kata? | Técnica | investigacion (dosier 28 dic) | lun 18 ene |
+| 2026-12-28-saludo-dojo · ¿A quién saludas cuando entras al dōjō? | Curiosidades | investigacion (dosier 28 dic) | mié 20 ene |
+| 2026-12-28-convocatoria-9 · POV: te convocaron a las 9 | Anécdotas y humor | investigacion (dosier 28 dic) | sáb 23 ene |
+| 2026-12-28-tatami-quien · ¿Quién es quién alrededor del tatami? | Competición (carrusel) | investigacion (dosier 28 dic) | quincena 25 ene–7 feb (lun 25 ene) |
 
-## Reserva (candidatas vigentes, 21 dic)
+## Reserva (candidatas vigentes, 28 dic)
 
 Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 
@@ -73,16 +77,21 @@ Quién trajo el karate a España sigue bloqueada: sin fuente ni dosier previo.
 | El día que el judo invitó al karate (1922) | Historia | 15 | 14 dic; solapa con la línea temporal |
 | Carrusel gyaku-zuki: 5 fallos | Técnica (carrusel) | 15 | 14 dic; muchas poses; solapa con alcance |
 | El «primer sensei» de Madrid | Historia | — | 14 dic; Shitō-ryū; solo con fuente (ver la bloqueada) |
-| ¿A quién saludas cuando entras al dōjō? | Curiosidades | 18 | 21 dic; rei al entrar; candidata a lun 18 ene |
 | ¿Con qué empujas un coche? Tu golpe nace en el suelo | Ciencia | 17 | 21 dic; solapa algo con cadera (ángulo: el suelo) |
 | Serie «Día después» 1: el mapa de las agujetas | Anécdotas y humor | 17 | 21 dic; serie numerada |
 | Qué hay en la bolsa de un karateka | Anécdotas y humor (carrusel) | 17 | 21 dic; quincena 25 ene–7 feb |
 | Las tarjetas del kumite: ¿cuántos avisos? | Competición | 16 | 21 dic; reglamento WKF; previa de Estambul (fechas sin fuente oficial) |
+| ¿Para qué gira el puño al final? | Ciencia | 17 | 28 dic; sin estudio que mida el giro |
+| Antes del karategi | Historia | 17 | 28 dic; idea de Tendencias; ropa en Okinawa floja de fuente |
+| ¿El cinturón negro es un blanco sucio? | Curiosidades | 16 | 28 dic; mito; solapa con cinturón-judo (nov) |
+| Shuri, Naha, Tomari: tres sitios, tres manos | Historia (carrusel) | 16 | 28 dic; reparto de katas por localidad flojo de fuente |
+| Tu primer campeonato: imaginado y real | Anécdotas y humor (carrusel) | 16 | 28 dic |
+| Tu familia aplaude antes de tiempo | Anécdotas y humor | 15 | 28 dic |
 
 
 ### Fichas de la reserva
 
-Fichas del 21 dic: `archivo/propuestas-2026-12-21.md`.
+Fichas del 21 dic: `archivo/propuestas-2026-12-21.md`. Fichas del 28 dic: `archivo/propuestas-2026-12-28.md`.
 
 ### Estas katas se llamaban de otra forma
 - Pilar: Curiosidades
