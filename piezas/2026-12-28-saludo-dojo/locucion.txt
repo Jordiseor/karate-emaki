@@ -1,0 +1,11 @@
+01 | Entras al dōjō. No hay nadie.
+02 | Y aun así te inclinas. ¿A quién saludas?
+03 | Al lugar. Saludas al dōjō.
+04 | El sitio donde vienes a aprender.
+05 | Fuera queda el día. Dentro, a entrenar.
+06 | Luego, en clase, hay otros saludos.
+07 | Al frente. A tu sensei.
+08 | Y a quien tienes al lado.
+09 | Y en cada dōjō, a su manera.
+10 | El karate empieza y acaba con rei: respeto.
+11 | ¿Cómo saludáis en el tuyo?
