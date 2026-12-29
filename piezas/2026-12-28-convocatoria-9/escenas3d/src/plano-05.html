@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, O, yo, P, THREE, U } = { ...sc, THREE: C.THREE, U: C.U };
+const tramo = (f, a, b) => U.easeInOut(U.clamp((f - a) / (b - a)));
+
+window.DURACION = 60 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  C.reset(sc, 'tatami');
+  const cara = { parpadeo: 0.4, sonrisa: 0.1, cejas: -0.2 };
+  if (f < 30) {
+    const r = C.trote(sc, f / 30 * 0.75, 0.5), k = tramo(f, 24, 30);
+    C.dePie(sc, C.mezclar(r.pose, P.yoi, k), cara, { y: r.y * (1 - k) });
+  } else {
+    const k = 0.7 * (tramo(f, 31, 46) - tramo(f, 50, 60));
+    C.dePie(sc, C.mezclar(P.yoi, P['choku-zuki-kiai'], k), cara);
+  }
+  C.camFrontal(sc); esc.dibujar(ctx); C.reloj(ctx, 13.5);
+  C.tarjeta(ctx, ['13:30. Calientas. Otra vez.'], { y: C.Y_TARJETA, p: U.clamp((f + 2) / 8) });
+};
+</script></body></html>

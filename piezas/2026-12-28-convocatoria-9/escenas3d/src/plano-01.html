@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, P, O, yo } = sc;
+const cl = (v) => Math.max(0, Math.min(1, v));
+const pr = (f, a, b) => cl((f - a) / (b - a));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 1 (f0-90): POV, las agujas vuelan de las 9 a las 14
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  const tambor = f <= 80 ? pr(f, 0, 10) : 1 - pr(f, 80, 89);
+  const k = pr(f, 20, 54), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  C.pov(sc, { hora: 9 + 5 * e, tambor, t });
+  if (f < 45) C.tarjeta(ctx, ['Te dijeron a las 9'], { y: C.Y_TARJETA });
+  else C.tarjeta(ctx, ['Son las 2. Nada.'], { y: C.Y_TARJETA, p: pr(f, 44, 52) });
+};
+</script></body></html>

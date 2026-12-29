@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Respirar · plano 5</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as R from './respirar.js';
+const M = R.iniciar(), { ctx, esc, k, P } = M, U = R.U;
+window.DURACION = 60 / 30;
+// Bloqueas: coge aire. Etapa 1 desde prep f6–20; aire entra f8–34; barra 0,2 → 0,95.
+const S = R.secuencia(M), Z = P['zenkutsu-dachi'];
+const abierto = { ...Z, tronco: { ...Z.tronco, inclina: (Z.tronco?.inclina || 0) - 4 } };
+window.render = (t) => {
+  const f = Math.round(t * 30), a = U.easeInOut(U.prog(f, 8, 34));
+  S.poner(1, U.easeInOut(U.prog(f, 6, 20)), { desde: P['gedan-barai-prep'], hasta: abierto });
+  R.rubor(k, 0); k.cara({ grito: 0.2 * a, parpadeo: U.parpadeo(t, [1.55]) });
+  R.perfil(M, { dist: 7.4, y: U.lerp(1.11, 0.98, U.easeInOut(U.prog(f, 6, 20))) }); esc.dibujar(ctx);
+  R.aire(ctx, R.boca(M), U.prog(f, 7, 35), { entra: true });
+  R.tarjeta(ctx, ['Bloqueas:', 'coge aire']); R.barra(ctx, U.lerp(0.2, 0.95, a));
+};
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1350"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+window.ESCALA = 1; // 0.5 para pruebas rápidas
+import { montar, tarjeta, contador, chip, THREE, COLOR, W, H } from './tatami.js';
+const S = montar(), g = S.ctx, { G } = S;
+window.DURACION = 1;
+window.render = () => {
+  const mini = S.miniatura(['aka', 'ao']);
+  S.camara({ centro: [0, 1.0, 0], distancia: 13, bajar: 80 }); S.dibujar(['aka', 'ao']);
+  tarjeta(g, [{ t: 'Rojo o azul: sorteo', s: 90 }]);
+  const ao = S.proy(G.ao.punto('cabeza')), aka = S.proy(G.aka.punto('cabeza'));
+  chip(g, 'AO (azul)', ao.x - 60, ao.y - 150, { a: { x: ao.x, y: ao.y - 45 }, s: 54 });
+  chip(g, 'AKA (rojo)', aka.x + 60, aka.y - 150, { a: { x: aka.x, y: aka.y - 45 }, s: 54 });
+  chip(g, 'Sin cinturón de grado', 420, 1170, { s: 52 });
+  mini(); contador(g, 2);
+};
+</script></body></html>

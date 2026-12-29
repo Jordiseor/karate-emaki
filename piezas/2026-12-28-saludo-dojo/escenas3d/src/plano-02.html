@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 2: rei de entrada hacia la sala vacía y «?».
+import * as S from './sala.js';
+const { C } = S, { U, mezclar } = C;
+const { ctx, esc, P } = S.iniciar();
+const sala = S.crearSala(esc);
+const tu = new C.Karateka3D({ cinturon: 'verde' }); esc.escena.add(tu.raiz);
+
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  const f = t * 30;
+  sala.mostrarEntrada(false); tu.colocar(0, 2.6, 180);
+  tu.aplicarPose(mezclar(P['pies-juntos'], P.rei, U.easeInOut(U.clamp((f - 8) / 37))));
+  esc.orbita({ centro: [0.2, 1.1, 1.6], distancia: 10, azimut: U.lerp(90, 55, U.easeInOut(U.clamp(f / 89))), elevacion: 9, fov: 32 });
+  esc.dibujar(ctx);
+  const q = C.px(esc, 0, 1.3, 0.3); S.interrogante(ctx, q.x, q.y, (f - 45) / 30, U.clamp((f - 45) / 10));
+  S.tarjeta(ctx, ['¿A quién saludas?'], { y: 290 });
+};
+</script></body></html>

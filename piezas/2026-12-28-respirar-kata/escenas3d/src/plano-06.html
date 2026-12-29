@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Respirar · plano 6</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as R from './respirar.js';
+const M = R.iniciar(), { ctx, esc, k, P } = M, U = R.U;
+window.DURACION = 60 / 30;
+// Golpeas: suéltalo. Etapa 2 f10–18; soplo y destello arrancan en f18, cuando llega el puño; barra 0,95 → 0,2 en f10–20.
+const S = R.secuencia(M), Z = P['zenkutsu-dachi'];
+const abierto = { ...Z, tronco: { ...Z.tronco, inclina: (Z.tronco?.inclina || 0) - 4 } };
+// paso con la cadera a la misma altura: se flexionan las rodillas al juntar los pies (sin subir y bajar)
+const paso = (a, b, f) => {
+  const p = R.mezclar(a, b, f), s = Math.sin(Math.PI * f);
+  for (const L of ['I', 'D']) {
+    p['pierna' + L] = { ...p['pierna' + L], adelante: (p['pierna' + L]?.adelante || 0) + 22 * s };
+    p['rodilla' + L] = (p['rodilla' + L] || 0) + 44 * s;
+    const to = p['tobillo' + L];
+    p['tobillo' + L] = typeof to === 'object' ? { ...to, flex: (to.flex || 0) + 22 * s } : (to || 0) + 22 * s;
+  }
+  return p;
+};
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  S.poner(2, 1, { hasta: paso(abierto, S.poses[2], U.easeIn(U.prog(f, 10, 18))) });
+  R.rubor(k, 0); k.cara({ grito: f < 18 ? 0.12 : 0.3, cejas: f < 18 ? 0 : -0.25, parpadeo: U.parpadeo(t, [1.6]) });
+  R.perfil(M, { dist: 7.4 }); esc.dibujar(ctx);
+  const m = esc.proyectar(k.punto('manoD'));
+  R.destello(ctx, m.x, m.y, U.prog(f, 17, 31));
+  R.aire(ctx, R.boca(M), U.prog(f, 17, 40), { entra: false, largo: 240 });
+  R.tarjeta(ctx, ['Golpeas:', 'suéltalo']); R.barra(ctx, U.lerp(0.95, 0.2, U.easeInOut(U.prog(f, 10, 20))));
+};
+</script></body></html>

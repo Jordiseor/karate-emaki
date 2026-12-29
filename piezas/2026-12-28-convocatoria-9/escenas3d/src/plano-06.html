@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, O, yo, P, THREE, U } = { ...sc, THREE: C.THREE, U: C.U };
+const tramo = (f, a, b) => U.easeInOut(U.clamp((f - a) / (b - a)));
+
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  C.reset(sc, 'grada');
+  const k = tramo(f, 35, 69), m = U.clamp((f - 66) / 3) - U.clamp((f - 70) / 5);
+  const pose = structuredClone(C.mezclar(S['bocadillo-regazo'], S['bocadillo-boca'], k));
+  pose.cabeza = { ...pose.cabeza, inclina: (pose.cabeza?.inclina || 0) + 11 * m };
+  const ciego = U.clamp((f - 29) / 4);
+  C.sentar(sc, pose, { sonrisa: 0.9, cejas: 0.4 * ciego, parpadeo: ciego });
+  C.enManos(sc, O.bocadillo, { dy: 0.02 * (1 - k), dz: 0.03 - 0.01 * k - 0.025 * m });
+  const a = Math.max(0.001, U.easeBack(U.clamp(f / 14)));
+  O.bocadillo.scale.set(a * (f >= 69 ? 0.85 : 1), a, a);
+  C.camSentado(sc); esc.dibujar(ctx); C.reloj(ctx, 14);
+  C.tarjeta(ctx, ['Por fin, el bocadillo'], { y: C.Y_TARJETA, p: U.clamp((f + 2) / 8) });
+};
+</script></body></html>

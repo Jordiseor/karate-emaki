@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 1: se abre la puerta, «tú» en el umbral.
+import * as S from './sala.js';
+const { C } = S, { U, mezclar } = C;
+const { ctx, esc, P } = S.iniciar();
+const sala = S.crearSala(esc);
+const tu = new C.Karateka3D({ cinturon: 'verde' }); esc.escena.add(tu.raiz);
+
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = t * 30;
+  sala.puerta(U.lerp(0.25, 1, U.clamp(f / 30))).calle(true);
+  tu.colocar(-0.3, S.ZP + 0.5, 180); tu.aplicarPose(P['pies-juntos']);
+  esc.mirar([0, 2.3, U.lerp(10, 9.55, U.clamp(f / 74))], [0, 1.15, 0], 34);
+  esc.dibujar(ctx);
+  S.tarjeta(ctx, ['Entras. No hay nadie.'], { y: 290, peq: 'dōjō = sala de entrenamiento' });
+};
+</script></body></html>

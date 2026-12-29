@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1350"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+window.ESCALA = 1; // 0.5 para pruebas rápidas
+import { montar, tarjeta, contador, chip, POSE, COLOR, W, H } from './tatami.js';
+const S = montar(), g = S.ctx, { G } = S;
+window.DURACION = 1;
+const FUENTE = (window.EMAKI && window.EMAKI.marca.fuente.titulo) || 'sans-serif';
+S.conVideo(true); S.tarjetaVideo.visible = true; G.entAka.poner(POSE.tarjeta);
+window.render = () => {
+  const mini = S.miniatura('entAka');
+  S.camara({ centro: [3.0, 0.9, -5.9], distancia: 15.5, bajar: 180 }); S.dibujar(['entAka', 'video']);
+  const base = tarjeta(g, [{ t: '¿Punto sin marcar?', s: 90 }, { t: 'Pide vídeo', s: 90 }]);
+  // franja roja grande: se lee tan bien como el título
+  g.save(); g.fillStyle = COLOR.rojo; g.fillRect(0, base + 24, W, 230); g.fillStyle = COLOR.papel; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `900 92px ${FUENTE}`; g.fillText('No en todas las', W / 2, base + 24 + 66); g.fillText('competiciones', W / 2, base + 24 + 168); g.restore();
+  chip(g, 'Guárdalo. ¿Quién te faltaba?', 390, 1180, { s: 48 });
+  mini(); contador(g, 6);
+};
+</script></body></html>

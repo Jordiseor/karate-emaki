@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, O, yo, P } = sc;
+window.DURACION = 8;
+window.render = (t) => {
+  const n = Math.floor(t);
+  if (n === 0) { C.pov(sc); C.tarjeta(ctx, ['Te dijeron a las 9'], { y: C.Y_TARJETA }); return; }
+  C.reset(sc, n === 1 || n >= 6 ? 'tatami' : 'grada');
+  let h = 9, txt = '';
+  if (n === 1) { const r = C.trote(sc, 0.25); C.dePie(sc, r.pose, { sonrisa: 0.8, cejas: 0.6 }, { y: r.y }); C.camFrontal(sc); txt = '9:00. Calientas a tope'; }
+  if (n === 2) { h = 11; C.sentar(sc, S['sentado-abrazado'], { cejas: -0.3, torcida: 0.6 }); C.camSentado(sc); txt = '11:00. Te enfrías'; }
+  if (n === 3) { h = 12.5; C.sentar(sc, S.cabeceo, { parpadeo: 1 }); C.camSentado(sc); txt = '12:30. Cabezada en la grada'; }
+  if (n === 4) { h = 14; C.sentar(sc, S['bocadillo-regazo'], { sonrisa: 0.9 }); C.enManos(sc, O.bocadillo, { dy: 0.02, dz: 0.03 }); C.camSentado(sc); txt = 'Por fin, el bocadillo'; }
+  if (n === 5) { h = 14; C.sentar(sc, S['bocadillo-boca'], { parpadeo: 1 }); C.enManos(sc, O.bocadillo, { dz: 0.02 }); C.camSentado(sc); txt = 'boca'; }
+  if (n === 6) { sc.chaqueta.visible(true); C.dePie(sc, S['platano-boca'], { sonrisa: 0.4 }); C.enManos(sc, O.platano, { mano: 'D', dz: 0.04, dy: 0.02 }); C.camFrontal(sc); txt = 'plátano'; }
+  if (n === 7) { sc.chaqueta.visible(true); C.dePie(sc, S.beber, { parpadeo: 1 }); C.enManos(sc, O.botella, { mano: 'D', dz: 0.03, dy: 0.02 }); O.botella.rotation.x = -2.1; O.altavoz.visible = true; O.altavoz.position.set(1.12, 1.35, -0.4); O.altavoz.rotation.y = -0.4; C.camFrontal(sc); txt = 'agua'; }
+  esc.dibujar(ctx); C.reloj(ctx, h); C.tarjeta(ctx, [txt], { y: C.Y_TARJETA });
+  if (n === 7) { const p = esc.proyectar(O.altavoz.position); C.ondas(ctx, p.x - 40, p.y, 0.3, Math.PI); }
+};
+</script></body></html>

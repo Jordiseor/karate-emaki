@@ -38,7 +38,7 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Lun 21 dic | 19:30 | ¿Cuánto avanza tu hombro al girar la cadera? (`2026-12-07-alcance-zuki`) | Ciencia | Publicada 21 dic (https://www.instagram.com/reel/DhOIQaBNfXm/) |
 | Mié 23 dic | 19:30 | Sensei: literalmente, «nacido antes» (`2026-12-07-sensei-significado`) | Curiosidades | Publicada 23 dic (https://www.instagram.com/reel/DhTRxPFqdWm/) |
 | Sáb 26 dic | 19:30 | Diccionario del dōjō (`2026-12-07-diccionario-dojo`) | Anécdotas y humor | Publicada 26 dic (https://www.instagram.com/reel/DhbAGwqBlxa/) |
-| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Programada (467230174), aprobada 11 dic |
+| Lun 28 dic | 19:30 | El primer campeonato de Japón (1957) (`2026-12-07-campeonato-1957`) | Historia | Publicada 28 dic (https://www.instagram.com/reel/DhgJzwutPWp/) |
 | Mié 30 dic | 19:30 | Kokutsu-dachi: ¿dónde está tu peso de verdad? (`2026-12-07-kokutsu-dachi`) | Técnica | Programada (467230197), aprobada 11 dic |
 | Sáb 2 ene | 19:30 | POV: el primer entrenamiento del año (`2026-12-07-primer-entreno-ano`) | Anécdotas y humor | Programada (467230219), aprobada 11 dic |
 | Quincena 28 dic–10 ene | — | Carrusel: Soto-uke, uchi-uke y gedan-barai (`2026-12-04-tres-uke`) | Técnica | Programado jue 31 dic 19:30 (462094340), aprobado 9 dic |
@@ -49,12 +49,13 @@ Hora de Madrid. Ritmo desde el 18 nov (Jorge): 3 reels por semana, lunes, miérc
 | Lun 11 ene | 19:30 | Ma-ai: ¿cuánto es «un paso»? (`2026-12-21-ma-ai`) | Técnica | En aprobación (revisada 24 dic) |
 | Mié 13 ene | 19:30 | ¿Dónde me pongo? La fila del dōjō (`2026-12-21-fila-dojo`) | Anécdotas y humor | En aprobación (revisada 24 dic) |
 | Sáb 16 ene | 19:30 | ¿Prohibieron las armas en Okinawa? Dato o leyenda (`2026-12-21-armas-okinawa`) | Historia | En aprobación (revisada 24 dic) |
-| Lun 18 ene | 19:30 | ¿Has respirado en todo el kata? (`2026-12-28-respirar-kata`) | Técnica | Storyboard (28 dic) |
-| Mié 20 ene | 19:30 | ¿A quién saludas cuando entras al dōjō? (`2026-12-28-saludo-dojo`) | Curiosidades | Storyboard (28 dic) |
-| Sáb 23 ene | 19:30 | POV: te convocaron a las 9 (`2026-12-28-convocatoria-9`) | Anécdotas y humor | Storyboard (28 dic) |
-| Quincena 25 ene–7 feb | — | Carrusel: ¿Quién es quién alrededor del tatami? (`2026-12-28-tatami-quien`), lun 25 ene 18:00 | Competición | Storyboard (28 dic); antes del Premier League de Estambul (29–31 ene) |
+| Lun 18 ene | 19:30 | ¿Has respirado en todo el kata? (`2026-12-28-respirar-kata`) | Técnica | Animación (29 dic) |
+| Mié 20 ene | 19:30 | ¿A quién saludas cuando entras al dōjō? (`2026-12-28-saludo-dojo`) | Curiosidades | Animación (29 dic) |
+| Sáb 23 ene | 19:30 | POV: te convocaron a las 9 (`2026-12-28-convocatoria-9`) | Anécdotas y humor | Animación (29 dic) |
+| Quincena 25 ene–7 feb | — | Carrusel: ¿Quién es quién alrededor del tatami? (`2026-12-28-tatami-quien`), lun 25 ene 18:00 | Competición | Animación (29 dic); antes del Premier League de Estambul (29–31 ene) |
 
 Notas:
+- 29 dic (producción, Sensei): campeonato 1957 publicada el lun 28. Respirar en kata, saludo, convocatoria y carrusel del tatami animados y revisados (a montaje mañana). Ma-ai, fila del dōjō y armas en Okinawa siguen a aprobación de Jorge. Sin huecos en 2 semanas.
 - 28 dic (producción, Sensei): diccionario publicada el sáb 26. Las cuatro piezas nuevas con storyboard (respirar 25 s, saludo 30 s, convocatoria 20 s, carrusel tatami 6 diap.). Sin huecos en 2 semanas; faltan reels desde el lun 25 ene.
 - 28 dic (reunión de ideas, Sensei): buzón vacío; ma-ai, fila del dōjō y armas en Okinawa siguen a aprobación de Jorge. Semana del 18 ene cubierta: respirar en kata (lun 18), saludo al dōjō (mié 20), POV convocatoria (sáb 23) y carrusel quién es quién en el tatami (lun 25 ene), los cuatro con dosier. Faltan reels desde el lun 25 ene.
 - 25 dic (producción, Sensei): sin decisiones nuevas; ma-ai, fila del dōjō y armas en Okinawa siguen a aprobación de Jorge. Diccionario sale el sáb 26. Sin huecos en 2 semanas; faltan reels desde el lun 18 ene y el carrusel 25 ene–7 feb (reunión del lun 28).

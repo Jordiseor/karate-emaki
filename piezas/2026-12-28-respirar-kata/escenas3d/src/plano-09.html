@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Respirar · plano 9</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as R from './respirar.js';
+const M = R.iniciar(), { ctx, esc, k, P } = M, U = R.U;
+window.DURACION = 75 / 30;
+// Resoplar para lucirte: falta muy grave. Saca pecho f0–12, nube f12–30 hacia el juez, sello f30–40.
+const J = R.crearJueces(M), B = P['gyaku-zuki-kiai'];
+const cab = J[0].j.cabezaMalla;
+window.render = (t) => {
+  const f = Math.round(t * 30), a = U.easeBack(U.prog(f, 0, 12));
+  k.colocar(-0.7, 0, 75).aplicarPose({ ...B, tronco: { ...B.tronco, inclina: U.lerp(B.tronco?.inclina || 0, -10, a) }, cabeza: { ...B.cabeza, inclina: U.lerp(B.cabeza?.inclina || 0, -8, a) } });
+  R.rubor(k, 0); k.cara(f < 4 ? { sonrisa: 0.2 } : R.CARAS.gallo);
+  // el juez más cercano echa la cabeza atrás al llegarle la nube
+  const g = U.easeOut(U.prog(f, 24, 32)) * (1 - 0.45 * U.easeInOut(U.prog(f, 40, 60)));
+  R.ponerPose(J[0], { ...P.seiza, cabeza: { ...P.seiza.cabeza, inclina: (P.seiza.cabeza?.inclina || 0) - 18 * g } });
+  esc.orbita({ centro: [0.1, 0.95, 0], distancia: 10, azimut: 0, elevacion: 12, fov: 27 }); esc.sombraEn(0.1, 0); esc.dibujar(ctx);
+  const b = R.boca(M), h = esc.proyectar(J[0].punto('cabeza'));
+  const dx = h.x - b.x, dy = h.y - b.y;
+  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(dy, dx) * 0.6);
+  R.nube(ctx, { x: 0, y: 0 }, U.prog(f, 12, 30), { largo: Math.max(120, Math.hypot(dx, dy) - 250), radio: 130 });
+  ctx.restore();
+  // flequillo: tres mechones levantados por el soplo
+  const v = U.easeBack(U.prog(f, 24, 31));
+  if (v > 0) {
+    ctx.save(); ctx.lineCap = 'round';
+    [-1, 0, 1].forEach((i) => {
+      const x = h.x + i * 24 - 6, y = h.y - 52 + Math.abs(i) * 8, w = Math.sin(f * 1.3 + i * 2) * 8 * (1 - U.prog(f, 40, 70));
+      for (const [col, gr] of [[R.PAPEL, 22], [R.TINTA, 12]]) { ctx.strokeStyle = col; ctx.lineWidth = gr; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 15 * v, y - 55 * v, x + 70 * v + w, y - 62 * v + i * 6 + w); ctx.stroke(); }
+    });
+    ctx.restore();
+  }
+  R.sello(ctx, U.prog(f, 30, 40), { y: 1250 });
+  R.tarjeta(ctx, ['Resoplar para lucirte:', 'falta muy grave'], { size: 72 }); R.letra(ctx, ['WKF Kata 2026, art. 5.7:', 'exhalación inapropiada']);
+};
+</script></body></html>

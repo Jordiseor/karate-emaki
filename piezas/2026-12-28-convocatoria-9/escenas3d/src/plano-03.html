@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, P, O, yo } = sc;
+const cl = (v) => Math.max(0, Math.min(1, v));
+const pr = (f, a, b) => cl((f - a) / (b - a));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 3 (f150-210): abrazado en la grada, escalofríos
+window.DURACION = 60 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  C.reset(sc, 'grada');
+  const tanda = (a, b) => (f >= a && f <= b ? Math.sin(Math.PI * pr(f, a, b)) ** 0.5 : 0);
+  const amp = tanda(8, 24) + tanda(34, 50);
+  const tiembla = Math.sin(t * Math.PI * 2 * 8) * amp;
+  const p = structuredClone(S['sentado-abrazado']);
+  p.tronco.ladeo = (p.tronco.ladeo || 0) + 1.5 * tiembla;
+  p.tronco.inclina += 1.5 * amp;
+  p.cabeza.ladeo = (p.cabeza.ladeo || 0) - 1.2 * tiembla;
+  C.sentar(sc, p, { cejas: -0.3, torcida: 0.6 });
+  yo.raiz.position.x += 0.008 * tiembla;
+  C.camSentado(sc);
+  esc.dibujar(ctx);
+  if (amp > 0.05) { // rayas de escalofrío junto a los hombros
+    const h = esc.proyectar(yo.punto('cabeza'));
+    ctx.save(); ctx.strokeStyle = C.TINTA; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = cl(amp);
+    const j = 7 * Math.sign(tiembla);
+    for (const d of [-1, 1]) for (const [dx, dy] of [[175, 105], [215, 150]]) {
+      const x = h.x + d * dx + j, y = h.y + dy;
+      ctx.beginPath(); ctx.moveTo(x, y); for (let i = 1; i <= 4; i++) ctx.lineTo(x + (i % 2) * 18 * d, y + i * 22); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  C.reloj(ctx, 11);
+  C.tarjeta(ctx, ['11:00. Te enfrías'], { y: C.Y_TARJETA, p: pr(f, 0, 8) });
+};
+</script></body></html>

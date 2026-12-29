@@ -467,3 +467,18 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-28,guionista,storyboard tatami-quien (carrusel),sonnet,64068,8,0.8
 2026-12-28,sensei,metricas Metricool + redes conectadas,haiku,77216,7,1.3
 2026-12-28,sensei,produccion (buzon/Metricool/oficina/cierre),opus,60000,20,15.0
+2026-12-29,animador,2026-12-28-respirar-kata (jefe),sonnet,93177,17,4.2
+2026-12-29,animador,2026-12-28-saludo-dojo (jefe),sonnet,88947,12,4.1
+2026-12-29,animador,2026-12-28-convocatoria-9 (jefe),sonnet,93845,18,4.4
+2026-12-29,animador,2026-12-28-tatami-quien (jefe),sonnet,89094,15,3.5
+2026-12-29,sensei,metricas (metricool),haiku,76223,7,1.0
+2026-12-29,animador,2026-12-28-respirar-kata (tramo A),sonnet,67711,12,12.4
+2026-12-29,animador,2026-12-28-respirar-kata (tramo B),sonnet,69967,14,13.1
+2026-12-29,animador,2026-12-28-saludo-dojo (tramo A),sonnet,51124,10,7.9
+2026-12-29,animador,2026-12-28-saludo-dojo (tramo B),sonnet,55619,15,12.0
+2026-12-29,animador,2026-12-28-saludo-dojo (tramo C),sonnet,57319,13,8.2
+2026-12-29,animador,2026-12-28-convocatoria-9 (tramo A),sonnet,60228,13,6.3
+2026-12-29,animador,2026-12-28-convocatoria-9 (tramo B),sonnet,67844,18,7.2
+2026-12-29,animador,2026-12-28-tatami-quien (tramo A),sonnet,43086,11,1.2
+2026-12-29,animador,2026-12-28-tatami-quien (tramo B),sonnet,54361,14,8.6
+2026-12-29,sensei,produccion (buzon/metricool/hojas/oficina/cierre),opus,85000,30,45.0

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, O, yo, P, THREE, U } = { ...sc, THREE: C.THREE, U: C.U };
+const tramo = (f, a, b) => U.easeInOut(U.clamp((f - a) / (b - a)));
+// carrillos llenos (añadidos solo en este plano) y pie del altavoz
+const carrillos = [-1, 1].map((s) => { const o = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), yo.partes.cabeza.material); o.position.set(s * 0.118, 0.125, 0.11); o.scale.set(1, 0.85, 0.8); yo.j.cabeza.add(o); return o; });
+const palo = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.06, 12), new THREE.MeshStandardMaterial({ color: '#2A2A2C', roughness: 0.6 }));
+palo.position.set(1.12, 0.53, -0.4); palo.castShadow = true; esc.escena.add(palo);
+window.DURACION = 60 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  const dentro = f >= 9;
+  C.reset(sc, dentro ? 'tatami' : 'grada');
+  for (const c of carrillos) c.visible = true;
+  palo.visible = dentro;
+  if (!dentro) {
+    C.sentar(sc, S['bocadillo-boca'], { ojos: 1, cejas: 1, sonrisa: 0 });
+    C.enManos(sc, O.bocadillo, { dy: -0.04, dz: 0.02 }); C.camSentado(sc);
+  } else {
+    const salto = Math.sin(Math.PI * U.clamp((f - 9) / 15)) * 0.25;
+    C.dePie(sc, P.yoi, { ojos: 1, cejas: 1, sonrisa: 0 }, { y: salto });
+    yo.raiz.updateMatrixWorld(true);
+    O.bocadillo.visible = true; O.bocadillo.position.copy(yo.punto('cabeza')).add(new THREE.Vector3(0, -0.135, 0.27));
+    O.altavoz.visible = true; O.altavoz.position.set(1.12, 1.35, -0.4); O.altavoz.rotation.y = -0.4;
+    esc.orbita({ centro: [0, 1.9, 0], distancia: 8.6, azimut: 0, elevacion: 4, fov: 30 });
+  }
+  O.bocadillo.scale.set(0.85, 1, 1);
+  esc.dibujar(ctx); C.reloj(ctx, 14);
+  C.tarjeta(ctx, ['¡Tu nombre! ¡Ahora!'], { y: C.Y_TARJETA, p: U.clamp((f + 2) / 8) });
+  if (dentro) { const p = esc.proyectar(O.altavoz.position); C.ondas(ctx, p.x - 40, p.y, ((f - 8) / 45) % 1 || 0.001, Math.PI); }
+};
+</script></body></html>

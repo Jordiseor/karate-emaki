@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, P, O, yo } = sc;
+const cl = (v) => Math.max(0, Math.min(1, v));
+const pr = (f, a, b) => cl((f - a) / (b - a));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 2 (f90-150): rebobinado, trote y dos tsuki desde yoi
+window.DURACION = 60 / 30;
+const RUMBO = -35; // tres cuartos: el tsuki se lee
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  C.reset(sc, 'tatami');
+  const cara = { sonrisa: 0.8, cejas: 0.6 };
+  if (f < 26) {
+    const r = C.trote(sc, t * 1.5), a = suave(pr(f, 21, 26));
+    C.dePie(sc, a > 0 ? C.mezclar(r.pose, P.yoi, a) : r.pose, cara, { y: r.y * (1 - a), rumbo: RUMBO });
+  } else {
+    // extensión rápida, sostiene y recoge
+    const golpe = (a) => (f < a + 5 ? 1 - Math.pow(1 - pr(f, a, a + 5), 3) : 1 - suave(pr(f, a + 10, a + 16)));
+    const k = f < 42 ? golpe(26) : golpe(42);
+    C.dePie(sc, C.mezclar(P.yoi, P['choku-zuki-kiai'], k), { sonrisa: 0.5, cejas: 0.2 }, { rumbo: RUMBO });
+  }
+  C.camFrontal(sc);
+  esc.dibujar(ctx);
+  C.reloj(ctx, 14 - 5 * suave(pr(f, 0, 9)));
+  C.tarjeta(ctx, ['9:00. Calientas a tope'], { y: C.Y_TARJETA, p: pr(f, 0, 8) });
+};
+</script></body></html>

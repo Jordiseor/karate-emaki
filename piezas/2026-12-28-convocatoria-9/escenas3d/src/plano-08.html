@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, O, yo, P, THREE, U } = { ...sc, THREE: C.THREE, U: C.U };
+const tramo = (f, a, b) => U.easeInOut(U.clamp((f - a) / (b - a)));
+const previo = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 });
+// tarjeta propia: la letra pequeña va en 2 líneas (no cabe en 940 px a 48 px)
+function consejo(p) {
+  const F = window.EMAKI.marca.fuente.titulo;
+  const grandes = ['Pica poco. Abrígate.', 'Vuelve a calentar.'], peq = ['Según estudios y guías', 'de otros deportes'];
+  let s = 72; ctx.save();
+  const ancho = (l) => { ctx.font = `900 ${s}px ${F}`; return ctx.measureText(l).width; };
+  while (s > 48 && Math.max(...grandes.map(ancho)) > 860) s -= 2;
+  const w = Math.min(940, Math.max(...grandes.map(ancho)) + 80), h = 44 + 2 * s * 1.18 + 2 * 56 + 20, y = C.Y_TARJETA;
+  const e = U.easeBack(U.clamp(p)); ctx.globalAlpha = U.clamp(p * 2.5);
+  ctx.translate(540, y + h / 2); ctx.scale(0.9 + 0.1 * e, 0.9 + 0.1 * e); ctx.translate(-540, -(y + h / 2));
+  ctx.fillStyle = C.PAPEL; ctx.strokeStyle = C.TINTA; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(540 - w / 2, y, w, h, 32); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `900 ${s}px ${F}`; ctx.fillStyle = C.TINTA; grandes.forEach((l, i) => ctx.fillText(l, 540, y + 24 + s * 1.18 * (i + 0.5)));
+  ctx.font = `600 48px ${F}`; ctx.fillStyle = '#3A3631'; peq.forEach((l, i) => ctx.fillText(l, 540, y + 32 + 2 * s * 1.18 + 56 * (i + 0.5)));
+  ctx.restore();
+}
+window.DURACION = 135 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  if (f >= 130) { C.pov(sc, { hora: 9, tambor: 0 }); return; }
+  C.reset(sc, 'tatami'); sc.chaqueta.visible(true); O.bolsa.position.set(0.75, 0, -0.9);
+  const cab = (p, v) => ({ ...p, cabeza: { ...p.cabeza, inclina: (p.cabeza?.inclina || 0) + v } });
+  let pose, y = 0, cara = { sonrisa: 0.5 };
+  if (f < 60) {
+    const k = tramo(f, 28, 36);
+    const bocado = f < 30 ? 4 * Math.sin(f / 30 * Math.PI * 4) : 0;
+    pose = C.mezclar(cab(S['platano-boca'], bocado), S.beber, k);
+    if (f >= 34) cara = { parpadeo: 1, sonrisa: 0.3 };
+  } else {
+    const r = C.trote(sc, (f - 60) / 30 * 1.2, 0.6), entra = tramo(f, 60, 68), sale = tramo(f, 112, 120);
+    pose = C.mezclar(C.mezclar(S.beber, r.pose, entra), P.neutra, sale); y = r.y * entra * (1 - sale);
+    cara = { sonrisa: 0.7, cejas: 0.2 };
+  }
+  C.dePie(sc, pose, cara, { y });
+  if (f < 32) C.enManos(sc, O.platano, { mano: 'D', dz: 0.04, dy: 0.02 });
+  else if (f < 62) { C.enManos(sc, O.botella, { mano: 'D', dz: 0.03, dy: 0.02 }); O.botella.rotation.x = -2.1 * tramo(f, 30, 38) * (1 - tramo(f, 55, 62)); }
+  esc.orbita({ centro: [0, 2.04, 0], distancia: 9, azimut: 20, elevacion: 4, fov: 30 });
+  esc.dibujar(ctx);
+  C.reloj(ctx, U.lerp(13.9, 9, tramo(f, 120, 128)));
+  if (f < 118) consejo(U.clamp((f + 2) / 8));
+  if (f === 129) {   // fundido al POV (bucle)
+    previo.getContext('2d').drawImage(ctx.canvas, 0, 0);
+    C.pov(sc, { hora: 9, tambor: 0 });
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.drawImage(previo, 0, 0); ctx.restore();
+  }
+};
+</script></body></html>

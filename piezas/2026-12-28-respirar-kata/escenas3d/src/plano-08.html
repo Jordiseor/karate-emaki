@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Respirar · plano 8</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as R from './respirar.js';
+const M = R.iniciar(), { ctx, esc, k, P } = M, U = R.U;
+window.DURACION = 90 / 30;
+// Competición WKF: la respiración se valora. Zanshin ante tres jueces; check f20–45.
+const J = R.crearJueces(M), B = P['gyaku-zuki-kiai'];
+window.render = (t) => {
+  const f = Math.round(t * 30), r = Math.sin(t * Math.PI * 1.1);
+  k.colocar(-0.7, 0, 75).aplicarPose({ ...B, tronco: { ...B.tronco, inclina: (B.tronco?.inclina || 0) + 0.9 * r } });
+  R.rubor(k, 0); k.cara({ sonrisa: 0.2, parpadeo: U.parpadeo(t, [0.4, 2.4]) });
+  esc.orbita({ centro: [0.1, 0.95, 0], distancia: 10, azimut: 0, elevacion: 12, fov: 27 }); esc.sombraEn(0.1, 0); esc.dibujar(ctx);
+  const h = esc.proyectar(k.punto('cabeza'));
+  R.check(ctx, h.x, h.y - 190, U.prog(f, 20, 45), { r: 80 });
+  R.tarjeta(ctx, ['Competición WKF:', 'la respiración se valora'], { size: 72 }); R.letra(ctx, 'WKF Kata 2026, art. 5.6');
+};
+</script></body></html>

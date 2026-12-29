@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 3: la cámara sube y la línea roja rodea la sala.
+import * as S from './sala.js';
+const { C } = S, { U, mezclar } = C;
+const { ctx, esc, P } = S.iniciar();
+const sala = S.crearSala(esc);
+const tu = new C.Karateka3D({ cinturon: 'verde' }); esc.escena.add(tu.raiz);
+const linea = S.lineaSala(esc, 0, 2.6);
+window.DURACION = 75 / 30;
+window.render = (t) => {
+  const f = t * 30;
+  const u = U.easeInOut(U.clamp(f / 30));
+  sala.mostrarEntrada(false); tu.colocar(0, 2.6, 180);
+  tu.aplicarPose(mezclar(P['pies-juntos'], P.rei, 1 - U.easeInOut(U.clamp(f / 22))));
+  linea.trazar(U.easeInOut(U.clamp((f - 10) / 30)));
+  esc.orbita({ centro: [U.lerp(0.2, 0, u), U.lerp(1.1, 0.6, u), U.lerp(1.6, -0.3, u)], distancia: U.lerp(10, 26, u), azimut: U.lerp(55, 0, u), elevacion: U.lerp(9, 38, u), fov: U.lerp(32, 30, u) });
+  esc.dibujar(ctx);
+  S.tarjeta(ctx, ['Saludas al [r]dōjō[/r]'], { y: 290 });
+};
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as C from './grada.js';
+const sc = C.iniciar(); const { ctx, esc, S, P, O, yo } = sc;
+const cl = (v) => Math.max(0, Math.min(1, v));
+const pr = (f, a, b) => cl((f - a) / (b - a));
+const suave = (x) => x * x * (3 - 2 * x);
+// Plano 4 (f210-270): cabezada, susto y medio dormido
+window.DURACION = 60 / 30;
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  C.reset(sc, 'grada');
+  let k, ojos;
+  if (f < 36) { k = suave(pr(f, 2, 35)); ojos = pr(f, 0, 10); }
+  else if (f < 46) { k = 1 - 1.18 * (1 - Math.pow(1 - pr(f, 36, 41), 3)); ojos = 0; }
+  else { const a = suave(pr(f, 46, 59)); k = -0.18 + 0.5 * a; ojos = 0.55 * suave(pr(f, 46, 52)); }
+  const p = C.mezclar(S['sentado-grada'], S.cabeceo, k);
+  const susto = f >= 36 && f < 46;
+  C.sentar(sc, p, { parpadeo: ojos, cejas: susto ? 0.8 : 0 });
+  C.camSentado(sc);
+  esc.dibujar(ctx);
+  C.reloj(ctx, 12.5);
+  C.tarjeta(ctx, ['12:30. Cabezada en la grada'], { y: C.Y_TARJETA, p: pr(f, 0, 8) });
+};
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1350"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+window.ESCALA = 1; // 0.5 para pruebas rápidas
+import { montar, tarjeta, contador, chip, THREE, COLOR, W, H } from './tatami.js';
+const S = montar(), g = S.ctx, { G } = S;
+window.DURACION = 1;
+window.render = () => {
+  const mini = S.miniatura('arbitro');
+  S.camara({ centro: [0, 0.8, 1.2], distancia: 15, bajar: 120 }); S.dibujar(['arbitro']);
+  // flecha roja corta y curva en el suelo, junto a sus pies: puede moverse
+  const pts = []; for (let i = 0; i <= 24; i++) { const a = (-55 + 110 * i / 24) * Math.PI / 180; pts.push(S.proy(new THREE.Vector3(Math.sin(a) * 0.9, 0.02, 2.0 + Math.cos(a) * 0.55))); }
+  const fin = pts[0], ant = pts[3], ang = Math.atan2(fin.y - ant.y, fin.x - ant.x);
+  g.save(); g.strokeStyle = g.fillStyle = COLOR.rojo; g.lineWidth = 18; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); pts.slice(1).forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y))); g.stroke();
+  g.translate(fin.x, fin.y); g.rotate(ang); g.beginPath(); g.moveTo(34, 0); g.lineTo(-22, -32); g.lineTo(-22, 32); g.closePath(); g.fill(); g.restore();
+  tarjeta(g, [{ t: 'El árbitro dirige', s: 90 }, { t: 'Para el combate y da el punto', s: 56 }]);
+  const c = S.proy(G.arbitro.punto('cabeza'));
+  chip(g, 'shushin (árbitro)', 420, 1220);
+  mini(); contador(g, 3);
+};
+</script></body></html>

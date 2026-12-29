@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1350"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+window.ESCALA = 1; // 0.5 para pruebas rápidas
+import { montar, tarjeta, contador, chip, THREE, COLOR, W, H } from './tatami.js';
+const S = montar(), g = S.ctx, { G } = S;
+window.DURACION = 1;
+// silbato más grande para que se lea desde la cámara
+const silbato = G.kansa.k.j.munecaD.children.find((m) => m.geometry && m.geometry.type === 'CapsuleGeometry');
+silbato.scale.setScalar(1.7); silbato.material.emissive.set('#5A0712');
+window.render = () => {
+  const mini = S.miniatura('kansa');
+  S.camara({ centro: [0, 0.9, -6.0], distancia: 17, bajar: 80 }); S.dibujar(['kansa', 'sup', 'anot', 'crono']);
+  tarjeta(g, [{ t: 'El kansa vigila', s: 90 }, { t: 'las reglas', s: 90 }]);
+  chip(g, 'kansa (supervisor)', W / 2, 385, { a: S.proy(G.kansa.punto('cabeza')) });
+  silbato.updateWorldMatrix(true, false);
+  const p = S.proy(silbato.getWorldPosition(new THREE.Vector3()));
+  g.save(); g.strokeStyle = COLOR.rojo; g.lineWidth = 7; g.beginPath(); g.arc(p.x, p.y, 34, 0, 7); g.stroke(); g.restore();
+  chip(g, 'silbato', p.x - 250, p.y - 170, { a: { x: p.x - 28, y: p.y - 20 }, color: COLOR.rojo });
+  chip(g, 'La mesa: puntos y tiempo', 420, 1170, { s: 52 });
+  mini(); contador(g, 5);
+};
+</script></body></html>

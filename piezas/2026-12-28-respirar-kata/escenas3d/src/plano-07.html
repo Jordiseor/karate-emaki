@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Respirar · plano 7</title><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+import * as R from './respirar.js';
+const M = R.iniciar(), { ctx, esc, k, P } = M, U = R.U;
+window.DURACION = 75 / 30;
+// Encadenas: un solo aliento. Etapa 3 f6–16, etapa 4 f22–30. Barra: una sola curva (sube f6–16, se vacía f22–32).
+const S = R.secuencia(M);
+// paso con la cadera a la misma altura: se flexionan las rodillas al juntar los pies (sin subir y bajar)
+const paso = (a, b, f) => {
+  const p = R.mezclar(a, b, f), s = Math.sin(Math.PI * f);
+  for (const L of ['I', 'D']) {
+    p['pierna' + L] = { ...p['pierna' + L], adelante: (p['pierna' + L]?.adelante || 0) + 22 * s };
+    p['rodilla' + L] = (p['rodilla' + L] || 0) + 44 * s;
+    const to = p['tobillo' + L];
+    p['tobillo' + L] = typeof to === 'object' ? { ...to, flex: (to.flex || 0) + 22 * s } : (to || 0) + 22 * s;
+  }
+  return p;
+};
+window.render = (t) => {
+  const f = Math.round(t * 30);
+  if (f < 22) S.poner(3, 1, { hasta: paso(S.poses[2], S.poses[3], U.easeInOut(U.prog(f, 6, 16))) }); else S.poner(4, U.easeIn(U.prog(f, 22, 30)));
+  R.rubor(k, 0); k.cara({ grito: f >= 30 ? 0.3 : f >= 6 && f < 22 ? 0.18 : 0, sonrisa: f >= 45 ? 0.3 : 0, parpadeo: U.parpadeo(t, [1.9]) });
+  R.perfil(M, { dist: 7.4 }); esc.dibujar(ctx);
+  const b = R.boca(M), mano = esc.proyectar(k.punto('manoD'));
+  R.aire(ctx, b, U.prog(f, 5, 21), { entra: true });
+  R.destello(ctx, mano.x, mano.y, U.prog(f, 29, 43));
+  R.aire(ctx, b, U.prog(f, 23, 46), { entra: false, largo: 240 });
+  const n = f < 22 ? U.lerp(0.2, 0.95, U.easeInOut(U.prog(f, 6, 16))) : U.lerp(0.95, 0.2, U.easeInOut(U.prog(f, 22, 32)));
+  R.tarjeta(ctx, ['Encadenas:', 'un solo aliento']); R.barra(ctx, n);
+};
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../animacion/marca.js"></script>
+<script type="module">
+// Plano 4: entra andando y se coloca en yoi.
+import * as S from './sala.js';
+const { C } = S, { U, mezclar } = C;
+const { ctx, esc, P } = S.iniciar();
+const sala = S.crearSala(esc);
+const tu = new C.Karateka3D({ cinturon: 'verde' }); esc.escena.add(tu.raiz);
+const expo = esc.renderer.toneMappingExposure;
+const andar = { neutra: P['pies-juntos'] };
+window.DURACION = 90 / 30;
+window.render = (t) => {
+  const f = t * 30;
+  sala.mostrarEntrada(false); esc.renderer.toneMappingExposure = expo * U.lerp(1, 1.14, U.easeInOut(U.clamp(f / 60)));
+  C.caminar(tu, andar, Math.min(f, 50), { desde: [0, 2.6], hasta: [0, 0], t0: 0, t1: 50, rumboFinal: 180, pose: P['pies-juntos'] });
+  if (f === 0) C.posar(tu, P['pies-juntos']);
+  if (f >= 50) tu.aplicarPose(mezclar(P['pies-juntos'], P.yoi, U.easeInOut(U.clamp((f - 50) / 15))));
+  const u = U.easeInOut(U.clamp(f / 65));
+  esc.orbita({ centro: [0, 0.95, U.lerp(1.6, 0, u)], distancia: 9, azimut: U.lerp(42, 34, u), elevacion: 12, fov: 32 });
+  esc.dibujar(ctx);
+  S.tarjeta(ctx, ['Aquí vienes a aprender'], { y: 290 });
+};
+</script></body></html>
