@@ -1,0 +1,8 @@
+0.0 | Te dijeron a las nueve. Son las dos. Y nada.
+3.0 | A las nueve, a tope.
+5.0 | A las once, ya estás frío.
+7.0 | Luego, cabezada.
+9.0 | Vuelves a calentar. Por si acaso.
+11.0 | Y por fin, el bocadillo.
+13.55 | Y justo ahí… ¡tu nombre!
+15.5 | Si va para largo: pica poco, bebe agua, abrígate y recalienta.

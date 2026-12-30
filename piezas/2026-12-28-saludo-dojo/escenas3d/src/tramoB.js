@@ -28,7 +28,7 @@ export function montar(n) {
       sala.mostrarEntrada(false); formar(); sen.colocar(0, -2.4, 0);
       [...alumnos, sen].forEach((k) => k.aplicarPose(P.yoi));
       const u = U.easeInOut(f / 89);
-      esc.orbita({ centro: [0, 0.9, -1], distancia: 18.4 - 1.0 * u, azimut: 38, elevacion: 17, fov: 32 });
+      esc.orbita({ centro: [0.5, 0.9, -1.4], distancia: 16.2 - 1.0 * u, azimut: 56, elevacion: 15, fov: 32 });
       esc.dibujar(ctx); S.tarjeta(ctx, ['Luego, en clase,', 'más saludos'], { y: 270, p: U.prog(f, 0, 8) });
     } },
     7: { dur: 90, dib(f) {
@@ -40,7 +40,7 @@ export function montar(n) {
       sen.colocar(0, -2.4, 180 - 180 * U.easeInOut(giro));
       if (giro > 0 && giro < 1) sen.aplicarPose(mezclar(P['pies-juntos'], C.poseAndar(P, giro * 3, 1), 0.4 * Math.sin(giro * Math.PI)));
       else rei(sen, f < 50 ? abajo : mutuo);
-      esc.orbita({ centro: [0, 0.9, -1], distancia: 15, azimut: 62, elevacion: 14, fov: 32 });
+      esc.orbita({ centro: [0.5, 0.9, -1.4], distancia: 13, azimut: 66, elevacion: 13, fov: 32 });
       esc.dibujar(ctx); S.tarjeta(ctx, ['Al frente. Al sensei.'], { y: 290, peq: 'sensei = maestro', p: U.prog(f, 0, 8) });
     } },
     8: { dur: 90, dib(f) {

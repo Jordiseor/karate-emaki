@@ -1,0 +1,11 @@
+0 | Entras al dōjō. No hay nadie. | Entras al doyo. No hay nadie.
+2.5 | Y aun así te inclinas. ¿A quién saludas? | Y aun así te inclinas. ¿A quién saludas?
+5.5 | Al lugar. Saludas al dōjō. | Al lugar. Saludas al doyo.
+8 | El sitio donde vienes a aprender. | El sitio donde vienes a aprender.
+11 | Fuera queda el día. Dentro, a entrenar. | Fuera queda el día. Dentro, a entrenar.
+13.5 | Luego, en clase, hay otros saludos. | Luego, en clase, hay otros saludos.
+16.5 | Al frente. A tu sensei. | Al frente. A tu sensei.
+19.5 | Y a quien tienes al lado. | Y a quien tienes al lado.
+22.5 | Y en cada dōjō, a su manera. | Y en cada doyo, a su manera.
+25 | El karate empieza y acaba con rei: respeto. | El karate empieza y acaba con rei: respeto.
+28 | ¿Cómo saludáis en el tuyo? | ¿Cómo saludáis en el tuyo?

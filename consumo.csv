@@ -482,3 +482,9 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-29,animador,2026-12-28-tatami-quien (tramo A),sonnet,43086,11,1.2
 2026-12-29,animador,2026-12-28-tatami-quien (tramo B),sonnet,54361,14,8.6
 2026-12-29,sensei,produccion (buzon/metricool/hojas/oficina/cierre),opus,85000,30,45.0
+2026-12-30,editor,2026-12-28-respirar-kata (montaje),sonnet,70923,19,9.6
+2026-12-30,editor,2026-12-28-saludo-dojo (montaje),sonnet,58421,16,13.4
+2026-12-30,editor,2026-12-28-convocatoria-9 (montaje),sonnet,59711,12,11.3
+2026-12-30,editor,2026-12-28-tatami-quien (montaje carrusel),sonnet,34686,11,2.6
+2026-12-30,sensei,metricas (metricool),haiku,84216,8,1.2
+2026-12-30,sensei,produccion (buzon/hojas/oficina/cierre),opus,70000,22,30.0

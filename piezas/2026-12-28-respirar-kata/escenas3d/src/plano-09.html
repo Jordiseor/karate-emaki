@@ -15,7 +15,9 @@ window.render = (t) => {
   // el juez más cercano echa la cabeza atrás al llegarle la nube
   const g = U.easeOut(U.prog(f, 24, 32)) * (1 - 0.45 * U.easeInOut(U.prog(f, 40, 60)));
   R.ponerPose(J[0], { ...P.seiza, cabeza: { ...P.seiza.cabeza, inclina: (P.seiza.cabeza?.inclina || 0) - 18 * g } });
-  esc.orbita({ centro: [0.1, 0.95, 0], distancia: 10, azimut: 0, elevacion: 12, fov: 27 }); esc.sombraEn(0.1, 0); esc.dibujar(ctx);
+  // reencuadre (montaje): primer plano de la cara de gallo y apertura f16–26
+  const z = U.easeInOut(U.prog(f, 16, 26));
+  esc.orbita({ centro: [U.lerp(-0.45, 0.1, z), U.lerp(1.42, 0.95, z), 0], distancia: U.lerp(4.4, 10, z), azimut: 0, elevacion: U.lerp(4, 12, z), fov: 27 }); esc.sombraEn(0.1, 0); esc.dibujar(ctx);
   const b = R.boca(M), h = esc.proyectar(J[0].punto('cabeza'));
   const dx = h.x - b.x, dy = h.y - b.y;
   ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(dy, dx) * 0.6);
