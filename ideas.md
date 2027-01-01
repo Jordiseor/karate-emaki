@@ -2,6 +2,14 @@
 
 Última poda: 25 dic 2026 (semana 52). Lo movido está en `archivo/ideas-2026-12.md` (sección «Movido desde ideas.md el 25 dic 2026»: la descartada del 21 dic de Historia).
 
+## Lo que dicen las métricas
+
+Informe de diciembre 2026 (`informes/2026-12.md`, 1 ene 2027): 15 reels en diciembre, 37.861 visualizaciones (mediana 2.827); Técnica lidera guardados+compartidos y Curiosidades tiene el peor salto 3 s (50 %). Recomendaciones para la reunión de ideas:
+
+1. Proponer otra pieza de Técnica con el formato de kiba-dachi o mae-geri: una pregunta sobre una zona concreta del cuerpo y la corrección visible dentro del mismo reel.
+2. En la próxima pieza de Curiosidades, arrancar con un cambio de plano en el primer segundo (como obi-suelto) en lugar de un plano fijo con una sola palabra (como osu), y medir el salto 3 s frente al 50,0 % del pilar.
+3. En Humor, tratar los bucles como prueba aparte y usar como referencia un reel sin bucle de 18–21 s (como examen-minuto o diccionario del dōjō), sin compararlo con obi-suelto ni con kiai-gallo.
+
 ## Elegidas (tienen pieza en `piezas/`)
 
 | Pieza | Pilar | Estado (4 dic) | Hueco / situación |

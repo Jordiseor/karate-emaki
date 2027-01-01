@@ -490,3 +490,5 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-30,sensei,produccion (buzon/hojas/oficina/cierre),opus,70000,22,30.0
 2026-12-31,sensei,metricas (metricool),haiku,72331,7,0.8
 2026-12-31,sensei,produccion (revision final x4/oficina/cierre),opus,65000,24,20.0
+2027-01-01,marketing,informe metricas 2026-12,haiku,59495,7,2.0
+2027-01-01,sensei,informe mensual (lanzar/ideas/oficina/cierre),opus,45000,9,6.0
