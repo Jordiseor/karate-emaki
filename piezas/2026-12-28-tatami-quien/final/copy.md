@@ -9,8 +9,8 @@ Aviso: antes de programar (25 ene), revisar el boletín WKF 2027 (CRC Bulletin D
 ¿Quién decide el punto? Más gente de la que crees.
 
 1. Dos competidores: AKA (rojo) y AO (azul), por sorteo. El grado no cuenta en el combate.
-2. Un árbitro (shushin, árbitro) dirige el combate y concede el punto.
-3. Cuatro jueces (fukushin, jueces) señalan con banderas. Hacen falta dos para dar el punto.
+2. Un árbitro (shushin) dirige el combate y concede el punto.
+3. Cuatro jueces (fukushin) señalan con banderas. Hacen falta dos para dar el punto.
 4. Un kansa (supervisor), con silbato, vigila que se cumpla el reglamento. La mesa lleva puntos y tiempo.
 5. Los entrenadores pueden pedir vídeo si creen que un punto no se ha marcado. No en todas las competiciones: en la Premier League es obligatorio.
 

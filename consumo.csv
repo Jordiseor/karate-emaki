@@ -492,3 +492,7 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2026-12-31,sensei,produccion (revision final x4/oficina/cierre),opus,65000,24,20.0
 2027-01-01,marketing,informe metricas 2026-12,haiku,59495,7,2.0
 2027-01-01,sensei,informe mensual (lanzar/ideas/oficina/cierre),opus,45000,9,6.0
+2027-01-01,marketing,copys x5 (armas/fila/respirar/saludo/tatami),haiku,76522,26,2.0
+2027-01-01,sensei (haiku),metricas.csv,haiku,85779,9,3.1
+2027-01-01,web-fetch,boletin WKF 2027 (sin abrir),sonnet,9463,1,5.1
+2027-01-01,sensei,produccion (buzon/metricool/programar x5/oficina/cierre),opus,60000,30,15.0
