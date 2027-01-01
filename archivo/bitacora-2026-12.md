@@ -19,3 +19,8 @@ Resumen de las líneas que salieron de bitacora.md el 11 dic 2026 (30 nov–4 di
 - 10–11 dic · Marketing: copys de cinco piezas aprobadas (con TikTok y YouTube); programadas en Instagram obi (19 dic), alcance (21), sensei (23), diccionario (26) y carrusel tres uke (31). Campeonato 1957, kokutsu-dachi y primer entreno quedan en aprobación hasta el 11 dic. Aviso: uchi-uke solo con fuentes medias.
 - 11 dic · Intendente: cierre de la semana 50 (4,87 M tokens, −5,8 %; 12 de 30 tramos por encima de 30 usos). Sensei: producción diaria pasa a haiku en presupuesto (tope 60.000 tokens y 25 usos).
 - 14 dic · Sensei: campeonato 1957, kokutsu-dachi y primer entreno aprobados el 11 dic y programados en Instagram (28 dic, 30 dic, 2 ene). Metricool sin sincronizar entre el 10 y el 11 dic.
+- 14 dic · Tendencias, Ideas (×3), Investigador (×4) y Guionista (×4): informe de tendencias, 12 propuestas archivadas, dosieres (mawashi parcial, kiai, carta, kagami biraki) y storyboards; 23 fuentes nuevas al banco.
+- 14–15 dic · Sensei: elegidas de la semana del 4 ene (mawashi-geri, carta a los Reyes, kiai, kagami biraki); Itosu y punto y zanshin publicadas; escena 9 del kiai reescrita; revisión con hojas de contactos.
+- 15–17 dic · Animador y Editor: planes, renders y montaje de mawashi, carta, kiai y kagami (máx. 4 tramos a la vez tras renders caídos); voz Kokoro a −16 LUFS; kiba-dachi publicada el 16 y bingo el 17.
+- 18 dic · Sensei e Intendente: cierre de la semana 51 (1,88 M tokens, 34 encargos) y presupuesto con la producción del Sensei a haiku; cuatro piezas a aprobación de Jorge.
+- 21 dic · Sensei, Tendencias, Ideas e Investigador: elegidas ma-ai, fila del dōjō y armas en Okinawa; hikite, ascensor y kumite = 51 % de las vistas; 9 fuentes nuevas.

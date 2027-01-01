@@ -496,3 +496,5 @@ fecha,agente,pieza,modelo,tokens,usos_herramientas,minutos
 2027-01-01,sensei (haiku),metricas.csv,haiku,85779,9,3.1
 2027-01-01,web-fetch,boletin WKF 2027 (sin abrir),sonnet,9463,1,5.1
 2027-01-01,sensei,produccion (buzon/metricool/programar x5/oficina/cierre),opus,60000,30,15.0
+2027-01-01,intendente,cierre semana 53 (archivo e informe de consumo),haiku,59837,13,1.5
+2027-01-01,sensei,cierre semana 53 (buzon/oficina/informe/presupuesto),opus,70000,17,8.0
